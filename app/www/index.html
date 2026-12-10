@@ -1917,7 +1917,19 @@ function rvGameNums(k, g, d, el) {  // Revived's: the skill's buffs, or the lead
 }
 const RV_KEY = { "Leader Skill": "LS", "Extra Skill": "ES", BB: "BB", SBB: "SBB", UBB: "UBB" };
 const rvBetter = ([l, g, r]) => l === "BC cost" ? r < g : r > g;  // a cheaper skill is a buff, a bigger number too
-function rvChanges(w, d, el) {  // {add: {LS|ES|BB|SBB|UBB: [kinds Revived added]}, num: {...: [[label, global, Revived, unit]]}}
+// a BB/SBB/UBB's first attack, the wiki's (s) against the game's (g): its damage modifier when no attack of the game's has the
+// wiki's, its hits when no attack (nor all of them) has the wiki's count; only plain and HP-draining attacks (procs 1, 14), not
+// Revived's own unit versions (9xxxxxx). Same rule as revived_flags.py's rv_attack (asked 10 Dec 2026)
+function rvAttack(s, g, id) {
+  if ((String(id).length === 7 && String(id)[0] === "9") || /random/i.test(g.desc || "") || ![1, 14].includes((g.aproc || [0])[0])) return [];
+  const out = [], mods = (g.mods || [g.mod]).map(Number), hits = (g.sp || []).map(a => Array.isArray(a) ? a.length - 2 : +a);
+  let x = +s.mod || 0, y = +g.mod || 0;
+  if (x > 0 && y > 0 && mods.every(m => !m || Math.abs(x - m) >= 1)) out.push(["Damage", x, y, "%"]);
+  x = +s.hits || 0; y = +g.hits || 0;
+  if (x > 0 && y > 0 && x !== y && !hits.includes(x) && x !== hits.reduce((a, b) => a + b, 0)) out.push(["Hits", x, y, ""]);
+  return out;
+}
+function rvChanges(w, d, el, id) {  // {add: {LS|ES|BB|SBB|UBB: [kinds Revived added]}, num: {...: [[label, global, Revived, unit]]}}
   const gk = Object.fromEntries((d.skills || []).map(s => [s.label, s])), out = {}, num = {};
   const gtxt = { LS: d.leader?.desc, ES: d.extra, BB: gk.BB?.desc, SBB: gk.SBB?.desc, UBB: gk.UBB?.desc };
   for (const s of w.skills || []) {
@@ -1941,6 +1953,7 @@ function rvChanges(w, d, el) {  // {add: {LS|ES|BB|SBB|UBB: [kinds Revived added
       const gn = rvWikiNums(s, !!gk[k]), rn = rvGameNums(k, gk[k], d, el);
       const diff = Object.keys(RV_NUM).filter(x => x in gn && x in rn && Math.abs(gn[x] - rn[x]) >= 1).map(x => [RV_NUM_LABEL[x], gn[x], rn[x], x === "bbf" ? " BC" : "%"]);
       if (gk[k] && +s.bc > 0 && +gk[k].bc > 0 && +s.bc !== +gk[k].bc) diff.push(["BC cost", +s.bc, +gk[k].bc, ""]);  // its cost
+      if (gk[k]) diff.push(...rvAttack(s, gk[k], id));  // its first attack's damage and hits
       if (diff.length) num[k] = diff;
     }
   }
@@ -2409,7 +2422,7 @@ async function showUnit(id) {
       return /(?:&|,|\band)$/.test(t) && g.length > t.length && g.toLowerCase().startsWith(t.toLowerCase()) ? { ...s, desc: g } : s; });
   }
   // what Revived changed in them (its own data against the wiki's): a button by Skills shows Revived's version
-  const rvc = w.skills?.length ? rvChanges({ ...w, skills }, d, u.e) : { add: {}, num: {} };  // with a cut-off wiki text finished
+  const rvc = w.skills?.length ? rvChanges({ ...w, skills }, d, u.e, u.id) : { add: {}, num: {} };  // with a cut-off wiki text finished
   const rvUp = Object.keys(rvc.add).length > 0 || Object.values(rvc.num).some(v => v.some(rvBetter)), rvOn = rvUp || Object.keys(rvc.num).length > 0;
   const rvLabel = rvUp ? "▲ Buffed in Revived" : "Changed in Revived";
   if (!skills.length) skills = [
