@@ -2544,7 +2544,8 @@ async function showUnit(id) {
       : "Fuse this tablet into a unit to take its Elgif back out: the Elgif comes back to your Gift Box."}</p><button class="gbtn small blue" id="toelgifs">See all Elgifs</button></div>` : ""}
     <div class="sec"><h3 class="green">How to get</h3>${src}${gives(id)}${
       src || clear || modes ? "" : back ? `<p class="small" style="margin:0 0 8px">Not given directly in Revived right now: get ${unitLink(back)} and evolve it${
-        back !== from ? ` (${chain.indexOf(id) - chain.indexOf(back)} evolutions)` : ""}.</p>${unitSrcHtml(USRC, back)}${gives(back)}`
+        back !== from ? ` (${chain.indexOf(id) - chain.indexOf(back)} evolutions)` : ""}.</p>
+        <p class="small dim" style="margin:0 0 6px">Where to get ${unitLink(back)} (this unit itself isn't on these):</p>${unitSrcHtml(USRC, back)}${gives(back)}`
       : from ? `<p class="small" style="margin:0">Not given directly in Revived right now, and neither are the units it evolves from. It evolves from ${unitLink(from)}.</p>`
       : `<p class="small dim" style="margin:0">Not in Revived's summons, quests, clear rewards or event shops right now (bfrevive.net).</p>`}</div>
     ${foe ? `<div class="sec"><h3>Fights as an enemy</h3><div class="src">✓ Revived's live game data (bfrevive.net, ${day(USRC.built * 1000)})</div>${foe}</div>` : ""}
