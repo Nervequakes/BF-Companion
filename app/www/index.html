@@ -810,10 +810,10 @@ const in10 = p => inN(p, 10);
 const capWhy = (cap, n, appear = 100) => `${cap}% each time you beat it${n > 1 ? `, ${appear < 100 ? "up to " : ""}${n} of them in one run` : ""}${
   appear < 100 ? `, it shows up in ${appear}% of runs` : ""}`;
 // the chance to get the unit in one run (bfrevive.net: "capture chances are per enemy and per run"). When it doesn't show up
-// in every run, its copies are random too: then it's "up to" (every copy there), never more than that.
+// in every run, its copies are random too: the number counts every copy (the user chose no "up to", 2026-12-10).
 const runChance = (cap, n, appear = 100) => { const v = appear * (1 - (1 - cap / 100) ** n);
   const t = v >= 99.5 && v < 100 ? ">99" : v > 0 && v < .1 ? "<0.1" : v < 10 ? String(+v.toFixed(1)) : String(Math.round(v));
-  return (appear < 100 && n > 1 ? "up to " : "") + ((n === 1 && appear >= 100) || /[<>]/.test(t) || v > 99.999 ? "" : "≈") + t; };
+  return ((n === 1 && appear >= 100) || /[<>]/.test(t) || v > 99.999 ? "" : "≈") + t; };
 const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 function modal(html) { $("mbox").innerHTML = html; $("modal").hidden = false; }
 $("modal").onclick = e => { if (e.target.id === "modal" || e.target.closest(".mclose")) $("modal").hidden = true; };
