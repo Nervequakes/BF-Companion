@@ -807,7 +807,13 @@ const hl = t => esc(t).replace(/\d+(?:[.,]\d+)?(?:\s*[~-]\s*\d+(?:[.,]\d+)?)?%?/
 const inN = (p, n) => { const v = 100 * (1 - (1 - p / 100) ** n); return v >= 99.95 ? ">99.9" : v < .1 ? "<0.1" : v < 10 ? v.toFixed(1) : Math.round(v); };
 const in10 = p => inN(p, 10);
 // a capture line's fine print: the game's chance per kill, and how many of that unit one run of the quest has
-const capWhy = (cap, n) => `${cap}% each time you beat it${n > 1 ? `, ${n} of them in one run` : ""}`;
+const capWhy = (cap, n, appear = 100) => `${cap}% each time you beat it${n > 1 ? `, ${appear < 100 ? "up to " : ""}${n} of them in one run` : ""}${
+  appear < 100 ? `, it shows up in ${appear}% of runs` : ""}`;
+// the chance to get the unit in one run (bfrevive.net: "capture chances are per enemy and per run"). When it doesn't show up
+// in every run, its copies are random too: then it's "up to" (every copy there), never more than that.
+const runChance = (cap, n, appear = 100) => { const v = appear * (1 - (1 - cap / 100) ** n);
+  const t = v >= 99.5 && v < 100 ? ">99" : v > 0 && v < .1 ? "<0.1" : v < 10 ? String(+v.toFixed(1)) : String(Math.round(v));
+  return (appear < 100 && n > 1 ? "up to " : "") + ((n === 1 && appear >= 100) || /[<>]/.test(t) || v > 99.999 ? "" : "≈") + t; };
 const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 function modal(html) { $("mbox").innerHTML = html; $("modal").hidden = false; }
 $("modal").onclick = e => { if (e.target.id === "modal" || e.target.closest(".mclose")) $("modal").hidden = true; };
@@ -2293,7 +2299,7 @@ function unitSrcHtml(S, id) {
   if (s.g) out.push(["Summon", foldList(s.g, ([g, p]) => { const st = gateState(S.g[g]), when = st.feat ? st.text.replace(/^Featured (?:this week)?\s*/, "") : st.text === "Always open" ? "" : st.text;
     return `<li class="glink" data-gate="${g}"><b>${esc(S.g[g]?.[0] || `Gate ${g}`)}</b><span class="fxm"><span class="chance">${p}%</span><span class="fxt">per pull</span><span class="fxt">≈${in10(p)}% in 10 pulls</span>${
       st.price ? `<span class="fxt">${st.price}</span>` : ""}${st.feat ? `<span class="boss">This week</span>` : ""}${when ? `<span class="fxt">${when}</span>` : ""}</span></li>`; }, 3)]);
-  if (s.c) out.push(["Capture", foldList(s.c, ([m, cap, appear, n, boss, as]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="chance" title="${capWhy(cap, n)}">${n > 1 ? "≈" + inN(cap, n) : cap}%</span><span class="fxt">per run</span>${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}${as ? `<span class="fxt">fights as ${unitLink(as)}</span>` : ""}</span></li>`)]);
+  if (s.c) out.push(["Capture", foldList(s.c, ([m, cap, appear, n, boss, as]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="chance" title="${capWhy(cap, n, appear)}">${runChance(cap, n, appear)}%</span><span class="fxt">per run</span>${boss ? `<span class="boss">Boss</span>` : ""}${as ? `<span class="fxt">fights as ${unitLink(as)}</span>` : ""}</span></li>`)]);
   if (s.r) out.push(["Clear reward", foldList(s.r, ([m, first, n]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="fxt">${first === 1 ? "first clear" : "every clear"}</span>${n > 1 ? `<span class="fxt">×${n}</span>` : ""}</span></li>`)]);
   if (s.s) out.push(["Event shop", foldList(s.s, ([t, price, most, n]) => `<li><b>${esc(S.t[t] || "Event token")} shop</b><span class="fxm"><span class="chance">${price} ${esc(S.t[t] || "tokens")}</span>${
     n > 1 ? `<span class="fxt">for ${n}</span>` : ""}<span class="fxt">buy up to ${most}</span></span></li>`)]);
@@ -2306,8 +2312,8 @@ function enemyHtml(S, id) {
   const other = e.filter(r => r[1] > 0).length;
   return `<p class="small" style="margin:0 0 6px">${UMAP[id]?.n ? esc(UMAP[id].n) : "It"} fights in <b>${e.length}</b> quest${e.length > 1 ? "s" : ""} in Revived${
     other ? `. Capturing it there gives another unit${other < e.length ? ` (in ${other} of them; in the rest it can't be captured)` : ""}` : ", but it can't be captured there"}.</p>
-    ${foldList(e, ([m, cap, appear, n, boss, got]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm">${cap > 0 ? `<span class="chance" title="${capWhy(cap, n)}">${n > 1 ? "≈" + inN(cap, n) : cap}%</span><span class="fxt">per run: joins as ${unitLink(got)}</span>` : `<span class="fxt">no capture</span>`}${
-      n > 1 && !(cap > 0) ? `<span class="fxt">${n} of them in one run</span>` : ""}${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}</span></li>`)}`;
+    ${foldList(e, ([m, cap, appear, n, boss, got]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm">${cap > 0 ? `<span class="chance" title="${capWhy(cap, n, appear)}">${runChance(cap, n, appear)}%</span><span class="fxt">per run: joins as ${unitLink(got)}</span>` : `<span class="fxt">no capture</span>`}${
+      !(cap > 0) && appear < 100 ? `<span class="fxt">shows up in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}</span></li>`)}`;
 }
 // every unit a summon gate can give: the rarest first, then the best chance
 let gateHide = store.get("bf.ghide", false);  // "Hide units I have"
@@ -2944,17 +2950,18 @@ async function renderDrops() {
   const items = Object.values(I).filter(s => s.name.toLowerCase().includes(q)).sort((a, b) => (b.ok || 0) - (a.ok || 0) || a.name.localeCompare(b.name)).slice(0, 12);
   const units = UNITS.filter(u => S.u?.[u.id] && u.n.toLowerCase().includes(q)).sort(SORTS.rarity).slice(0, 12);
   // units you can capture in the quests that match: "Kagan Desert" lists who joins there
-  if (!S.where) { S.where = []; for (const [id, s] of Object.entries(S.u || {})) for (const [m, cap] of s.c || []) if (UMAP[id]) { const p = srcQuest(S, m); S.where.push([p.toLowerCase(), p, id, cap]); } }
+  if (!S.where) { S.where = []; for (const [id, s] of Object.entries(S.u || {})) for (const [m, cap, appear, n] of s.c || []) if (UMAP[id]) { const p = srcQuest(S, m);
+    S.where.push([p.toLowerCase(), p, id, [appear * (1 - (1 - cap / 100) ** n), runChance(cap, n, appear)]]); } }  // [chance per run, its text]
   const caught = new Map();
-  for (const [low, p, id, cap] of S.where) if (low.includes(q)) { const at = caught.get(p) || caught.set(p, new Map()).get(p); at.set(id, Math.max(at.get(id) || 0, cap)); }
+  for (const [low, p, id, ch] of S.where) if (low.includes(q)) { const at = caught.get(p) || caught.set(p, new Map()).get(p); if (!(at.get(id)?.[0] >= ch[0])) at.set(id, ch); }
   const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).slice(0, 30);
   $("dres").innerHTML = (units.length ? `<div class="sec"><h3 class="blue">Units</h3><div class="recent">${units.map(u => unitMini(u.id)).join("")}</div><p class="small dim" style="margin:4px 0 0">Open a unit for its summon gates, capture spots and rewards.</p></div>` : "")
     + (items.length ? `<div class="sec"><h3 class="purple">Items</h3>${items.map(s => `<div class="item" style="margin:0 0 8px" onclick="go('#/item/${s.id}')"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${esc(s.name)}${nogTag(s)}</div><div class="s">${esc(s.desc)}</div></div></div>`).join("")}</div>` : "")
     + (ranked.length ? `<div class="sec"><h3 class="green">Drops in</h3><div class="src">✓ Revived's own drop table (bfrevive.net)</div>${ranked.map(([p, ns]) => `<div class="place"><b>${qpath(p)}</b>${
         [...ns].sort((a, b) => (b[1] || 0) - (a[1] || 0) || a[0].localeCompare(b[0])).map(([n, c]) => { const i = Dr.ids[n];
         return `<span class="ichip" ${i ? `onclick="go('#/item/${i}')"` : ""}>${i ? `<img src="${iImg(i)}" alt="" onerror="this.remove()">` : ""}${esc(n)}${c ? `<small>${c}%</small>` : ""}</span>`; }).join("")}</div>`).join("")}</div>` : "")
-    + (capPlaces.length ? `<div class="sec"><h3 class="green">Capture here</h3>${capPlaces.map(([p, us]) => `<div class="place"><b>${qpath(p)}</b>${
-        [...us].sort((a, b) => b[1] - a[1] || UMAP[b[0]].r - UMAP[a[0]].r).map(([id, c]) => `<span class="ichip" onclick="go('#/unit/${id}')"><img src="${uImg(id)}" alt="" onerror="this.remove()">${esc(UMAP[id].n)}<small>${c}%</small></span>`).join("")}</div>`).join("")}</div>` : "")
+    + (capPlaces.length ? `<div class="sec"><h3 class="green">Capture here</h3><div class="src">Your chance to get each unit in one run</div>${capPlaces.map(([p, us]) => `<div class="place"><b>${qpath(p)}</b>${
+        [...us].sort((a, b) => b[1][0] - a[1][0] || UMAP[b[0]].r - UMAP[a[0]].r).map(([id, c]) => `<span class="ichip" onclick="go('#/unit/${id}')"><img src="${uImg(id)}" alt="" onerror="this.remove()">${esc(UMAP[id].n)}<small>${c[1]}%</small></span>`).join("")}</div>`).join("")}</div>` : "")
     + (!items.length && !ranked.length && !units.length && !capPlaces.length ? `<div class="empty"><b>Nothing found</b>Try another name.</div>` : "");
 }
 
