@@ -2277,7 +2277,7 @@ function unitSrcHtml(S, id) {
     return `<li class="glink" data-gate="${g}"><b>${esc(S.g[g]?.[0] || `Gate ${g}`)}</b><span class="fxm"><span class="chance">${p}%</span><span class="fxt">per pull</span><span class="fxt">≈${in10(p)}% in 10 pulls</span>${
       st.price ? `<span class="fxt">${st.price}</span>` : ""}${st.feat ? `<span class="boss">This week</span>` : ""}${when ? `<span class="fxt">${when}</span>` : ""}</span></li>`; }, 3)]);
   if (s.c) out.push(["Capture", foldList(s.c, ([m, cap, appear, n, boss, as]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="chance">${cap}%</span><span class="fxt">capture</span>${
-    n > 1 ? `<span class="fxt">×${n}</span>` : ""}${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}${as ? `<span class="fxt">fights as ${unitLink(as)}</span>` : ""}</span></li>`)]);
+    n > 1 ? `<span class="fxt" title="How many of this unit fight in the quest">${n} in the quest</span>` : ""}${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}${as ? `<span class="fxt">fights as ${unitLink(as)}</span>` : ""}</span></li>`)]);
   if (s.r) out.push(["Clear reward", foldList(s.r, ([m, first, n]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="fxt">${first === 1 ? "first clear" : "every clear"}</span>${n > 1 ? `<span class="fxt">×${n}</span>` : ""}</span></li>`)]);
   if (s.s) out.push(["Event shop", foldList(s.s, ([t, price, most, n]) => `<li><b>${esc(S.t[t] || "Event token")} shop</b><span class="fxm"><span class="chance">${price} ${esc(S.t[t] || "tokens")}</span>${
     n > 1 ? `<span class="fxt">for ${n}</span>` : ""}<span class="fxt">buy up to ${most}</span></span></li>`)]);
@@ -2291,7 +2291,7 @@ function enemyHtml(S, id) {
   return `<p class="small" style="margin:0 0 6px">${UMAP[id]?.n ? esc(UMAP[id].n) : "It"} fights in <b>${e.length}</b> quest${e.length > 1 ? "s" : ""} in Revived${
     other ? `. Capturing it there gives another unit${other < e.length ? ` (in ${other} of them; in the rest it can't be captured)` : ""}` : ", but it can't be captured there"}.</p>
     ${foldList(e, ([m, cap, appear, n, boss, got]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm">${cap > 0 ? `<span class="chance">${cap}%</span><span class="fxt">capture: joins as ${unitLink(got)}</span>` : `<span class="fxt">no capture</span>`}${
-      n > 1 ? `<span class="fxt">×${n}</span>` : ""}${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}</span></li>`)}`;
+      n > 1 ? `<span class="fxt" title="How many of this unit fight in the quest">${n} in the quest</span>` : ""}${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}</span></li>`)}`;
 }
 // every unit a summon gate can give: the rarest first, then the best chance
 let gateHide = store.get("bf.ghide", false);  // "Hide units I have"
@@ -2437,7 +2437,9 @@ async function showUnit(id) {
   }
   const chain = await evoChain(id);
   if (nav !== NAV) return;  // left the page while it loaded
-  const mats = (w.evo?.mats || []).map(n => { const m = evoMat(n); return m ? unitMini(m) : `<span class="pill">${esc(n)}</span>`; }).join("");
+  const mats = (w.evo?.mats || []).map(n => { if (/^i\d+$/.test(n)) { const iid = n.slice(1);  // an item (the game's evolution table, game_evo.py)
+    return `<div class="eu" onclick="go('#/item/${iid}')"><img src="${iImg(iid)}" alt="" onerror="this.style.visibility='hidden'"><div class="gname">${esc(I[iid]?.name || "Item")}</div></div>`; }
+    const m = evoMat(n); return m ? unitMini(m) : `<span class="pill">${esc(n)}</span>`; }).join("");
   // SP enhancements: the players' builds from the wiki (the first one's options ticked in the list), else an estimate
   const builds = w.builds || [], spPick = !w.sp?.length ? null : builds.length ? { keys: buildKeys(builds[0], w.sp) } : TAGS.units[id] ? spPicks(id, w.sp) : null;
   const sp = w.sp?.length ? (builds.length ? builds.map((b, k) => `<div class="spb"><div class="bcl"><b>Suggested build</b>${b.name ? ` · ${esc(b.name)}` : ""} · <b>${b.sp} SP</b>${
@@ -2522,7 +2524,7 @@ async function showUnit(id) {
       ${spheres ? `<div id="sugsph">${spheres}</div>` : ""}${elgOk ? `<div id="sugelg"${spheres ? " hidden" : ""}><div class="chipwrap" id="belgtab"><button class="chip on" data-bt="dmg">Damage</button><button class="chip" data-bt="sup">Support</button></div><div id="belglist" class="small dim">Working it out…</div></div>` : ""}</div>` : ""}
     ${sp ? `<div class="sec"><h3>SP Enhancements</h3>${sp}</div>` : ""}
     ${chain.length > 1 || mats ? `<div class="sec"><h3 class="green">Evolution</h3><div class="evo">${chain.map((c, i) => (i ? `<span class="ar">›</span>` : "") + unitMini(c, c === id)).join("")}</div>
-      ${mats ? `<p class="dim small" style="margin:10px 0 0">Materials to evolve this unit${w.evo.zel ? ` · ${esc(w.evo.zel)} Zel` : ""}${w.evo.karma ? ` · ${esc(w.evo.karma)} Karma` : ""}</p><div class="mats">${mats}</div>` : ""}</div>` : ""}
+      ${mats ? `<p class="dim small" style="margin:10px 0 0">Materials to evolve this unit${w.evo.zel ? ` · ${esc(w.evo.zel)} Zel` : ""}${w.evo.karma ? ` · ${esc(w.evo.karma)} Karma` : ""}</p>${w.evo.note ? `<p class="small" style="margin:4px 0 0">${esc(w.evo.note)}</p>` : ""}<div class="mats">${mats}</div>` : ""}</div>` : ""}
     ${similar.length ? `<div class="sec"><h3 class="blue">Similar units</h3><p class="dim small" style="margin:0 0 6px">Same element and roles, for when you don't have this one${similar.some(x => mine.has(x)) ? " (yours first)" : ""}:</p><div class="recent">${similar.map(x => unitMini(x)).join("")}</div></div>` : ""}
     ${id === ELGIF || id === EMGIF ? `<div class="sec"><h3 class="purple">Elgifs</h3><p class="small" style="margin:0 0 8px">${id === ELGIF
       ? "Fuse this tablet into a unit to give it the Elgif (an extra skill) the tablet carries."
@@ -6028,6 +6030,12 @@ window.BFBack = () => {
     ["details", "items", "usrc", "drops"].reduce((p, n) => p.then(() => load(n)), Promise.resolve());
   });
 })();
+// search boxes select their text when you click in or come back to the window, so a new name replaces the old one
+// (players alt-tab between the game and the app; asked 10 Dec 2026)
+(() => { const isQ = el => el && el.tagName === "INPUT" && el.type === "search"; let fresh = null;
+  document.addEventListener("focusin", e => { if (isQ(e.target)) { e.target.select(); fresh = e.target; } });
+  document.addEventListener("mouseup", e => { if (e.target === fresh) { e.preventDefault(); fresh = null; } }, true);
+  window.addEventListener("focus", () => { const el = document.activeElement; if (isQ(el)) el.select(); }); })();
 </script>
 </body>
 </html>
