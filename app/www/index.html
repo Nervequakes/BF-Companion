@@ -803,7 +803,11 @@ const day = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month
 // skill and sphere text with its numbers picked out: "<b>150%</b> boost to Atk for <b>3</b> turns"
 const hl = t => esc(t).replace(/\d+(?:[.,]\d+)?(?:\s*[~-]\s*\d+(?:[.,]\d+)?)?%?/g, m => `<b class="nb">${m}</b>`);
 // the chance to get a unit at least once in 10 pulls of p% each
-const in10 = p => { const v = 100 * (1 - (1 - p / 100) ** 10); return v >= 99.95 ? ">99.9" : v < .1 ? "<0.1" : v < 10 ? v.toFixed(1) : Math.round(v); };
+// the chance of at least one in n tries at p% each (10 pulls; or every copy of a unit in a quest, each rolling its own capture)
+const inN = (p, n) => { const v = 100 * (1 - (1 - p / 100) ** n); return v >= 99.95 ? ">99.9" : v < .1 ? "<0.1" : v < 10 ? v.toFixed(1) : Math.round(v); };
+const in10 = p => inN(p, 10);
+// a capture line's fine print: the game's chance per kill, and how many of that unit one run of the quest has
+const capWhy = (cap, n) => `${cap}% each time you beat it${n > 1 ? `, ${n} of them in one run` : ""}`;
 const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 function modal(html) { $("mbox").innerHTML = html; $("modal").hidden = false; }
 $("modal").onclick = e => { if (e.target.id === "modal" || e.target.closest(".mclose")) $("modal").hidden = true; };
@@ -2289,8 +2293,7 @@ function unitSrcHtml(S, id) {
   if (s.g) out.push(["Summon", foldList(s.g, ([g, p]) => { const st = gateState(S.g[g]), when = st.feat ? st.text.replace(/^Featured (?:this week)?\s*/, "") : st.text === "Always open" ? "" : st.text;
     return `<li class="glink" data-gate="${g}"><b>${esc(S.g[g]?.[0] || `Gate ${g}`)}</b><span class="fxm"><span class="chance">${p}%</span><span class="fxt">per pull</span><span class="fxt">≈${in10(p)}% in 10 pulls</span>${
       st.price ? `<span class="fxt">${st.price}</span>` : ""}${st.feat ? `<span class="boss">This week</span>` : ""}${when ? `<span class="fxt">${when}</span>` : ""}</span></li>`; }, 3)]);
-  if (s.c) out.push(["Capture", foldList(s.c, ([m, cap, appear, n, boss, as]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="chance">${cap}%</span><span class="fxt">capture</span>${
-    n > 1 ? `<span class="fxt" title="How many of this unit fight in the quest">${n} in the quest</span>` : ""}${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}${as ? `<span class="fxt">fights as ${unitLink(as)}</span>` : ""}</span></li>`)]);
+  if (s.c) out.push(["Capture", foldList(s.c, ([m, cap, appear, n, boss, as]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="chance" title="${capWhy(cap, n)}">${n > 1 ? "≈" + inN(cap, n) : cap}%</span><span class="fxt">per run</span>${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}${as ? `<span class="fxt">fights as ${unitLink(as)}</span>` : ""}</span></li>`)]);
   if (s.r) out.push(["Clear reward", foldList(s.r, ([m, first, n]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="fxt">${first === 1 ? "first clear" : "every clear"}</span>${n > 1 ? `<span class="fxt">×${n}</span>` : ""}</span></li>`)]);
   if (s.s) out.push(["Event shop", foldList(s.s, ([t, price, most, n]) => `<li><b>${esc(S.t[t] || "Event token")} shop</b><span class="fxm"><span class="chance">${price} ${esc(S.t[t] || "tokens")}</span>${
     n > 1 ? `<span class="fxt">for ${n}</span>` : ""}<span class="fxt">buy up to ${most}</span></span></li>`)]);
@@ -2303,8 +2306,8 @@ function enemyHtml(S, id) {
   const other = e.filter(r => r[1] > 0).length;
   return `<p class="small" style="margin:0 0 6px">${UMAP[id]?.n ? esc(UMAP[id].n) : "It"} fights in <b>${e.length}</b> quest${e.length > 1 ? "s" : ""} in Revived${
     other ? `. Capturing it there gives another unit${other < e.length ? ` (in ${other} of them; in the rest it can't be captured)` : ""}` : ", but it can't be captured there"}.</p>
-    ${foldList(e, ([m, cap, appear, n, boss, got]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm">${cap > 0 ? `<span class="chance">${cap}%</span><span class="fxt">capture: joins as ${unitLink(got)}</span>` : `<span class="fxt">no capture</span>`}${
-      n > 1 ? `<span class="fxt" title="How many of this unit fight in the quest">${n} in the quest</span>` : ""}${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}</span></li>`)}`;
+    ${foldList(e, ([m, cap, appear, n, boss, got]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm">${cap > 0 ? `<span class="chance" title="${capWhy(cap, n)}">${n > 1 ? "≈" + inN(cap, n) : cap}%</span><span class="fxt">per run: joins as ${unitLink(got)}</span>` : `<span class="fxt">no capture</span>`}${
+      n > 1 && !(cap > 0) ? `<span class="fxt">${n} of them in one run</span>` : ""}${appear < 100 ? `<span class="fxt">in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}</span></li>`)}`;
 }
 // every unit a summon gate can give: the rarest first, then the best chance
 let gateHide = store.get("bf.ghide", false);  // "Hide units I have"
@@ -5567,7 +5570,8 @@ function setTitle(t, sub) {
   $("viewmode").hidden = sub || !["units", "favs"].includes(tab); $("favtab").hidden = !!sub;
   if (!sub) $("share").hidden = true;
 }
-function showMissing() { $("page").innerHTML = `<div class="empty"><b>Not found</b></div>`; }
+// a link to something that's gone (a unit taken out as a placeholder, an old gate): not under the last page's name
+function showMissing() { setTitle("Not found", true); $("page").innerHTML = `<div class="empty"><b>Not found</b><p class="small dim">It isn't in the app (any more).</p></div>`; }
 function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
 const scrollPos = {};
 // counts page changes: a page that finishes loading after you've moved on doesn't draw over the new one
