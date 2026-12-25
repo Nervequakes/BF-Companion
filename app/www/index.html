@@ -149,6 +149,7 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .about .news ul { margin: 4px 0 6px; padding-left: 18px; font-size: 12.5px; } .about .news li { margin: 3px 0; } .about .news summary { font-size: 12.5px; color: var(--accent); }
 .farm li { padding: 5px 0; cursor: pointer; } .farm .small { margin-top: 1px; }
 .badge.wk { background: linear-gradient(#ff9ad5, #b0306f); border-color: #ffd0ea; cursor: pointer; }
+.hero .badge { box-sizing: border-box; min-height: 22px; }  /* a row without a picture badge (Light, Female) is as tall as one with */
 .top .crest { cursor: pointer; }
 .about p { margin: 6px 0; font-size: 13px; } .about .big { font: 18px Rodin, Arial, sans-serif; text-shadow: var(--ol); margin: 4px 0 2px; }
 .about .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; } .about .facts div { background: rgba(0,0,0,.35); border-radius: 8px; padding: 6px 2px; }
@@ -343,7 +344,8 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .gtag { flex: none; font-size: 10px; padding: 2px 7px; border-radius: 5px; text-shadow: var(--ol); border: 1px solid rgba(255,255,255,.35); margin-top: 1px; background: linear-gradient(#6d7a99, #3a4663); font-family: Rodin, Arial, sans-serif; }
 .gtag.craft { background: linear-gradient(#5aa8ff, #1e5fe0); } .gtag.raid { background: linear-gradient(#ff9a3c, #c73a0e); } .gtag.quests { background: linear-gradient(#7ad67a, #2a8f3a); }
 .gtag.achievement, .gtag.questreward, .gtag.grandquestreward, .gtag.grandquest, .gtag.clearreward { background: linear-gradient(#ffe38a, #c98a16); } .gtag.exchange, .gtag.shop { background: linear-gradient(#d7a6ff, #7a3fc4); }
-.gtag.drops, .gtag.capture { background: linear-gradient(#7ad67a, #2a8f3a); } .gtag.summon, .gtag.gift { background: linear-gradient(#ff9ad5, #b0306f); } .gtag.eventshop { background: linear-gradient(#d7a6ff, #7a3fc4); } .gtag.frontier { background: linear-gradient(#7fd3ff, #1f6fb0); } .gtag.arena { background: linear-gradient(#ff8a7a, #b8322e); }
+.gtag.drops, .gtag.capture { background: linear-gradient(#7ad67a, #2a8f3a); } .gtag.summon, .gtag.gift { background: linear-gradient(#ff9ad5, #b0306f); } .gtag.eventshop { background: linear-gradient(#d7a6ff, #7a3fc4); } .gtag.frontier { background: linear-gradient(#7fd3ff, #1f6fb0); } .gtag.dailytasks { background: linear-gradient(#8ff0c0, #1f9a6a); }
+.grates { margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,.25); } .grates div { display: flex; gap: 6px; align-items: baseline; } .grates div span { flex: 1; } .gtag.arena { background: linear-gradient(#ff8a7a, #b8322e); }
 .glink { cursor: pointer; } .glink b::after { content: " ›"; color: var(--gold); }
 .gate { display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-top: 1px solid rgba(255,255,255,.07); cursor: pointer; } .gate b { flex: 1; font-weight: normal; }
 .gate .n { font-size: 11px; color: var(--dim); white-space: nowrap; }
@@ -2089,7 +2091,7 @@ const getLine = g => { const short = g.mats ? craftShort(g) : [];
 // the ways Revived has to get an item: its server's quest drops, clear rewards and shops (bfrevive.net's item finder),
 // its raid tables, and Synthesis when every material can be had (revived_get.py drops the rest: the wiki's places are
 // the global game's, and the game files' old rewards made items look obtainable that aren't)
-const REVIVED = new Set(["Drops", "Clear reward", "Shop", "Raid", "Arena", "Achievement", "Craft", "Frontier", "Grand Quest", "Gift"]);  // Arena: rank-up rewards; achievements: the running ones; Frontier: Gate, Rift, Spire milestones and Hunter ranks; Grand Quest: its quests' rewards; Gift: Revived's gifts to every player (revived_get.GIFTS)
+const REVIVED = new Set(["Drops", "Clear reward", "Shop", "Raid", "Arena", "Achievement", "Craft", "Frontier", "Grand Quest", "Gift", "Daily Tasks"]);  // Arena: rank-up rewards; achievements: the running ones; Frontier: Gate, Rift, Spire milestones and Hunter ranks; Grand Quest: its quests' rewards; Gift: Revived's gifts to every player (revived_get.GIFTS)
 const revGet = s => (s?.get || []).filter(x => REVIVED.has(x.kind));
 const NOGET = "No way to get it in Revived right now";
 const nogTag = s => s?.ok === 0 ? `<span class="nog">not in Revived now</span>` : "";
@@ -2318,7 +2320,7 @@ function enemyHtml(S, id) {
 // every unit a summon gate can give: the rarest first, then the best chance
 let gateHide = store.get("bf.ghide", false);  // "Hide units I have"
 async function showGate(g) {
-  const nav = NAV, S = await load("usrc"), G = S.g?.[g];
+  const nav = NAV, [S, R] = await Promise.all([load("usrc"), load("rates")]), G = S.g?.[g], rates = R?.[g];  // rates: the gate's Rates text (master_extra.py)
   if (nav !== NAV) return;  // left the page while it loaded
   if (!G) return showMissing();
   setTitle(G[0], true);
@@ -2329,7 +2331,8 @@ async function showGate(g) {
   $("page").innerHTML = `<div class="sec"><h3 class="purple">${esc(G[0])}</h3><p class="small" style="margin:0">${list.length} units${top ? ` · ${top} of them 7★ or Omni${omni ? ` (${omni} Omni)` : ""}` : ""}</p>
     <p class="small" style="margin:4px 0 0" id="gwhen">${st.price ? `<b>${st.price}</b> · ` : ""}${st.feat ? `<span class="boss">This week</span> ` : ""}${st.text}${G[1] & 2 && !st.open ? " (a rotating gate opens only in its featured weeks)" : ""}</p>${
     mine.size ? `<p class="small" style="margin:4px 0 0">You have <b>${have}</b> of them in your box.</p>` : ""}
-    <p class="small dim" style="margin:4px 0 0">Chance per pull, price and dates from Revived's game server, and the chance to get the unit at least once in 10 pulls.</p>
+    <p class="small dim" style="margin:4px 0 0">Chance per pull, price and dates from Revived's game server, and the chance to get the unit at least once in 10 pulls.</p>${
+    rates?.length ? `<div class="grates"><b class="small">Rates</b>${rates.map(([k, p, n, e]) => `<div class="small"><span>${esc(k)}</span><b>${p}%</b><span class="dim" style="flex:none">${n} unit${n > 1 ? "s" : ""}, ${e}% each</span></div>`).join("")}<p class="small dim" style="margin:2px 0 0">The gate's own Rates text in Revived's game data.</p></div>` : ""}
     ${have ? `<div class="chipwrap" style="margin-top:8px"><button class="chip ${gateHide ? "on" : ""}" id="ghide">Hide units I have</button></div>` : ""}
     <div class="btnrow" style="margin:8px 0 0"><button class="gbtn small blue" id="gpulls">Pulls picture from this gate</button></div></div><div id="glist"></div>`;
   $("gpulls").onclick = () => go(`#/pulls/${g}`);
@@ -2589,7 +2592,7 @@ let sType = store.get("bf.stype", "All"), sRev = store.get("bf.srev", false);
 if (sType === "Materials") sType = "Items";  // the chip's old name
 let sEl = store.get("bf.sel", "");  // only spheres whose effect names this element ("boost to Atk of Fire types"), "" any
 // only what Revived gives one way (items.json "get" kinds: a quest drop, a shop, a raid…), "" any way
-const SGET = [["Craft", "Craft"], ["Shop", "Shop"], ["Raid", "Raid"], ["Frontier", "Frontier"], ["Arena", "Arena"], ["Achievement", "Achievement"],
+const SGET = [["Craft", "Craft"], ["Shop", "Shop"], ["Daily Tasks", "Daily Tasks"], ["Raid", "Raid"], ["Frontier", "Frontier"], ["Arena", "Arena"], ["Achievement", "Achievement"],
   ["Grand Quest", "Grand Quest"], ["Clear reward", "Quest reward"], ["Drops", "Quest drop"]];
 let sSrc = store.get("bf.ssrc", "");
 const fromSrc = (s, k) => !k || (s.get || []).some(g => g.kind === k);
