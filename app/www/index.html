@@ -68,8 +68,9 @@ select { text-shadow: var(--ol); font-size: 13px; }
   background: var(--steel) center / cover; border-bottom: 3px solid var(--gold); box-shadow: 0 3px 0 var(--gold3), 0 8px 18px rgba(0,0,0,.7); }
 .top .crest { height: 42px; filter: drop-shadow(0 2px 3px #000); }
 .top h1 { font-size: 19px; margin: 0; text-shadow: var(--ol); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.top .back { display: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: radial-gradient(circle at 40% 35%, #6ab0ff, #1a4fd0 60%, #0f2f8a);
-  box-shadow: 0 0 0 2px var(--gold), 0 0 0 3px #000; font-size: 20px; text-shadow: var(--ol); }
+.top .back { display: none; width: 44px; height: 40px; padding: 0; border-radius: 9px; background: none; border: 7px solid transparent; border-image: url(/static/btn_b.png) 16 fill / 7px stretch;
+  box-shadow: 0 2px 4px rgba(0,0,0,.8); cursor: pointer; }  /* the game's gold-framed button, like .gbtn */
+.top .back svg { width: 18px; height: 18px; filter: drop-shadow(0 0 1px #000) drop-shadow(0 1px 1px #000); }
 body.sub .top .back { display: grid; place-items: center; } body.sub .top .crest { display: none; }
 .iconbtn { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--gold2); background: linear-gradient(#0a1020, #121a36); display: grid; place-items: center; }
 .iconbtn svg { width: 20px; height: 20px; } .iconbtn.on { border-color: var(--accent); color: var(--accent); }
@@ -743,7 +744,7 @@ body.boxedit .totop { bottom: calc(var(--navh) + 78px); } body.boxedit .toast { 
 <body>
 <div id="splash"><img src="/static/title.jpg" alt=""><div class="sl">Loading…</div></div>
 <header class="top">
-  <button class="back" id="back" aria-label="Back">‹</button>
+  <button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button>
   <img class="crest" id="about" src="/static/logo.png" alt="About BF Companion" role="button" tabindex="0">
   <h1 id="title">Units</h1>
   <button class="iconbtn" id="favtab" title="Favorites" aria-label="Favorites"><img src="/static/star_fav.png" alt=""></button>
