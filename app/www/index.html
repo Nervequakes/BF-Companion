@@ -330,6 +330,10 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .tag.ubb { background: linear-gradient(#ff7ab0, #b8237a); } .tag.sbb { background: linear-gradient(#7ad6ff, #1e8fe0); }
 .sk .nm { font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); color: var(--accent); font-size: 14px; }
 .sk p { margin: 5px 0 0; color: #ece6d6; }
+.fxic { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 5px 0 2px; }
+.fxc { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #cfe3ff; padding: 1px 7px 1px 1px; border-radius: 6px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); cursor: help; }
+.fxc i { flex: none; width: 22px; height: 22px; background: url(static/fx_icons.png) no-repeat; background-size: 352px auto; border-radius: 3px; }
+.bmv .fxic { margin: 4px 0 0; }
 .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .pill { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: var(--dim); }
 .note { margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: rgba(0,0,0,.45); border-left: 3px solid var(--blue); color: #c8d6ff; font-size: 12.5px; white-space: pre-line; overflow-wrap: anywhere; }
@@ -2036,13 +2040,19 @@ function skillList(list) {
 document.addEventListener("click", e => { const b = e.target.closest(".dbbtab"); if (!b) return; const box = b.closest(".dbbsw");
   box.querySelectorAll(".dbbtab").forEach(x => x.classList.toggle("on", x === b));
   box.querySelectorAll(".dbbone").forEach(x => x.hidden = x.dataset.dbbi !== b.dataset.dbbi); });
+// the game's battle status icons a skill puts on (fxicons.json + static/fx_icons.png, fx_icons.py): Atk Up, Stealth, Doom...
+// unit BB/SBB/UBB and boss moves; Leader and Extra Skills have none in the game. Each icon with its name; tap/hover for what it does
+let FXI = null, FX_CUR = null;
+const loadFx = async () => FXI || (FXI = (await load("fxicons")) || { i: [], u: {}, s: {} });
+const fxChips = cells => cells?.length && FXI ? `<div class="fxic">${cells.map(c => { const [l, d] = FXI.i[c] || ["", ""];
+  return `<span class="fxc" title="${esc(d ? `${l}: ${d}` : l)}"><i style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>${esc(l)}</span>`; }).join("")}</div>` : "";
 function skillBlock(s) {
   const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", "UBB": "ubb", "SBB": "sbb", "BB": "" }[s.kind] ?? "";
   const pills = [s.bc && s.kind !== "Dual BB" ? `${s.bc} BC` : "", s.hits ? `${s.hits} hits` : "", s.type].filter(Boolean);
   const pid = s.partner && unitIdByName(s.partner);
   return `<div class="sk"><div class="kn"><span class="tag ${cls}">${s.kind}</span><span class="nm">${esc(s.name)}</span></div>
     ${s.partner ? `<a class="dbbp" href="${pid ? `#/unit/${pid}` : "#"}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span>with <b>${esc(s.partner)}</b></span></a>` : ""}
-    <p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${pills.length ? `<div class="pills">${pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div>` : ""}
+    ${fxChips(FX_CUR?.[s.kind])}<p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${pills.length ? `<div class="pills">${pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div>` : ""}
     ${s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, g, r, u]) => `<span class="pill ${rvBetter([l, g, r]) ? "up" : "down"}">${esc(l)} ${g}${u} → ${r}${u}</span>`).join("")}</div>` : ""}
     ${s.item ? `<div class="note" style="border-color:#b382ff">Needs: ${esc(s.item)}</div>` : ""}
     ${s.fx?.length ? `<details><summary>Numbers</summary><ul class="fx">${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? `<span class="fxm">${e.d ? `<span class="fxd">${esc(/^9{3,}\s*turns?$/i.test(e.d.trim()) ? (/\bko\b/i.test(e.p) ? "until used" : "whole battle") : e.d)}</span>` : ""}${e.t ? `<span class="fxt">${esc(e.t)}</span>` : ""}</span>` : ""}</li>`).join("")}</ul></details>`
@@ -2454,7 +2464,7 @@ async function showUnit(id) {
   if (prev) $("uprev").onclick = () => location.replace(`#/unit/${prev}`);
   if (next) $("unext").onclick = () => location.replace(`#/unit/${next}`);
   window.scrollTo(0, 0);
-  const [w, D, I] = await data;
+  const [w, D, I] = await data; await loadFx(); FX_CUR = FXI.u[id] || null;
   if (nav !== NAV) return;  // left the page while it loaded
   const d = D[id] || {};
   $("hmeta").innerHTML = [w.maxlv ? `<span class="badge">Max Lv ${w.maxlv}</span>` : "", w.gender ? `<span class="badge">${SEX[w.gender] ? `<img src="/static/sex_${SEX[w.gender][0]}.png" alt="">${SEX[w.gender][1]}` : `<img src="/static/sex_o.png" alt="">${esc(w.gender)}`}</span>` : "",
@@ -2974,7 +2984,7 @@ function bossMove(B, r, setBy) {
     : /^(?:gradually )?restores|fully restores/.test(t) ? "heal" : /your units|one of your units|one unit's/.test(t) ? "deb" : t ? "buf" : "line";
   // a line of talk (a name like "[Legato's power compels you…]" or "Hahahaha!") reads as speech
   const talk = name && kind === "skill" && (/^[[(“"]/.test(name) || /[.!?…]$/.test(name));
-  return { group, name, talk, mods, fx, cat, unnamed: !name };
+  return { group, name, talk, mods, fx, cat, unnamed: !name, sk };
 }
 // what to watch out for, read from all its moves' effects
 const BOSS_WARN = [[/% of (?:max|current) hp as/, "HP % damage"], [/pierc/, "Piercing hits"], [/removes buffs from (?:all your units|one of your units)|removes the buffs of/, "Removes your buffs"],
@@ -2984,6 +2994,11 @@ const BOSS_WARN = [[/% of (?:max|current) hp as/, "HP % damage"], [/pierc/, "Pie
   [/reduces (?:all your units'|one unit's) (?:atk|def|rec)/, "Lowers your stats"], [/restores [\d–]+ hp to itself|gradually restores [\d–]+ hp to itself|fully restores hp/, "Heals itself"],
   [/ummons|brings back/, "Summons allies"], [/shield|damage taken by itself|less damage|stealth/, "Shields or cuts damage"], [/damage counter|counter/, "Counters"]];
 const bossWarn = (B, rules) => { const t = rules.map(r => bossFx(B.s[r[4]]?.[1]).toLowerCase()).join(" | "); return BOSS_WARN.filter(([re]) => re.test(t)).map(([, l]) => l); };
+// the chances of one move tried more than once, in plain words: [50, 100] -> "for sure, 50% chance of one more"
+const bossTries = T => { T = [...T].sort((a, b) => b - a); const sure = T.filter(p => p >= 100).length, maybe = T.filter(p => p < 100);
+  const list = maybe.length > 1 ? `${maybe.slice(0, -1).map(p => `${p}%`).join(", ")} and ${maybe[maybe.length - 1]}% chances` : `${maybe[0]}% chance`;
+  return sure ? `Always used${sure > 1 ? ` ${sure} times` : ""}${maybe.length ? ` · ${list} it's used again${T.length > 2 ? ` (up to ${T.length} times)` : ""}` : ""}`
+    : `Up to ${T.length} times: ${list}`; };
 const BOSS_GI = { "-1": "⚑", 0: "↻", 1: "⟳", 3: "♥", 4: "♥", 5: "↪", 6: "⚑" };
 function bossAI(B, rules, acts) {
   const setBy = {};  // flag -> the move that turns it on, so "flag 1 is ON" reads "after it uses <move>"
@@ -2994,7 +3009,12 @@ function bossAI(B, rules, acts) {
     if (!groups.has(k)) groups.set(k, { g: m.group, list: [] });
     // the same move again in a row: "×2"; the same name with another effect (Energy Swap to each element): one card, each option listed
     const L = groups.get(k).list, last = L[L.length - 1], key = JSON.stringify([m.name, m.mods, m.fx]), near = JSON.stringify([m.name, m.mods]);
-    if (last && last.key === key && last.alts.length === 1) last.n++;
+    // the same move again with only another chance (Svarog at 50%, then Svarog for sure): one card, "for sure, 50% chance of one more"
+    const pct = x => +(x.mods.find(s => /^\d+%$/.test(s)) || "100%").slice(0, -1), rest = x => JSON.stringify([x.name, x.fx, x.mods.filter(s => !/^\d+%$/.test(s))]);
+    // (anywhere under the same heading: another rule can sit between them in the game's list)
+    const twin = m.name && L.find(x => x.alts.length === 1 && rest(x) === rest(m) && (x.tries || pct(x) !== pct(m)));
+    if (twin) { (twin.tries ||= [pct(twin)]).push(pct(m)); twin.mods = twin.mods.filter(s => !/^\d+%$/.test(s)); }
+    else if (last && last.key === key && last.alts.length === 1) last.n++;
     else if (last && last.near === near && m.name && !last.alts.includes(m.fx)) { last.alts.push(m.fx); if (m.cat === "atk") last.cat = "atk"; }
     else L.push({ ...m, key, near, n: 1, alts: [m.fx] }); }
   // "After it uses X": shown inside X's card, as what it does next (a heading of its own only when X isn't found)
@@ -3005,17 +3025,17 @@ function bossAI(B, rules, acts) {
     if (host) { host.after.push(...G.list); groups.delete(k); } }
   const sorted = [...groups.values()].sort((a, b) => a.g[0] - b.g[0] || (a.g[2] || 0) - (b.g[2] || 0));
   const card = (m, d = 0) => `<div class="bmv ${m.cat}"><div class="bmt">${m.unnamed ? `<span class="dim">Unnamed skill</span>` : m.talk && !m.fx && m.alts.length < 2 ? `<span class="bsay">says</span> <i>“${esc(m.name.replace(/^[“"]|[”"]$/g, ""))}”</i>` : m.talk ? `<i>${esc(m.name)}</i>` : `<b>${esc(m.name)}</b>`}${m.n > 1 ? ` <span class="bx">×${m.n}</span>` : ""}</div>${
-    m.mods.length ? `<div class="bmm">${m.mods.map(x => `<span>${esc(x)}${m.alts.length > 1 && /^\d+%$/.test(x) ? " each" : ""}</span>`).join("")}</div>` : ""}${
-    m.alts.length > 1 ? `<div class="bfx">One of:</div><ul class="balt">${m.alts.map(f => `<li>${esc(f || "nothing")}</li>`).join("")}</ul>` : m.fx ? `<div class="bfx">${esc(m.fx)}</div>` : ""}${
+    (m.mods.length || m.tries) ? `<div class="bmm">${m.tries ? `<span>${esc(bossTries(m.tries))}</span>` : ""}${m.mods.map(x => `<span>${esc(x)}${m.alts.length > 1 && /^\d+%$/.test(x) ? " each" : ""}</span>`).join("")}</div>` : ""}${
+    (m.alts.length < 2 && m.fx ? fxChips(FXI?.s[m.sk]) : "") + (m.alts.length > 1 ? `<div class="bfx">One of:</div><ul class="balt">${m.alts.map(f => `<li>${esc(f || "nothing")}</li>`).join("")}</ul>` : m.fx ? `<div class="bfx">${esc(m.fx)}</div>` : "")}${
     m.after.length && d < 6 ? `<div class="bthen"><div class="bthh">↪ ${m.after.every(x => x.talk && !x.fx) ? "Then it says" : m.after.some(x => x.talk && !x.fx) ? "Then" : "Then it uses"}</div>${m.after.map(x => card(x, d + 1)).join("")}</div>` : ""}</div>`;
   const n = +(acts.match(/\d+/) || [1])[0];
   return `<div class="bmh"><b>Its moves</b>${acts ? `<span class="bacts">${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} action${acts.startsWith("1 ") ? "" : "s"} a turn</span>` : ""}</div>
-    <details class="bhow"><summary>How it picks a move</summary><p>Each action, it goes down its list in the game's order and uses the first move whose condition is met${n > 1 ? `. It acts ${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} times a turn, so one move can come more than once` : ""}. Under each heading the moves are in that order. A % is the chance it uses the move when its turn comes to it.</p>
+    <details class="bhow"><summary>How it picks a move</summary><p>Each action, it goes down its list in the game's order and uses the first move whose condition is met${n > 1 ? `. It acts ${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} times a turn, so one move can come more than once` : ""}. Under each heading the moves are in that order. A % is the chance it uses the move when its turn comes to it. When the game lists the same move more than once with different chances, it's one card here: “Always used · 50% chance it's used again” means it surely comes once and may come a second time.</p>
     <p class="blegend"><span class="atk">Attack</span><span class="deb">Weakens your squad (no damage)</span><span class="buf">Boosts or guards itself</span><span class="heal">Heals</span><span class="sum">Summons</span><span class="line">Only talks (no effect)</span></p></details>${
     sorted.map(G => `<div class="bgrp"><div class="bgh"><span>${BOSS_GI[G.g[0]] || "•"}</span>${esc(G.g[1])}</div>${G.list.map(x => card(x)).join("")}</div>`).join("")}`;
 }
 async function showBoss(id) {
-  const nav = NAV, [B, I] = await Promise.all([loadBoss(), load("items")]); if (nav !== NAV) return;
+  const nav = NAV, [B, I] = await Promise.all([loadBoss(), load("items"), loadFx()]); if (nav !== NAV) return;
   const b = B?.b[id]; if (!b) return showMissing();
   setTitle(b[0], true);
   const A = B.a[id] || [], P = B.p[id] || {}, pats = [...new Set(A.map(x => x[5]))].filter(k => P[k]);
