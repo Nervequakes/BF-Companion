@@ -79,7 +79,7 @@ body.sub .top .back { display: grid; place-items: center; } body.sub .top .crest
 /* bottom navigation: the game's own footer buttons */
 .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 6px; padding: 5px 8px 4px; padding-bottom: max(4px, env(safe-area-inset-bottom));
   background: var(--steel) center / cover; border-top: 3px solid var(--gold); box-shadow: 0 -3px 0 var(--gold3), 0 -8px 18px rgba(0,0,0,.7); }
-.nav button { padding: 0; border: 0; background: none; width: min(68px, calc((100vw - 52px) / 6)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nav button { padding: 0; border: 0; background: none; width: min(68px, calc((100vw - 52px) / 7)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .nav button img { width: 100%; height: auto; max-height: 64px; display: block; margin: 0 auto; transition: transform .15s, filter .15s; filter: brightness(.7) saturate(.7) drop-shadow(0 2px 2px #000); }
 .nav button.on img { filter: drop-shadow(0 0 5px rgba(255,215,106,.9)) drop-shadow(0 2px 2px #000); transform: translateY(-3px) scale(1.06); }
 .nav button:active img { transform: scale(.94); }
@@ -598,6 +598,19 @@ h1, h2, h3, .t, .gname { text-wrap: balance; } p, li, .small, .hint, .eff, .lore
 .bnote { font-size: 12.5px; color: #cfd3dc; margin-top: 6px; }
 .bfcc { margin-top: 8px; } .bfcc .chip small { opacity: .7; margin-left: 3px; } .bfpostbtn { width: 100%; margin-top: 10px; }
 .bform { height: 300px; margin: 0 0 10px; } .bform.small { height: 230px; } .bform .slot { pointer-events: none; }
+/* Summoner Arc tab */
+.sact { margin: 0 10px 10px; } .sact p { margin: 0 0 6px; }
+.saland { font-family: Rodin, Arial, sans-serif; font-size: 15px; margin: 14px 10px 4px; text-shadow: var(--ol); color: var(--orange); }
+.sabb { padding: 8px; margin: 6px 0 0; border-radius: 9px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); }
+.sabb .tag { margin-right: 6px; } .sabb .bc { float: right; font-size: 11px; color: var(--orange); text-shadow: var(--ol); }
+.sabb .safx { font-size: 12.5px; margin-top: 5px; line-height: 1.4; }
+.salv { display: grid; grid-template-columns: 44px 1fr; gap: 0 8px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.07); font-size: 12.5px; }
+.salv > b { font-family: Rodin, Arial, sans-serif; color: var(--orange); text-shadow: var(--ol); font-weight: normal; }
+.salv .safx { color: #cfd6e6; font-size: 11.5px; margin-top: 2px; } .salv .safx i { color: #fff; font-style: normal; }
+.saab { padding: 8px; margin: 6px 0 0; border-radius: 9px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); }
+.saab summary { cursor: pointer; } .saab .tbl td:last-child { text-align: left; white-space: normal; }
+.sa-get { font-size: 12px; } .sa-get .no { color: #ff9a8a; }
+.saw { font-size: 11px; color: #ff9a8a; text-shadow: var(--ol); }
 .bhero { border-top: 3px solid var(--bel, var(--gold2)); } .bhtitle { font-family: Rodin, Arial, sans-serif; font-size: 19px; text-shadow: var(--ol); line-height: 1.25; }
 .bacts { display: flex; gap: 8px; margin-top: 12px; } .bacts .gbtn { flex: 1; } .bvbig .bvn { margin-left: 6px; padding: 0 7px; border-radius: 999px; background: rgba(0,0,0,.35); }
 .bnotes { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); white-space: pre-wrap; font-size: 13.5px; line-height: 1.5; } .bnh { font-weight: 700; color: var(--accent); margin-bottom: 4px; white-space: normal; }
@@ -788,6 +801,9 @@ body.boxedit .totop { bottom: calc(var(--navh) + 78px); } body.boxedit .toast { 
     <div class="bar2"><div class="searchrow"><input id="bq" type="search" placeholder="Search bosses: name, quest or skill…" autocomplete="off"></div></div><div class="scroller wrap" id="bchips"></div>
     <div class="count" id="bcount"></div><div id="blist" style="padding-top:10px"></div>
   </section>
+  <section class="view" id="v-sa">
+    <div class="bar2"><div class="searchrow"><input id="saqin" type="search" placeholder="Search arms, skills, quests, drops…" autocomplete="off"></div></div><div class="scroller wrap" id="sachips"></div><div id="sabody" style="padding-top:6px"></div>
+  </section>
   <section class="view" id="v-favs"><div id="frecent"></div><div id="fbox"></div><div class="count" id="fcount"></div><div id="flist"></div><div id="fmine"></div></section>
   <section class="view" id="v-team"></section>
   <section id="page"></section>
@@ -799,6 +815,7 @@ body.boxedit .totop { bottom: calc(var(--navh) + 78px); } body.boxedit .toast { 
   <button data-tab="spheres" aria-label="Items"><img src="/static/nav_item.png" alt=""></button>
   <button data-tab="drops" aria-label="Quests"><img src="/static/nav_quest.png" alt=""></button>
   <button data-tab="bosses" aria-label="Bosses"><img src="/static/nav_boss.png" alt=""></button>
+  <button data-tab="sa" aria-label="Summoner Arc"><img src="/static/nav_sa.png" alt=""></button>
   <button data-tab="team" aria-label="Team builder"><img src="/static/nav_team.png" alt=""></button>
 </nav>
 <button class="gbtn blue cmpbar" id="cmpbar" hidden></button>
@@ -3209,6 +3226,126 @@ function questsHtml(B, I, q) {
       ${first.length ? `<div class="brow"><b>First clear</b>${first.join("")}</div>` : ""}
       ${bosses.length ? `<div class="brow"><b>Bosses</b>${bosses.map(b => `<span class="bdrop" data-boss="${b}">${B.b[b][4] ? `<img src="${uImg(B.b[b][4])}" alt="" onerror="this.remove()">` : ""}${esc(B.b[b][0])}<em class="hp">${hpShort(B.b[b][3])} HP</em></span>`).join("")}</div>` : ""}</div>`; }).join("")}${
     list.length === 25 ? `<div class="src">Showing the first 25: type more of the name to narrow it down.</div>` : ""}</div>`;
+}
+// ---------------- Summoner Arc: the summoner's weapons (arms), story quests, ability tree and levels ----------------
+// from the user's research workbook (BF_Revive_Complete.xlsx, its SA sheets: the game's own Summoner Arc tables); sa_extra.py
+const SA_SECS = [["arms", "Arms"], ["quests", "Quests"], ["abilities", "Abilities"], ["elements", "Element levels"], ["levels", "Summoner levels"]];
+let saSec = store.get("bf.sasec", "arms"), saEl = store.get("bf.sael", "Fire"), saLand = store.get("bf.saland", "");
+const SA_SRC = `<div class="src">From the game's own Summoner Arc tables, read from Revived's files</div>`;
+const saStars = r => STAR.repeat(Math.max(1, r));
+const saGet = A => A.start ? "You start with it"
+  : A.get.length ? A.get.map(([q, n, ok]) => ok ? `First clear of <b>${esc(n)}</b>` : `<span class="no">From ${esc(n)}, a quest that isn't in Revived now</span>`).join(" · ")
+  : `<span class="dim">How to get it isn't in the data</span>`;
+const saChips = (box, list, cur, set) => { box.innerHTML = ""; for (const [k, l] of list) { const c = chip(l, k === cur);
+  c.onclick = () => { set(k); [...box.children].forEach(x => x.classList.toggle("on", x === c)); }; box.append(c); } };
+// a quest in the Quests tab, where its bosses and more are
+const saQuest = name => { $("dq").value = name; saveDropSearch(); tabsDrawn.delete("drops"); go("#/drops"); };
+// an unlock line with the effect of each weapon skill and EX skill it names
+const saUnlock = (D, t) => { const fx = [...t.matchAll(/"([^"]+)" (Weapon|EX) Skill/g)].filter(m => D.wsk[m[1]]).map(m => `<div class="safx"><i>${esc(m[1])}</i> (${m[2] === "EX" ? "EX skill" : "weapon skill"}): ${esc(D.wsk[m[1]])}</div>`).join("");
+  return `<div>${esc(t)}${fx}</div>`; };
+// one Summoner Arc row, card or table, shared by the sections and the search
+const saArmItem = (A, why) => { const d = document.createElement("div"); d.className = "item";
+  d.innerHTML = `<div style="min-width:0;flex:1"><div class="t">${esc(A.n)}</div><div class="badges" style="margin-top:3px"><span class="badge">${saStars(A.r)}</span><span class="badge">Max Lv ${A.max}</span>${A.sk.Fire?.[2] ? `<span class="badge">UBB</span>` : ""}</div>
+    <div class="s sa-get">${saGet(A)}</div>${why ? `<div class="s small" style="margin-top:3px">${why}</div>` : ""}</div>`;
+  d.onclick = () => go(`#/arm/${A.id}`); return d; };
+const saDrop = (I, [k, id, amt, pct]) => k === "u" ? (UMAP[id] ? `<span class="bdrop" data-unit="${id}"><img src="${uImg(id)}" alt="" onerror="this.remove()">${esc(UMAP[id].n)}${pct != null ? `<em>${pct}%</em>` : ""}</span>` : "")
+  : k === "i" ? `<span class="bdrop" data-item="${id}"><img src="${iImg(id)}" alt="" onerror="this.remove()">${esc(I[id]?.name || `Item ${id}`)}${amt > 1 ? ` ×${amt}` : ""}${pct != null ? `<em>${pct}%</em>` : ""}</span>`
+  : `<span class="bdrop">${k === "z" ? "Zel" : "Karma"}${amt > 1 ? ` ×${fmt(amt)}` : ""}${pct != null ? `<em>${pct}%</em>` : ""}</span>`;
+const saQCard = (I, [id, n, land, d, e, first, ok, drops], where) => {
+  const units = drops.filter(x => x[0] === "u").map(x => saDrop(I, x)).filter(Boolean), items = drops.filter(x => x[0] !== "u").map(x => saDrop(I, x));
+  return `<div class="bqc"><div class="bqt">${where ? `<span class="dim">${esc([land, d].filter(Boolean).join(" › "))} ›</span> ` : ""}<b class="ulink" data-sq="${esc(n)}">${esc(n)}</b>${ok ? "" : ` <span class="saw">not in Revived now</span>`}</div>
+    ${e ? `<div class="bqm"><span>${e} energy</span></div>` : ""}
+    ${first.length ? `<div class="brow"><b>First clear</b>${first.map(f => `<span class="bdrop">${esc(f)}</span>`).join("")}</div>` : ""}
+    ${items.length ? `<div class="brow"><b>Drops</b>${items.join("")}</div>` : ""}
+    ${units.length ? `<div class="brow"><b>Units</b>${units.join("")}</div>` : ""}</div>`; };
+const saQLinks = box => { box.querySelectorAll("[data-sq]").forEach(x => x.onclick = () => saQuest(x.dataset.sq));
+  box.querySelectorAll("[data-unit]").forEach(x => x.onclick = () => go(`#/unit/${x.dataset.unit}`));
+  box.querySelectorAll("[data-item]").forEach(x => x.onclick = () => go(`#/item/${x.dataset.item}`)); };
+const saAbCard = ([n, L]) => { const last = L[L.length - 1];
+  return `<details class="saab"><summary><b>${esc(n)}</b> <span class="dim small">· ${L.length} level${L.length > 1 ? "s" : ""}</span><div class="small" style="margin-top:3px">Max: ${esc(last[2])}</div></summary>
+    <table class="tbl" style="margin-top:6px"><tr><th>Lv</th><th>SP</th><th style="text-align:left">Effect</th></tr>${L.map(([lv, c, t]) => `<tr><td>${lv}</td><td>${fmt(c)}</td><td>${esc(t)}</td></tr>`).join("")}</table></details>`; };
+// the search: every word must be found (arms: name, skills and what they do; quests: name, place, rewards, drops, units)
+function saSearch(D, I, q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean), has = t => { t = t.toLowerCase(); return words.every(w => t.includes(w)); };
+  const any = t => words.some(w => t.toLowerCase().includes(w));
+  if (!D.find) { D.find = {};
+    for (const A of D.arms) { const sk = Object.values(A.sk).flat().map(id => D.sk[id]).filter(Boolean);
+      const ws = A.lv.flatMap(([, t]) => [...t.matchAll(/"([^"]+)"/g)].map(m => [m[1], D.wsk[m[1]] || ""]));
+      D.find["a" + A.id] = { t: [A.n, ...sk.flat(), ...ws.flat(), A.get.map(g => g[1]).join(" ")].join(" "), sk, ws }; }
+    for (const Q of D.q) D.find["q" + Q[0]] = [Q[1], Q[2], Q[3], ...Q[5], ...Q[7].map(([k, id]) => k === "u" ? UMAP[id]?.n || "" : k === "i" ? I[id]?.name || "" : k === "z" ? "Zel" : "Karma")].join(" "); }
+  const arms = D.arms.filter(A => has(D.find["a" + A.id].t));
+  const quests = D.q.filter(Q => Q[6] && has(D.find["q" + Q[0]]));
+  const abs = D.ab.filter(([n, L]) => has([n, ...L.map(x => x[2])].join(" ")));
+  const els = ELS.flatMap(e => (D.el[e] || []).filter(([, , t]) => has(`${e} ${t}`)).map(r => [e, ...r]));
+  const why = A => { const F = D.find["a" + A.id]; if (has(A.n)) return "";
+    const hit = [...new Map(F.sk.filter(S => any(S[0] + " " + S[1])).map(S => [S[0], S])).values()].slice(0, 2).map(S => `<b>${esc(S[0])}</b>: ${esc(S[1])}`)
+      .concat(F.ws.filter(([n, t]) => any(n + " " + t)).slice(0, 2).map(([n, t]) => `<b>${esc(n)}</b>: ${esc(t)}`));
+    return hit.slice(0, 2).join("<br>"); };
+  const n = arms.length + quests.length + abs.length + els.length;
+  $("sabody").innerHTML = `<div class="count">${n ? `${n} result${n > 1 ? "s" : ""} for “${esc(q)}”` : `Nothing in the Summoner Arc matches “${esc(q)}”`}</div>
+    ${arms.length ? `<div class="saland">Arms (${arms.length})</div><div id="sarA"></div>` : ""}
+    ${quests.length ? `<div class="saland">Quests (${quests.length})</div><div id="sarQ" style="margin:0 10px">${quests.slice(0, 30).map(Q => saQCard(I, Q, true)).join("")}${quests.length > 30 ? `<div class="src">Showing the first 30: type more to narrow it down.</div>` : ""}</div>` : ""}
+    ${abs.length ? `<div class="saland">Abilities (${abs.length})</div><div style="margin:0 10px">${abs.map(saAbCard).join("")}</div>` : ""}
+    ${els.length ? `<div class="saland">Element levels (${els.length})</div><div style="margin:0 10px"><table class="tbl"><tr><th>Element</th><th>Lv</th><th style="text-align:left">Unlocks</th></tr>${
+      els.slice(0, 60).map(([e, lv, , t]) => `<tr><td>${orb(e).replace("<img", '<img class="sti"')}${e}</td><td>${lv}</td><td style="text-align:left">${esc(t)}</td></tr>`).join("")}</table>${els.length > 60 ? `<div class="src">Showing the first 60: type more to narrow it down.</div>` : ""}</div>` : ""}`;
+  if (arms.length) for (const A of arms) $("sarA").append(saArmItem(A, why(A)));
+  if ($("sarQ")) saQLinks($("sarQ"));
+}
+async function renderSA() {
+  const nav = NAV, [D, I] = await Promise.all([load("summoner"), load("items")]); if (nav !== NAV && tab !== "sa") return;
+  const body = $("sabody");
+  if (!D?.arms) { body.innerHTML = `<p class="dim small" style="margin:10px">The Summoner Arc isn't in this version of the app.</p>`; return; }
+  if (!SA_SECS.some(([k]) => k === saSec)) saSec = "arms";
+  const q = $("saqin").value.trim();
+  saChips($("sachips"), SA_SECS, q ? "" : saSec, k => { saSec = k; store.set("bf.sasec", k); $("saqin").value = ""; renderSA(); });
+  if (q) return saSearch(D, I, q);
+  if (saSec === "arms") {
+    body.innerHTML = `<div class="sact small"><p>Summoner Arms are the weapons your summoner fights with in the Summoner Arc. Each one has a BB, an SBB and (the strongest) a UBB in every element, and learns weapon skills and EX skills as it levels up.</p>${SA_SRC}</div><div id="salist"></div>`;
+    paged($("salist"), D.arms, A => saArmItem(A), "list");
+  } else if (saSec === "quests") {
+    const lands = [...new Set(D.q.filter(q => q[6]).map(q => q[2]))];  // a land with only quests Revived took out (CH3 Trials, Neo New York) isn't listed
+    if (!lands.includes(saLand)) saLand = lands[0];
+    const Q = D.q.filter(q => q[2] === saLand), en = Q.reduce((a, q) => a + q[4], 0);
+    body.innerHTML = `<div class="sact small"><p>The Summoner Arc story, land by land. A % is the chance to get at least one in a run (each enemy's chest chance and what's in it). Tap a quest for its bosses in the Quests tab.</p>${SA_SRC}</div>
+      <div class="scroller wrap" id="salands" style="margin:0 0 6px"></div><div class="count">${Q.length} quests${en ? ` · ${fmt(en)} energy in all` : ""}</div><div id="saq" style="margin:0 10px"></div>`;
+    saChips($("salands"), lands.map(l => [l, `${esc(l)} (${D.q.filter(q => q[2] === l).length})`]), saLand, k => { saLand = k; store.set("bf.saland", k); renderSA(); });
+    let dun = "";
+    $("saq").innerHTML = Q.map(x => { const d = x[3], head = d && d !== dun ? `<div class="saland" style="margin:12px 0 2px;font-size:13px">${esc(d)}</div>` : ""; if (d) dun = d;
+      return head + saQCard(I, x); }).join("");
+    saQLinks($("saq"));
+  } else if (saSec === "abilities") {
+    body.innerHTML = `<div class="sact small"><p>Your summoner's ability tree: each level of an ability costs Summoner SP (some quests give SP on their first clear).</p>${SA_SRC}</div><div style="margin:0 10px">${D.ab.map(saAbCard).join("")}</div>`;
+  } else if (saSec === "elements") {
+    const L = D.el[saEl] || [];
+    body.innerHTML = `<div class="sact small"><p>Each element has its own level (1 to 100). Leveling it lets you summon rarer units of that element and unlocks more of their BB levels and stats.</p>${SA_SRC}</div>
+      <div class="scroller wrap" id="saels" style="margin:0 0 6px"></div><div style="margin:0 10px"><table class="tbl"><tr><th>Lv</th><th>EXP</th><th style="text-align:left">Unlocks</th></tr>${
+      L.map(([lv, x, t]) => `<tr><td>${lv}</td><td>${fmt(x)}</td><td style="text-align:left">${esc(t)}</td></tr>`).join("")}</table></div>`;
+    saChips($("saels"), ELS.filter(e => D.el[e]).map(e => [e, `${orb(e)}${e}`]), saEl, k => { saEl = k; store.set("bf.sael", k); renderSA(); });
+  } else {
+    const L = D.sl.filter(r => r[0] === 1 || r[0] % 10 === 0);
+    body.innerHTML = `<div class="sact small"><p>Your summoner's base stats by level (up to ${D.sl.length}), before the arm's stats are added.</p>${SA_SRC}</div><div style="margin:0 10px"><table class="tbl"><tr><th>Lv</th><th>EXP</th><th>HP</th><th>ATK</th><th>DEF</th><th>REC</th></tr>${
+      L.map(([lv, x, hp, a, d, r]) => `<tr><td>${lv}</td><td>${fmt(x)}</td><td>${fmt(hp)}</td><td>${fmt(a)}</td><td>${fmt(d)}</td><td>${fmt(r)}</td></tr>`).join("")}</table></div>`;
+  }
+}
+async function showArm(id) {
+  const nav = NAV, D = await load("summoner"); if (nav !== NAV) return;
+  const A = D?.arms?.find(a => a.id === id); if (!A) return showMissing();
+  setTitle(A.n, true);
+  const lo = A.lv[0], hi = A.lv[A.lv.length - 1];
+  const skills = el => [["BB", ""], ["SBB", " sbb"], ["UBB", " ubb"]].map(([t, c], k) => { const S = D.sk[A.sk[el]?.[k]]; if (!S) return "";
+    return `<div class="sabb"><span class="tag${c}">${t}</span><b>${esc(S[0])}</b>${S[2] ? `<span class="bc">${S[2]} BC</span>` : ""}<div class="safx">${esc(S[1])}</div></div>`; }).join("");
+  $("page").innerHTML = `<div class="sec bhero"><h3 class="purple" style="margin:0 0 4px">${esc(A.n)}</h3>
+      <div class="badges"><span class="badge">${saStars(A.r)}</span><span class="badge">Max Lv ${A.max}</span></div>
+      <div class="bst big" style="margin-top:8px"><div><span>HP</span>${fmt(hi[2])}</div><div><span>ATK</span>${fmt(hi[3])}</div><div><span>DEF</span>${fmt(hi[4])}</div><div><span>REC</span>${fmt(hi[5])}</div></div>
+      <p class="small dim" style="margin:4px 0 0">Stats at Lv ${hi[0]} (Lv ${lo[0]}: ${fmt(lo[2])} HP, ${fmt(lo[3])} ATK, ${fmt(lo[4])} DEF, ${fmt(lo[5])} REC)</p>
+      <p class="sa-get" style="margin:8px 0 0"><b>How to get it:</b> ${saGet(A)}</p>
+      ${A.d ? `<p class="small" style="margin:8px 0 0;line-height:1.45">${esc(A.d)}</p>` : ""}${SA_SRC}</div>
+    <div class="sec"><h3 class="blue">Skills</h3><p class="small dim" style="margin:0 0 4px">They take your summoner's element: pick one.</p><div class="scroller wrap" id="armels"></div><div id="armsk"></div></div>
+    <div class="sec"><h3 class="green">Level by level</h3>${A.lv.filter(x => x[1]).map(([lv, t]) => `<div class="salv"><b>Lv ${lv}</b>${saUnlock(D, t)}</div>`).join("")}</div>`;
+  const draw = () => $("armsk").innerHTML = skills(saEl);
+  saChips($("armels"), ELS.filter(e => A.sk[e]?.some(Boolean)).map(e => [e, `${orb(e)}${e}`]), saEl, k => { saEl = k; store.set("bf.sael", k); draw(); });
+  draw();
+  $("page").querySelectorAll("b").forEach(b => { const q = A.get.find(g => g[2] && b.textContent === g[1]); if (q) { b.classList.add("ulink"); b.onclick = () => saQuest(q[1]); } });
 }
 // ---------------- pulls: what you pulled, as a picture to share, and into the box ----------------
 // PULLS: t its title, g the gate it's from (or null), n copies by unit, o the order they were added
@@ -5815,7 +5952,7 @@ async function showCompare() {
 }
 
 // ---------------- navigation ----------------
-const TABS = { units: "Units", elgifs: "Elgifs", spheres: "Items", drops: "Quests", bosses: "Bosses (beta)", team: "Team", favs: "Favorites & box" };  // as the game's buttons say
+const TABS = { units: "Units", elgifs: "Elgifs", spheres: "Items", drops: "Quests", bosses: "Bosses (beta)", sa: "Summoner Arc (beta)", team: "Team", favs: "Favorites & box" };  // as the game's buttons say
 let tab = "units", tabsDrawn = new Set();
 function setTitle(t, sub) {
   $("title").textContent = t; document.body.classList.toggle("sub", !!sub);
@@ -6157,6 +6294,7 @@ async function route() {
   if ((m = h.match(/^#\/spe\/(\d)/))) return showSpPick(+m[1]);
   if ((m = h.match(/^#\/gate\/(\d+)/))) return showGate(m[1]);
   if ((m = h.match(/^#\/boss\/(\d+)/))) return showBoss(m[1]);
+  if ((m = h.match(/^#\/arm\/(\d+)/))) return showArm(m[1]);
   if (h === "#/compare") return showCompare();
   if (h === "#/tiers") return showTiers();
   if (h === "#/builds") return showBuilds();
@@ -6175,7 +6313,7 @@ async function route() {
   if (tab === "favs") renderFavs();
   else if (tab === "team") renderTeam();
   else if (tab === "spheres" && tabsDrawn.has(tab)) refreshItemMarks();
-  else if (!tabsDrawn.has(tab)) { tabsDrawn.add(tab); if (tab === "units") renderUnits(); if (tab === "spheres") renderSpheres(); if (tab === "drops") renderDrops(); if (tab === "elgifs") renderElgifs(); if (tab === "bosses") renderBosses(); }
+  else if (!tabsDrawn.has(tab)) { tabsDrawn.add(tab); if (tab === "units") renderUnits(); if (tab === "spheres") renderSpheres(); if (tab === "drops") renderDrops(); if (tab === "elgifs") renderElgifs(); if (tab === "bosses") renderBosses(); if (tab === "sa") renderSA(); }
   requestAnimationFrame(() => window.scrollTo(0, scrollPos[tab] || 0));
 }
 addEventListener("scroll", () => { if (!document.body.classList.contains("sub")) scrollPos[tab] = scrollY; }, { passive: true });
@@ -6266,6 +6404,7 @@ $("sq").addEventListener("focus", itemSug); $("sq").addEventListener("blur", () 
 $("ssug").onclick = e => { const b = e.target.closest("[data-sq]"); if (b) setItemQuery(b.dataset.sq); else if (e.target.closest(".sughelp")) itemSearchHelp(); };
 let et; $("eq").oninput = () => { clearTimeout(et); et = setTimeout(renderElgifs, 80); };
 let bt; $("bq").oninput = () => { clearTimeout(bt); bt = setTimeout(renderBosses, 100); };
+let sat; $("saqin").oninput = () => { clearTimeout(sat); sat = setTimeout(renderSA, 150); };
 let dt; $("dq").oninput = () => { clearTimeout(dt); dt = setTimeout(renderDrops, 120); };
 $("dq").onchange = saveDropSearch;  // Enter or closing the keyboard keeps the search in "Recent searches"
 $("dres").addEventListener("click", e => { if (e.target.closest(".ichip, .item")) saveDropSearch(); });
