@@ -299,16 +299,17 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .favbtn.inl { position: static; margin-left: auto; flex: none; }
 .favbtn img { width: 30px; height: 30px; filter: grayscale(1) brightness(.6); transition: .15s; } .favbtn.on { border-color: var(--accent); } .favbtn.on img { filter: drop-shadow(0 0 5px #ffd76a); transform: scale(1.1); }
 .sec { margin: 12px 10px; padding: 12px; border-radius: 12px; border: 2px solid var(--gold2); background: linear-gradient(rgba(12,16,32,.92), rgba(8,10,20,.92)); box-shadow: inset 0 0 0 1px #000, 0 3px 6px #000; }
-.sec > h3 { display: inline-block; margin: 0 0 10px; padding: 3px 18px 3px 12px; font-size: 13px; text-shadow: var(--ol); background: linear-gradient(#ff9a3c, #e8531a 55%, #c73a0e);
-  border: 2px solid #ffd37a; border-radius: 6px 14px 14px 6px; box-shadow: 0 2px 4px #000; }
-.sec > h3.blue { background: linear-gradient(#5aa8ff, #1e5fe0 55%, #123fa8); border-color: #9ccaff; }
-.sec > h3.green { background: linear-gradient(#7ad67a, #2a8f3a); border-color: #c9f0b0; }
-.rvbtn { margin-left: 8px; vertical-align: top; padding: 3px 11px; font: inherit; font-size: 12px; color: #fff; text-shadow: var(--ol); cursor: pointer;
-  background: linear-gradient(#7ad67a, #2a8f3a); border: 2px solid #c9f0b0; border-radius: 14px; box-shadow: 0 2px 4px #000; }
-.rvbtn.on { background: linear-gradient(#5aa8ff, #1e5fe0 55%, #123fa8); border-color: #9ccaff; }
+/* section headers: the game's own skill tag (a glossy pill in its steel holder), cut free of its text by tag_clean.py */
+.sec > h3 { display: inline-block; vertical-align: middle; margin: 0 0 10px; padding: 5px 6px 5px 12px; font-size: 13px; line-height: 18px; text-shadow: var(--ol); border-style: solid; border-width: 0 16px 0 2px;
+  border-image: url(/static/tag_o.png) 0 18 0 2 fill / 0 16px 0 2px stretch; filter: drop-shadow(0 0 1px #000) drop-shadow(0 2px 2px rgba(0,0,0,.7)); }
+.sec > h3.blue { border-image-source: url(/static/tag_b.png); }
+.sec > h3.green { border-image-source: url(/static/tag_g.png); }
+.rvbtn { margin: 0 0 10px 8px; vertical-align: middle; height: 28px; padding: 0 6px; font: inherit; font-size: 12px; white-space: nowrap; color: #fff; text-shadow: var(--ol); cursor: pointer;
+  background: none; border: 6px solid transparent; border-image: url(/static/btn_g.png) 16 fill / 6px stretch; box-shadow: 0 2px 4px rgba(0,0,0,.8); }
+.rvbtn.on { border-image-source: url(/static/btn_b.png); }
 .rvnums .pill.up { color: #b9f5b9; border-color: rgba(122, 214, 122, .6); } .rvnums .pill.down { color: #ffb4a8; border-color: rgba(255, 120, 100, .6); }
 .rvnew { background: rgba(122, 214, 122, .2); box-shadow: 0 0 0 1px rgba(122, 214, 122, .5); border-radius: 4px; padding: 0 2px; } .rvnote { margin: 0 0 8px; }
-.sec > h3.purple { background: linear-gradient(#d7a6ff, #7a3fc4); border-color: #eed8ff; }
+.sec > h3.purple { border-image-source: url(/static/tag_p.png); }
 .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; text-shadow: var(--ol); }
 .tbl th { color: var(--orange); font-size: 10.5px; text-align: right; padding: 3px 4px; font-weight: normal; }
 .tbl th:first-child, .tbl td:first-child { text-align: left; }
@@ -316,8 +317,10 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .tbl td.best { color: var(--accent); }
 .sk { padding: 10px 0; border-top: 1px dashed var(--gold3); } .sk:first-of-type { border-top: 0; padding-top: 0; }
 .sk .kn { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tag { font-size: 10.5px; padding: 2px 8px; border-radius: 5px; text-shadow: var(--ol); background: linear-gradient(#5aa8ff, #1e5fe0); border: 1px solid rgba(255,255,255,.35); }
-.tag.ls { background: linear-gradient(#ff9a3c, #c73a0e); } .tag.es { background: linear-gradient(#d7a6ff, #7a3fc4); } .tag.dbb { background: linear-gradient(#ffe38a, #c98a16); }
+/* skill kind labels: the game's skill tag, like the section headers (smaller) */
+.tag { display: inline-block; font-size: 10.5px; line-height: 14px; padding: 3px 3px 3px 8px; text-shadow: var(--ol); white-space: nowrap;
+  border-style: solid; border-width: 0 12px 0 1px; border-image: url(/static/tag_b.png) 0 18 0 2 fill / 0 12px 0 1px stretch; filter: drop-shadow(0 0 1px #000); }
+.tag.ls { border-image-source: url(/static/tag_o.png); } .tag.es { border-image-source: url(/static/tag_p.png); } .tag.dbb { border-image-source: url(/static/tag_y.png); }
 .dbbp { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 6px; padding: 3px 10px 3px 3px; border-radius: 999px; background: rgba(255,215,106,.12); border: 1px solid rgba(255,215,106,.45); color: var(--text); text-decoration: none; font-size: 13px; }
 .dbbp img { width: 30px; height: 30px; border-radius: 50%; display: block; } .dbbp b { color: #ffd76a; font-weight: normal; }
 .dbbsw { margin: 10px 0; padding: 10px 10px 2px; border: 1px solid rgba(255,215,106,.45); border-radius: 12px; background: rgba(255,215,106,.05); }
@@ -327,7 +330,7 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .dbbtab img { width: 34px; height: 34px; border-radius: 7px; display: block; } .dbbtab span { display: flex; flex-direction: column; line-height: 1.2; }
 .dbbtab b { font-size: 13px; font-weight: normal; color: var(--text); } .dbbtab small { font-size: 11px; }
 .dbbtab.on { border-color: #ffd76a; background: linear-gradient(rgba(255,215,106,.22), rgba(201,138,22,.18)); color: #ffe9b0; } .dbbtab.on b { color: #ffd76a; }
-.tag.ubb { background: linear-gradient(#ff7ab0, #b8237a); } .tag.sbb { background: linear-gradient(#7ad6ff, #1e8fe0); }
+.tag.ubb { border-image-source: url(/static/tag_k.png); } .tag.sbb { border-image-source: url(/static/tag_c.png); }
 .sk .nm { font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); color: var(--accent); font-size: 14px; }
 .sk p { margin: 5px 0 0; color: #ece6d6; }
 .fxic { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 5px 0 2px; }
@@ -362,8 +365,8 @@ button.spo { width: 100%; text-align: left; background: none; border: 0; color: 
 .quote b { display: block; font-style: normal; font-family: Rodin, Arial, sans-serif; font-size: 11px; color: var(--orange); text-shadow: var(--ol); margin-bottom: 2px; }
 .lore { white-space: pre-line; color: #ece6d6; }
 .tabs2 { display: flex; gap: 6px; margin-bottom: 10px; }
-.tabs2 button { flex: 1; height: 36px; border-radius: 8px; border: 2px solid var(--gold2); background: linear-gradient(#1c2340, #0b1024); text-shadow: var(--ol); font-size: 12.5px; }
-.tabs2 button.on { border-color: var(--gold); background: linear-gradient(#3f8cff, #1a4fd0 60%, #0f2f8a); }
+.tabs2 button { flex: 1; height: 36px; border-radius: 8px; padding: 0 4px; text-shadow: var(--ol); font-size: 12.5px; background: none; border: 7px solid transparent; border-image: url(/static/btn_d.png) 16 fill / 7px stretch; }
+.tabs2 button.on { border-image-source: url(/static/btn_b.png); box-shadow: 0 0 6px var(--accent); }
 details > summary { cursor: pointer; color: var(--accent); font-family: Rodin, Arial, sans-serif; font-size: 12px; text-shadow: var(--ol); list-style: none;
   padding: 10px 0; margin: -4px 0 -6px; }  /* a row that's easy to tap, with about the same gaps as before */
 details > summary::before { content: "▸ "; } details[open] > summary::before { content: "▾ "; }
@@ -436,11 +439,12 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .toast.long { width: max-content; max-width: min(92vw, 520px); line-height: 1.35; text-align: center; }
 
 /* game-style buttons, my box, roles */
-.gbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 9px; border: 2px solid #ffd37a; font-family: Rodin, Arial, sans-serif; font-size: 13px; text-shadow: var(--ol);
-  background: linear-gradient(#ff9a3c, #e8531a 55%, #c73a0e); box-shadow: inset 0 0 0 1px #000, 0 2px 4px #000; cursor: pointer; }
-.gbtn.blue { background: linear-gradient(#5aa8ff, #1e5fe0 55%, #123fa8); border-color: #9ccaff; } .gbtn.red { background: linear-gradient(#ff6b6b, #b8232a); border-color: #ffb3b3; }
-.gbtn.dark { background: linear-gradient(#1c2340, #0b1024); border-color: var(--gold2); } .gbtn.green { background: linear-gradient(#7ad67a, #2a8f3a 55%, #1d6b2a); border-color: #c8f5c8; } .gbtn.small { height: 30px; padding: 0 10px; font-size: 11.5px; }
-.gbtn.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 2px 4px #000; }
+.gbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 9px; border-radius: 9px; font-family: Rodin, Arial, sans-serif; font-size: 13px; text-shadow: var(--ol);
+  /* the game's textured button in its gold frame (sg_sub_l_btn1, recoloured by tag_clean.py) */
+  background: none; border: 7px solid transparent; border-image: url(/static/btn_o.png) 16 fill / 7px stretch; box-shadow: 0 2px 4px rgba(0,0,0,.8); cursor: pointer; }
+.gbtn.blue { border-image-source: url(/static/btn_b.png); } .gbtn.red { border-image-source: url(/static/btn_r.png); }
+.gbtn.dark { border-image-source: url(/static/btn_d.png); } .gbtn.green { border-image-source: url(/static/btn_g.png); } .gbtn.small { height: 30px; padding: 0 5px; font-size: 11.5px; border-width: 6px; border-image-width: 6px; }
+.gbtn.on { box-shadow: 0 0 0 2px var(--accent), 0 0 8px var(--accent), 0 2px 4px #000; }
 .gbtn:disabled { opacity: .45; } .gbtn:active:not(:disabled) { transform: translateY(1px); filter: brightness(1.1); }
 select.gsel { height: 38px; font-size: 12.5px; padding: 0 10px; }
 .btngrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; } .btngrid > * { min-width: 0; }
@@ -470,7 +474,7 @@ select.gsel { height: 38px; font-size: 12.5px; padding: 0 10px; }
 .recent.fl, .evo.fl, .tabs2.teams.fl { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px); mask-image: linear-gradient(90deg, transparent, #000 34px); }
 .recent.fl.fr, .evo.fl.fr, .tabs2.teams.fl.fr { -webkit-mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, transparent, #000 34px, #000 calc(100% - 34px), transparent); }
 .jump::-webkit-scrollbar { display: none; }
-.jump button { flex: none; height: 28px; padding: 0 11px; border-radius: 999px; border: 2px solid var(--gold2); background: linear-gradient(#1c2340, #0b1024);
+.jump button { flex: none; height: 28px; padding: 0 6px; border-radius: 7px; background: none; border: 5px solid transparent; border-image: url(/static/btn_d.png) 16 fill / 5px stretch;
   font-family: Rodin, Arial, sans-serif; font-size: 11.5px; text-shadow: var(--ol); }
 #ubody > .sec, .tpane > .sec { scroll-margin-top: calc(var(--toph) + 55px); }
 
@@ -572,7 +576,7 @@ h1, h2, h3, .t, .gname { text-wrap: balance; } p, li, .small, .hint, .eff, .lore
 .bpicons { margin: -2px 0 8px; } .bpic { padding: 0; border: 0; background: none; cursor: pointer; } .bpic img { width: 40px; height: 40px; border-radius: 6px; display: block; }
 #bpfbox { margin-top: 6px; } #bpfbox input { width: 100%; box-sizing: border-box; }
 .badmrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .badmrow .gbtn { flex: 1; text-decoration: none; }
-.badm-hidden { opacity: .55; } .badmbox { border-color: #ff6a5a; } .gbtn.red { background: linear-gradient(#ff6a5a, #b8231a); border-color: #ffb0a6; }
+.badm-hidden { opacity: .55; } .badmbox { border-color: #ff6a5a; } 
 .bfbanner { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; cursor: pointer; text-align: left; color: #fff;
   border: 2px solid #c9a0ff; background: linear-gradient(100deg, #6a2fd6, #3b2a9e 55%, #1e3a9e); box-shadow: 0 0 0 1px #000, 0 3px 10px rgba(120,60,255,.45); transition-property: transform, filter; transition-duration: .12s; }
 .bfbanner:active { transform: scale(.98); filter: brightness(1.15); }
@@ -641,9 +645,9 @@ body.boxedit #v-units .gu:not(.got) > img:first-child, body.boxedit #v-units .lu
 .totop { position: fixed; right: 12px; bottom: calc(var(--navh) + 14px); z-index: 25; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold2); background: rgba(10,16,32,.92); font-size: 15px; box-shadow: 0 2px 6px #000; }
 #cmpbar:not([hidden]) ~ .totop { bottom: calc(var(--navh) + 64px); }
 body.boxedit .totop { bottom: calc(var(--navh) + 78px); } body.boxedit .toast { bottom: calc(var(--navh) + 84px); }
-.jump button.on { border-color: var(--accent); background: linear-gradient(#3f8cff, #1a4fd0 60%, #0f2f8a); }
+.jump button.on { border-image-source: url(/static/btn_b.png); box-shadow: 0 0 6px var(--accent); }
 .tabs2.teams { position: relative; overflow-x: auto; scrollbar-width: none; } .tabs2.teams::-webkit-scrollbar { display: none; }
-.tabs2.teams button { flex: 1 0 auto; min-width: 78px; padding: 0 12px; white-space: nowrap; } .tabs2.teams .add { flex: 0 0 40px; min-width: 40px; padding: 0; font-size: 18px; }
+.tabs2.teams button { flex: 1 0 auto; min-width: 78px; padding: 0 6px; white-space: nowrap; } .tabs2.teams .add { flex: 0 0 40px; min-width: 40px; padding: 0; font-size: 18px; }
 .lsl { font-size: 11.5px; color: #9ff09f; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: var(--ol); }
 .lsl b { color: var(--orange); font-family: Rodin, Arial, sans-serif; font-weight: normal; margin-right: 4px; }
 .hero .art.zoom { cursor: zoom-in; }
@@ -1709,11 +1713,14 @@ function jumpBar(container, secs, tabs = false) {
   if (secs.length < 3) return;
   tabs = tabs && !PANES.matches;
   const bar = document.createElement("div"); bar.className = "jump";
+  let held = -1, cur = -1; const letGo = () => { held = -1; };
   const wrap = document.createElement("div"); wrap.className = "jumpw"; wrap.append(bar);
   const btns = secs.map(s => {
     const b = document.createElement("button"); b.textContent = s.querySelector(":scope > h3")?.textContent || s.dataset.jump || "";
     b.onclick = () => { if (tabs) return pick(b.textContent);
-      s.scrollIntoView({ behavior: "smooth", block: "start" }); if (inPane(s)) btns.forEach(x => x.classList.toggle("on", x === b)); };
+      s.scrollIntoView({ behavior: "smooth", block: "start" }); btns.forEach(x => x.classList.toggle("on", x === b));
+      // the tapped one stays lit (a section near the page's end can't scroll up to the bar) until you scroll yourself
+      if (!inPane(s)) { held = btns.indexOf(b); cur = held; } };
     bar.append(b); return b;
   });
   container.prepend(wrap);
@@ -1737,11 +1744,11 @@ function jumpBar(container, secs, tabs = false) {
     return;
   }
   // the section you're reading lights up, and the bar scrolls along to keep it in sight
-  let raf = 0, cur = -1;
+  let raf = 0;
   const spy = () => {
     raf = 0;
-    if (!bar.isConnected) return removeEventListener("scroll", onScroll);
-    if (!bar.offsetParent) return;  // its tab is hidden
+    if (!bar.isConnected) { ["wheel", "touchstart", "keydown"].forEach(e => removeEventListener(e, letGo)); return removeEventListener("scroll", onScroll); }
+    if (!bar.offsetParent || held >= 0) return;  // its tab is hidden, or a tapped chip holds the light
     // the section that last passed under the bar (in any column, on a PC; not the Team tab's right pane, which stays put)
     let i = -1, at = -Infinity; secs.forEach((s, k) => { const y = s.getBoundingClientRect().top; if (y < 150 && y > at && !inPane(s)) { at = y; i = k; } });
     if (i < 0) i = 0;
@@ -1751,7 +1758,7 @@ function jumpBar(container, secs, tabs = false) {
     if (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - 10, behavior: "smooth" });
   };
   const onScroll = () => { raf ||= requestAnimationFrame(spy); };
-  addEventListener("scroll", onScroll, { passive: true }); requestAnimationFrame(spy);
+  addEventListener("scroll", onScroll, { passive: true }); ["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, letGo, { passive: true })); requestAnimationFrame(spy);
 }
 // a row that scrolls sideways fades at the end that has more (fl / fr; a jump bar's on its sticky holder): it is redrawn
 // when it scrolls, and once a frame after the page changes (new rows, a tab shown, a turned phone)
@@ -2043,7 +2050,8 @@ document.addEventListener("click", e => { const b = e.target.closest(".dbbtab");
 // the game's battle status icons a skill puts on (fxicons.json + static/fx_icons.png, fx_icons.py): Atk Up, Stealth, Doom...
 // unit BB/SBB/UBB and boss moves; Leader and Extra Skills have none in the game. Each icon with its name; tap/hover for what it does
 let FXI = null, FX_CUR = null;
-const loadFx = async () => FXI || (FXI = (await load("fxicons")) || { i: [], u: {}, s: {} });
+// a failed read gives {} (see load): show no icons this time and read again next time, never fail the page
+const loadFx = async () => { if (FXI) return FXI; const x = await load("fxicons"); if (x?.u && x?.s) return FXI = x; delete DB.fxicons; return { i: [], u: {}, s: {} }; };
 const fxChips = cells => cells?.length && FXI ? `<div class="fxic">${cells.map(c => { const [l, d] = FXI.i[c] || ["", ""];
   return `<span class="fxc" title="${esc(d ? `${l}: ${d}` : l)}"><i style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>${esc(l)}</span>`; }).join("")}</div>` : "";
 function skillBlock(s) {
@@ -2464,7 +2472,7 @@ async function showUnit(id) {
   if (prev) $("uprev").onclick = () => location.replace(`#/unit/${prev}`);
   if (next) $("unext").onclick = () => location.replace(`#/unit/${next}`);
   window.scrollTo(0, 0);
-  const [w, D, I] = await data; await loadFx(); FX_CUR = FXI.u[id] || null;
+  const [w, D, I] = await data; FX_CUR = (await loadFx()).u[id] || null;
   if (nav !== NAV) return;  // left the page while it loaded
   const d = D[id] || {};
   $("hmeta").innerHTML = [w.maxlv ? `<span class="badge">Max Lv ${w.maxlv}</span>` : "", w.gender ? `<span class="badge">${SEX[w.gender] ? `<img src="/static/sex_${SEX[w.gender][0]}.png" alt="">${SEX[w.gender][1]}` : `<img src="/static/sex_o.png" alt="">${esc(w.gender)}`}</span>` : "",
