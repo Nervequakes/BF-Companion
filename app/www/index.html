@@ -78,7 +78,7 @@ body.sub .top .back { display: grid; place-items: center; } body.sub .top .crest
 /* bottom navigation: the game's own footer buttons */
 .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; gap: 6px; padding: 5px 8px 4px; padding-bottom: max(4px, env(safe-area-inset-bottom));
   background: var(--steel) center / cover; border-top: 3px solid var(--gold); box-shadow: 0 -3px 0 var(--gold3), 0 -8px 18px rgba(0,0,0,.7); }
-.nav button { padding: 0; border: 0; background: none; width: min(68px, calc((100vw - 48px) / 5)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nav button { padding: 0; border: 0; background: none; width: min(68px, calc((100vw - 52px) / 6)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .nav button img { width: 100%; height: auto; max-height: 64px; display: block; margin: 0 auto; transition: transform .15s, filter .15s; filter: brightness(.7) saturate(.7) drop-shadow(0 2px 2px #000); }
 .nav button.on img { filter: drop-shadow(0 0 5px rgba(255,215,106,.9)) drop-shadow(0 2px 2px #000); transform: translateY(-3px) scale(1.06); }
 .nav button:active img { transform: scale(.94); }
@@ -261,6 +261,35 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .chip.rev.on { border-color: #9be89b; background: linear-gradient(#3f9a46, #1d6229); }  /* "Can get in Revived": on top of the type chips */
 .ecatch { margin: 8px 0 2px; padding: 7px 9px; border-radius: 7px; background: rgba(0,0,0,.4); border-left: 3px solid var(--accent); font-size: 12.5px; color: #ece6d6; }
 .ecatch ul { margin: 5px 0 3px; padding-left: 16px; } .ecatch li { margin: 2px 0; } .ecatch b { font-weight: normal; font-family: Rodin, Arial, sans-serif; color: var(--accent); }
+.bst { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 6px 0 2px; } .bst > div { background: rgba(0,0,0,.45); border-radius: 6px; padding: 3px 6px; font-size: 12px; text-shadow: var(--ol); } .bst span { display: block; color: var(--orange); font-size: 10px; }
+.bst.big { grid-template-columns: repeat(4, 1fr); margin-top: 10px; } .bst.big > div { font: 15px Rodin, Arial, sans-serif; padding: 5px 8px; text-align: center; }
+.bhtop { display: flex; gap: 10px; align-items: center; } .bhi { width: 64px; height: 64px; object-fit: contain; flex: none; }
+.bwarn, .brow { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 8px; } .brow { margin-top: 5px; }
+.bwarn > b, .brow > b { font-size: 11px; color: var(--orange); text-shadow: var(--ol); margin-right: 2px; } .brow > b { min-width: 62px; }
+.bwarn span { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: linear-gradient(#ff7a6a, #a82a1f); text-shadow: var(--ol); }
+.bres { font-size: 10.5px; padding: 1px 7px; border-radius: 999px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.15); } .bres.all { border-color: #7ad67a; color: #c8f5c8; }
+.bdrop { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 7px 2px 3px; border-radius: 7px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.12); cursor: pointer; }
+.bdrop em.hp { background: rgba(255,255,255,.14); }
+.bdrop img { width: 20px; height: 20px; object-fit: contain; } .bdrop em { font-style: normal; font-size: 10px; padding: 0 5px; border-radius: 999px; background: linear-gradient(#7ad67a, #2a8f3a); text-shadow: var(--ol); }
+.bqc { padding: 8px; margin: 6px 0 0; border-radius: 9px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); } .bqc > .qban { display: block; height: 34px; margin-bottom: 5px; }
+.bqt { font-size: 12.5px; } .bqt .dim { font-size: 11px; } .bqm { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; } .bqm span { font-size: 10.5px; padding: 0 6px; border-radius: 5px; background: rgba(255,255,255,.08); color: var(--dim); }
+.bmore > summary, .bhow > summary { cursor: pointer; font-size: 12px; color: var(--gold); margin: 8px 0 2px; }
+.bmoves { margin: 12px 0 0; padding-top: 8px; border-top: 2px solid rgba(255,215,106,.35); }
+.bmh { display: flex; align-items: center; gap: 8px; } .bmh > b { font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); font-size: 15px; }
+.bacts { font-size: 11px; padding: 1px 8px; border-radius: 999px; background: rgba(0,0,0,.55); border: 1px solid var(--gold2); color: var(--gold); }
+.bhow p { font-size: 11.5px; color: var(--dim); margin: 4px 0; } .blegend { display: flex; flex-wrap: wrap; gap: 6px; } .blegend span { padding: 0 6px 0 5px; border-left: 4px solid; font-size: 11px; }
+.bgrp { margin: 10px 0 0; } .bgh { display: flex; align-items: center; gap: 6px; font: 12.5px Rodin, Arial, sans-serif; color: var(--orange); text-shadow: var(--ol); margin-bottom: 4px; }
+.bgh span { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center; background: rgba(0,0,0,.6); border: 1px solid var(--gold2); font-size: 11px; color: var(--gold); }
+.bmv { padding: 6px 8px 6px 9px; margin: 0 0 5px; border-radius: 8px; background: rgba(0,0,0,.42); border-left: 4px solid #8a8a8a; font-size: 12.5px; }
+.bmv.atk, .blegend .atk { border-left-color: #ff5a4a; } .bmv.deb, .blegend .deb { border-left-color: #b77cff; } .bmv.buf, .blegend .buf { border-left-color: #4aa3ff; }
+.bmv.heal, .blegend .heal { border-left-color: #5bd66a; } .bmv.sum, .blegend .sum { border-left-color: #3fd6c8; } .bmv.line, .blegend .line { border-left-color: #8a8a8a; }
+.bmv i { color: var(--dim); } .bx { font-size: 10.5px; padding: 0 5px; border-radius: 5px; background: var(--gold2); text-shadow: var(--ol); }
+.bmm { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 3px; } .bmm span { font-size: 10.5px; padding: 0 6px; border-radius: 999px; background: rgba(233,200,104,.16); color: var(--gold); }
+.bsay { font-size: 10px; padding: 0 5px; border-radius: 4px; background: rgba(255,255,255,.12); color: var(--dim); vertical-align: 1px; }
+.bthen { margin: 7px 0 1px; padding: 6px 0 0 8px; border-top: 1px dashed rgba(233,200,104,.3); } .bthh { font-size: 11px; color: var(--orange); text-shadow: var(--ol); margin-bottom: 4px; } .bthen .bmv { background: rgba(255,255,255,.05); margin-bottom: 4px; }
+.balt { margin: 2px 0 0; padding-left: 16px; font-size: 11.5px; color: #ece6d6; } .balt li { margin: 1px 0; }
+@media (min-width: 1000px) { .bgrp { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; align-items: start; } .bgrp > .bgh { grid-column: 1 / -1; } }
+.bmv .bfx { color: #ece6d6; font-size: 11.5px; margin-top: 3px; line-height: 1.35; }
 .item .eget { margin-top: 6px; font-size: 12px; color: var(--dim); } .item .eget > div { margin: 3px 0; } .item .eget b { color: #ece6d6; font-weight: normal; }
 .item .craft { margin-left: 6px; font-size: 9.5px; padding: 0 6px; border-radius: 999px; background: linear-gradient(#5aa8ff, #1e5fe0); text-shadow: var(--ol); vertical-align: 2px; }
 .recent { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; clear: both; } .recent::-webkit-scrollbar { display: none; }
@@ -746,6 +775,10 @@ body.boxedit .totop { bottom: calc(var(--navh) + 78px); } body.boxedit .toast { 
       <input id="dq" type="search" placeholder="Blue Claw, Kagan Desert, RC7…" style="width:100%" autocomplete="off"></div>
     <div id="dres"></div>
   </section>
+  <section class="view" id="v-bosses">
+    <div class="bar2"><div class="searchrow"><input id="bq" type="search" placeholder="Search bosses: name, quest or skill…" autocomplete="off"></div></div><div class="scroller wrap" id="bchips"></div>
+    <div class="count" id="bcount"></div><div id="blist" style="padding-top:10px"></div>
+  </section>
   <section class="view" id="v-favs"><div id="frecent"></div><div id="fbox"></div><div class="count" id="fcount"></div><div id="flist"></div><div id="fmine"></div></section>
   <section class="view" id="v-team"></section>
   <section id="page"></section>
@@ -756,6 +789,7 @@ body.boxedit .totop { bottom: calc(var(--navh) + 78px); } body.boxedit .toast { 
   <button data-tab="elgifs" aria-label="Elgifs"><img src="/static/nav_elgif.png" alt=""></button>
   <button data-tab="spheres" aria-label="Items"><img src="/static/nav_item.png" alt=""></button>
   <button data-tab="drops" aria-label="Quests"><img src="/static/nav_quest.png" alt=""></button>
+  <button data-tab="bosses" aria-label="Bosses"><img src="/static/nav_boss.png" alt=""></button>
   <button data-tab="team" aria-label="Team builder"><img src="/static/nav_team.png" alt=""></button>
 </nav>
 <button class="gbtn blue cmpbar" id="cmpbar" hidden></button>
@@ -2860,6 +2894,163 @@ async function renderElgifs() {
       elgifGetHtml(e, S)}</div>`;
     return d; }, "");
 }
+// ---------------- Bosses tab: every boss you can fight in Revived, its quests, stats and AI in the game's order (bosses.json, bosses_extra.py) ----------------
+let BOSS = null, bType = store.get("bf.btype") || "All";
+const BOSS_SRC = `<p class="small dim" style="margin:4px 0 0">Stats, skills and AI from Revived's game server (every quest's battle data, read 26 Dec 2026).</p>`;
+const loadBoss = async () => { if (BOSS) return BOSS; const B = await load("bosses"); if (!B?.b) return null;
+  BOSS = B; B.find = {};  // what the search looks through: name, other names, quests, skill names
+  for (const [i, b] of Object.entries(B.b)) B.find[i] = [b[0], b[5], ...(B.a[i] || []).map(x => B.q[x[0]]?.[0] || ""),
+    ...Object.values(B.p[i] || {}).flat().map(r => B.s[r[4]]?.[0] || "")].join(" ").toLowerCase();
+  return B; };
+const hpShort = n => n >= 1e9 ? `${+(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.round(n / 1e3)}K` : fmt(n);
+const bossIcon = (i, b) => b[4] ? `<img src="${uImg(b[4])}" alt="" onerror="this.style.visibility='hidden'">` : `<img src="/static/nav_boss.png" alt="" style="opacity:.35">`;
+async function renderBosses() {
+  const B = await loadBoss();
+  if (!B) { $("bcount").textContent = "The boss list isn't in this version of the app."; return; }
+  const all = Object.entries(B.b), q = $("bq").value.trim().toLowerCase();
+  if (!$("bchips").children.length) {
+    const kinds = [["All", `All (${all.length})`], ["Big", `Notable (${all.filter(([, b]) => b[2]).length})`],
+      ...ELS.map(e => [e, all.filter(([, b]) => b[1] === e).length]).filter(([, n]) => n).map(([e, n]) => [e, `${orb(e)}${e} (${n})`])];
+    if (!kinds.some(([k]) => k === bType)) bType = "All";
+    for (const [k, l] of kinds) { const c = chip(l, k === bType);
+      c.onclick = () => { bType = k; store.set("bf.btype", k); [...$("bchips").children].forEach(x => x.classList.toggle("on", x === c)); renderBosses(); };
+      $("bchips").append(c); }
+  }
+  const words = q.split(/\s+/).filter(Boolean);
+  const list = all.filter(([i, b]) => (bType === "All" || (bType === "Big" ? b[2] : b[1] === bType)) && words.every(w => B.find[i].includes(w)))
+    .sort((a, b) => b[1][3] - a[1][3] || a[1][0].localeCompare(b[1][0]));
+  $("bcount").innerHTML = `${list.length} boss${list.length === 1 ? "" : "es"}${q ? ` matching “${esc($("bq").value.trim())}”` : ", the strongest first"}${q ? "" : BOSS_SRC}`;
+  paged($("blist"), list, ([i, b]) => { const d = document.createElement("div"); d.className = "item"; const A = B.a[i] || [];
+    d.innerHTML = `${bossIcon(i, b)}<div style="min-width:0;flex:1"><div class="t">${orb(b[1]).replace("<img", '<img class="sti"')}${esc(b[0])}</div><div class="badges" style="margin-top:3px"><span class="badge">${hpShort(b[3])} HP</span><span class="badge">${A.length} quest${A.length === 1 ? "" : "s"}</span></div>
+      <div class="s">${esc(B.q[A[0]?.[0]]?.[0] || "")}</div></div>`;
+    d.onclick = () => go(`#/boss/${i}`); return d; }, "list");
+}
+// whom a rule aims at, in plain words (the game's target filters)
+const BOSS_TO = { "random target": "a random unit", "lowest HP": "the unit with the lowest HP", "highest HP": "the unit with the highest HP", "weakness (element)": "a unit weak to its element",
+  "BB gauge 100%": "a unit with a full BB gauge", "BB gauge ≥ 50%": "a unit with its BB gauge half full or more", "lowest DEF": "the unit with the lowest DEF", "highest DEF": "the unit with the highest DEF",
+  "lowest ATK": "the unit with the lowest ATK", "highest ATK": "the unit with the highest ATK", "afflicted by a bad status": "a unit with an ailment", "elem fire": "a Fire unit", "elem tree": "an Earth unit",
+  "elem water": "a Water unit", "elem thunder": "a Thunder unit", "elem light": "a Light unit", "elem dark": "a Dark unit" };
+const bossTo = t => BOSS_TO[t] || (/^HP ([<≥]) (\d+)%$/.test(t) ? t.replace(/^HP ([<≥]) (\d+)%$/, (_, o, n) => o === "<" ? `a unit under ${n}% HP` : `a unit at ${n}% HP or more`) : t);
+// its ailment resistances: all six at 100% is "Immune to all ailments"
+const bossRes = r => { if (!r) return ""; const x = r.split(", ").map(t => t.split(" ")); if (x.every(([, v]) => v === "100%")) return "Immune to all ailments";
+  return "Ailment resistance: " + x.map(([k, v]) => `${k[0].toUpperCase()}${k.slice(1)} ${v}`).join(", "); };
+// its AI in plain words: each move under when it uses it (its HP, a turn, every few turns), the game's order kept as #n
+// the effect lines speak from the boss's side ("all foes" is your squad): say it from yours
+const BOSS_SIDE = [[/\b(?:all foes|all enemies)'/g, "all your units'"], [/\b(?:all foes|all enemies)\b/g, "all your units"],
+  [/\bsingle (?:foe|enemy)'s\b/g, "one unit's"], [/\b(?:single (?:foe|enemy)|opposing unit)\b/g, "one of your units"],
+  [/\ball allies'/g, "its side's"], [/\ball allies\b/g, "itself and its allies"], [/\bfor self\b/g, "for itself"], [/\bto self\b/g, "to itself"],
+  [/\bby self\b/g, "by itself"], [/\bfrom self\b/g, "from itself"], [/\bretire self\b/g, "retire itself"], [/(?<!\b(?:its|their|your|on) )\bown\b/g, "its own"], [/^Itself take\b/, "It takes"]];
+const bossFx = t => BOSS_SIDE.reduce((s, [a, b]) => s.replace(a, b), t || "").replace(/\s*\((?:values|value)[^)]*\)/g, "").replace(/^[\w'’. -]{2,40} [Bb]oss\.\s*/, "").replace(/^For in-game dialogue\.?$/, "Only a line of dialogue.").trim();
+function bossMove(B, r, setBy) {
+  const [p, when, kind, target, sk, , free] = r, S = B.s[sk] || [];
+  const parts = when.split(" and ").filter(x => x && x !== "always"); let group = [0, "Any turn"], hp = null; const mods = [];
+  for (const x of parts) { let m;
+    if ((m = x.match(/^HP < (\d+)%$/))) { hp = +m[1]; group = [4, `When its HP drops below ${m[1]}%`, -hp]; }
+    else if ((m = x.match(/^HP ≥ (\d+)%$/))) { if (hp == null) group = [3, `While its HP is ${m[1]}% or more`, -m[1]]; }
+    else if ((m = x.match(/^turn (\d+)$/))) { if (hp == null) group = +m[1] === 1 ? [-1, "On the first turn"] : [6, `On turn ${m[1]}`, +m[1]]; else mods.push(`on turn ${m[1]}`); }
+    else if ((m = x.match(/^every (\d+) turns$/))) { if (hp == null && group[0] < 2) group = [1, `Every ${m[1]} turns`, +m[1]]; else mods.push(`every ${m[1]} turns`); }
+    else if (x === "once per battle") mods.push("once a battle");
+    else if (x === "once per turn") mods.push("once a turn");
+    else if ((m = x.match(/^up to (\d+)× per turn$/))) mods.push(`up to ${m[1]}× a turn`);
+    else if ((m = x.match(/^up to (\d+)× per battle$/))) mods.push(`up to ${m[1]}× a battle`);
+    else if (x === "every turn") {}
+    else if (x === "has not used a skill") mods.push("if no skill yet this turn");
+    else if (x === "has used a skill") mods.push("after a skill this turn");
+    else if ((m = x.match(/^flag (\d+) is (ON|OFF)$/))) { const by = setBy[m[1]]; if (m[2] === "ON" && hp == null && group[0] < 1) { group = [5, by ? `After it uses ${by}` : "After its trigger move", +m[1]]; continue; } mods.push(m[2] === "ON" ? (by ? `after ${by}` : "after its trigger move") : (by ? `until it uses ${by}` : "before its trigger move")); }
+    else if ((m = x.match(/^party_members = (\d+)$/))) mods.push(+m[1] === 1 ? "when it is the last enemy" : `when ${m[1]} enemies are left`);
+    else if (/used a UBB/.test(x)) mods.push("when you use a UBB");
+    else if (/last action used a BB/.test(x)) mods.push("when you use a BB");
+    else if (/has status ailment/.test(x)) mods.push("when it has an ailment");
+    else mods.push(x);
+  }
+  if (p < 100) mods.unshift(`${p}%`);
+  if (free) mods.push("free extra action");
+  const name = kind === "attack" ? "Normal attack" : kind === "turn_end" ? "Ends its turn" : kind === "wait" ? "Waits" : kind === "guard" ? "Guards" : S[0] || "";
+  const to = (kind === "skill" || kind === "attack") && target !== "random target" ? bossTo(target) : "";
+  if (to) mods.push(`aims at ${to}`);
+  let fx = bossFx(S[1]); if (fx === "Only a line of dialogue.") fx = "";
+  // its look: red anything that deals damage (whatever else it does), green heals, blue boosts or guards for itself, purple what it does to your squad, teal summons, grey the rest
+  const t = fx.toLowerCase(), cat = kind === "attack" || /combo|attack on|\d+-hit|\bhits\b|damage on|as (?:piercing )?damage|piercing damage|\baoe\b|deals \d|nuke|max hp (?:in )?damage|additional attack/.test(t) ? "atk" : /ummons|brings back/.test(t) ? "sum"
+    : /^(?:gradually )?restores|fully restores/.test(t) ? "heal" : /your units|one of your units|one unit's/.test(t) ? "deb" : t ? "buf" : "line";
+  // a line of talk (a name like "[Legato's power compels you…]" or "Hahahaha!") reads as speech
+  const talk = name && kind === "skill" && (/^[[(“"]/.test(name) || /[.!?…]$/.test(name));
+  return { group, name, talk, mods, fx, cat, unnamed: !name };
+}
+// what to watch out for, read from all its moves' effects
+const BOSS_WARN = [[/% of (?:max|current) hp as/, "HP % damage"], [/pierc/, "Piercing hits"], [/removes buffs from (?:all your units|one of your units)|removes the buffs of/, "Removes your buffs"],
+  [/\bdoom\b/, "Doom"], [/retire (?:all your units|one of your units)/, "Instant KO"], [/ko resist|angel idol/, "Ignores Angel Idol"], [/amnesia|bb\/sbb disabled/, "Amnesia (no BB)"],
+  [/inflicts? (?:all your units|one of your units)? ?with (?:poison|weak|sick|injury|curse|paralysis)|inflicts? (?:poison|weak|sick|injury|curse|paralysis)/, "Ailments"],
+  [/bb gauge by \d+% of|reduces .{0,40}bb gauge|bb gauge fill rate/, "Drains BB gauge"], [/leader skill/, "Turns off Leader Skill"],
+  [/reduces (?:all your units'|one unit's) (?:atk|def|rec)/, "Lowers your stats"], [/restores [\d–]+ hp to itself|gradually restores [\d–]+ hp to itself|fully restores hp/, "Heals itself"],
+  [/ummons|brings back/, "Summons allies"], [/shield|damage taken by itself|less damage|stealth/, "Shields or cuts damage"], [/damage counter|counter/, "Counters"]];
+const bossWarn = (B, rules) => { const t = rules.map(r => bossFx(B.s[r[4]]?.[1]).toLowerCase()).join(" | "); return BOSS_WARN.filter(([re]) => re.test(t)).map(([, l]) => l); };
+const BOSS_GI = { "-1": "⚑", 0: "↻", 1: "⟳", 3: "♥", 4: "♥", 5: "↪", 6: "⚑" };
+function bossAI(B, rules, acts) {
+  const setBy = {};  // flag -> the move that turns it on, so "flag 1 is ON" reads "after it uses <move>"
+  for (const r of rules) for (const m of (r[5] || "").matchAll(/set flag (\d+)/g)) setBy[m[1]] ??= B.s[r[4]]?.[0] ? `“${B.s[r[4]][0]}”` : null;
+  const groups = new Map();
+  for (const r of rules) { const m = bossMove(B, r, setBy), k = m.group.slice(0, 2).join("|");
+    m.sets = [...(r[5] || "").matchAll(/set flag (\d+)/g)].map(x => +x[1]); m.after = [];
+    if (!groups.has(k)) groups.set(k, { g: m.group, list: [] });
+    // the same move again in a row: "×2"; the same name with another effect (Energy Swap to each element): one card, each option listed
+    const L = groups.get(k).list, last = L[L.length - 1], key = JSON.stringify([m.name, m.mods, m.fx]), near = JSON.stringify([m.name, m.mods]);
+    if (last && last.key === key && last.alts.length === 1) last.n++;
+    else if (last && last.near === near && m.name && !last.alts.includes(m.fx)) { last.alts.push(m.fx); if (m.cat === "atk") last.cat = "atk"; }
+    else L.push({ ...m, key, near, n: 1, alts: [m.fx] }); }
+  // "After it uses X": shown inside X's card, as what it does next (a heading of its own only when X isn't found)
+  const every = [...groups.values()].flatMap(H => H.list);  // all cards, also those already put inside another (a chain: flag 1 -> 2 -> 3)
+  const inside = (c, G) => G.list.includes(c) || G.list.some(x => x.after.includes(c));
+  for (const [k, G] of [...groups]) { if (G.g[0] !== 5) continue;
+    const host = every.find(c => c.sets?.includes(G.g[2]) && !inside(c, G));
+    if (host) { host.after.push(...G.list); groups.delete(k); } }
+  const sorted = [...groups.values()].sort((a, b) => a.g[0] - b.g[0] || (a.g[2] || 0) - (b.g[2] || 0));
+  const card = (m, d = 0) => `<div class="bmv ${m.cat}"><div class="bmt">${m.unnamed ? `<span class="dim">Unnamed skill</span>` : m.talk && !m.fx && m.alts.length < 2 ? `<span class="bsay">says</span> <i>“${esc(m.name.replace(/^[“"]|[”"]$/g, ""))}”</i>` : m.talk ? `<i>${esc(m.name)}</i>` : `<b>${esc(m.name)}</b>`}${m.n > 1 ? ` <span class="bx">×${m.n}</span>` : ""}</div>${
+    m.mods.length ? `<div class="bmm">${m.mods.map(x => `<span>${esc(x)}${m.alts.length > 1 && /^\d+%$/.test(x) ? " each" : ""}</span>`).join("")}</div>` : ""}${
+    m.alts.length > 1 ? `<div class="bfx">One of:</div><ul class="balt">${m.alts.map(f => `<li>${esc(f || "nothing")}</li>`).join("")}</ul>` : m.fx ? `<div class="bfx">${esc(m.fx)}</div>` : ""}${
+    m.after.length && d < 6 ? `<div class="bthen"><div class="bthh">↪ ${m.after.every(x => x.talk && !x.fx) ? "Then it says" : m.after.some(x => x.talk && !x.fx) ? "Then" : "Then it uses"}</div>${m.after.map(x => card(x, d + 1)).join("")}</div>` : ""}</div>`;
+  const n = +(acts.match(/\d+/) || [1])[0];
+  return `<div class="bmh"><b>Its moves</b>${acts ? `<span class="bacts">${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} action${acts.startsWith("1 ") ? "" : "s"} a turn</span>` : ""}</div>
+    <details class="bhow"><summary>How it picks a move</summary><p>Each action, it goes down its list in the game's order and uses the first move whose condition is met${n > 1 ? `. It acts ${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} times a turn, so one move can come more than once` : ""}. Under each heading the moves are in that order. A % is the chance it uses the move when its turn comes to it.</p>
+    <p class="blegend"><span class="atk">Attack</span><span class="deb">Weakens your squad (no damage)</span><span class="buf">Boosts or guards itself</span><span class="heal">Heals</span><span class="sum">Summons</span><span class="line">Only talks (no effect)</span></p></details>${
+    sorted.map(G => `<div class="bgrp"><div class="bgh"><span>${BOSS_GI[G.g[0]] || "•"}</span>${esc(G.g[1])}</div>${G.list.map(x => card(x)).join("")}</div>`).join("")}`;
+}
+async function showBoss(id) {
+  const nav = NAV, [B, I] = await Promise.all([loadBoss(), load("items")]); if (nav !== NAV) return;
+  const b = B?.b[id]; if (!b) return showMissing();
+  setTitle(b[0], true);
+  const A = B.a[id] || [], P = B.p[id] || {}, pats = [...new Set(A.map(x => x[5]))].filter(k => P[k]);
+  const top = A[0] || [], short = n => n >= 1e4 ? hpShort(n) : fmt(n);
+  const resChips = r => { if (!r) return ""; const x = r.split(", ").map(t => t.split(" "));
+    return x.every(([, v]) => v === "100%") ? `<span class="bres all">Immune to all ailments</span>`
+      : x.map(([k, v]) => `<span class="bres${v === "100%" ? " all" : ""}">${esc(k[0].toUpperCase() + k.slice(1))} ${esc(v)}</span>`).join(""); };
+  const dropChip = ([k, i, amt, pct]) => k === "i" ? `<span class="bdrop" data-item="${i}"><img src="${iImg(i)}" alt="" onerror="this.remove()">${esc(I[i]?.name || `Item ${i}`)}${amt > 1 ? ` ×${amt}` : ""}<em>${pct}%</em></span>`
+    : `<span class="bdrop">${k === "z" ? "Zel" : "Karma"} ×${fmt(amt)}<em>${pct}%</em></span>`;
+  const qrow = ([q, st, hp, atk, df, , acts, res, raw = [], cap = []]) => {
+    const drops = []; for (const d of raw) { const o = drops.find(x => x[0] === d[0] && x[1] === d[1] && x[2] === d[2]); if (o) o[3] = +(o[3] + d[3]).toFixed(2); else drops.push([...d]); } const Q = B.q[q] || [], path = (Q[0] || `Quest ${q}`).split(" › "), last = path.pop();
+    const meta = [st && Q[3] ? `battle ${st} of ${Q[3]}` : st ? `battle ${st}` : "", Q[1] ? `${Q[1]} energy` : "", Q[4] ? `${fmt(Q[4])} EXP` : "", Q[5] ? `${short(Q[5])} Zel` : "", Q[6] ? `${short(Q[6])} Karma` : ""].filter(Boolean);
+    const first = (Q[7] || []).map(([t, nm, amt, tid]) => `<span class="bdrop"${t === "Unit" && UMAP[tid] ? ` data-unit="${tid}"` : I[tid] ? ` data-item="${tid}"` : ""}>${I[tid] ? `<img src="${iImg(tid)}" alt="" onerror="this.remove()">` : ""}${esc(nm)}${amt > 1 ? ` ×${fmt(amt)}` : ""}</span>`);
+    return `<div class="bqc">${Q[2] ? `<img class="qban" src="/thumbs/b/${Q[2]}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div class="bqt">${path.length ? `<span class="dim">${esc(path.join(" › "))} ›</span> ` : ""}<b>${esc(last)}</b></div>
+      ${meta.length ? `<div class="bqm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      ${A.length > 1 ? `<div class="bst"><div><span>HP</span>${fmt(hp)}</div><div><span>ATK</span>${fmt(atk)}</div><div><span>DEF</span>${fmt(df)}</div></div>` : ""}
+      ${res ? `<div class="brow"><b>Resists</b>${resChips(res)}</div>` : ""}
+      ${drops.length ? `<div class="brow"><b>Chest</b>${drops.map(dropChip).join("")}</div>` : ""}
+      ${cap.length && UMAP[cap[0]] ? `<div class="brow"><b>Capture</b><span class="bdrop" data-unit="${cap[0]}"><img src="${uImg(cap[0])}" alt="" onerror="this.remove()">${esc(UMAP[cap[0]].n)}${cap[1] != null ? `<em>${cap[1]}%</em>` : ""}</span></div>` : ""}
+      ${first.length ? `<div class="brow"><b>First clear</b>${first.join("")}</div>` : ""}</div>`; };
+  const qlist = qs => qs.length <= 3 ? qs.map(qrow).join("") : qs.slice(0, 2).map(qrow).join("") + `<details class="bmore"><summary>${qs.length - 2} more quests</summary>${qs.slice(2).map(qrow).join("")}</details>`;
+  const sets = pats.map(k => [k, A.filter(x => x[5] == k)]), rest = A.filter(x => !P[x[5]]);
+  const warn = bossWarn(B, Object.values(P).flat());
+  $("page").innerHTML = `<div class="sec bhero"><div class="bhtop">${bossIcon(id, b).replace("<img", '<img class="bhi"')}<div style="min-width:0"><h3 class="purple" style="margin:0">${orb(b[1]).replace("<img", '<img class="sti" style="width:18px;height:18px;vertical-align:-3px"')} ${esc(b[0])}</h3>${
+      b[5] ? `<p class="small dim" style="margin:2px 0 0">Also: ${esc(b[5])}</p>` : ""}${b[4] && UMAP[b[4]] ? `<p class="small" style="margin:4px 0 0"><span class="wkq" data-unit="${b[4]}">Its unit page ›</span></p>` : ""}</div></div>
+    <div class="bst big"><div><span>HP</span>${hpShort(top[2] || b[3])}</div><div><span>ATK</span>${short(top[3] || 0)}</div><div><span>DEF</span>${short(top[4] || 0)}</div><div><span>Quests</span>${A.length}</div></div>
+    ${A.length > 1 ? `<p class="small dim" style="margin:4px 0 0">Stats of its strongest fight${sets.length > 1 ? `. It fights differently in some quests: one box below for each set of moves` : ""}.</p>` : ""}
+    ${warn.length ? `<div class="bwarn"><b>Watch out for</b>${warn.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : ""}${BOSS_SRC}</div>
+    ${sets.map(([k, qs], n) => `<div class="sec"><h3 class="green">${sets.length > 1 ? `Moves set ${n + 1}: ` : ""}${qs.length > 1 ? `${qs.length} quests` : "Where you fight it"}</h3>${qlist(qs)}
+      <div class="bmoves">${bossAI(B, P[k], qs[0][6] || "")}</div></div>`).join("")}${
+    rest.length ? `<div class="sec"><h3 class="green">More quests</h3><p class="small dim" style="margin:0 0 4px">Its moves here aren't in the data.</p>${qlist(rest)}</div>` : ""}`;
+  $("page").querySelectorAll("[data-unit]").forEach(x => x.onclick = () => go(`#/unit/${x.dataset.unit}`));
+  $("page").querySelectorAll("[data-item]").forEach(x => x.onclick = () => go(`#/item/${x.dataset.item}`));
+  window.scrollTo(0, 0);
+}
 // ---------------- crafting planner (the game's Synthesis recipes: item -> [karma, [[material, count], ...]]) ----------------
 // expand every craftable material down to what has to be found or bought, adding up counts and Karma
 function craftPlan(id, qty, R) {
@@ -2940,7 +3131,7 @@ function saveDropSearch() {
 async function renderDrops() {
   const q = $("dq").value.trim().toLowerCase();
   if (q.length < 2) { DRP = await load("drops"); USRC = await load("usrc"); if (!$("dq").value.trim()) dropChips(); return; }
-  const [Dr, I, S] = await Promise.all([load("drops"), load("items"), load("usrc")]), places = new Map(), revived = new Set();
+  const [Dr, I, S, BQ] = await Promise.all([load("drops"), load("items"), load("usrc"), loadBoss()]), places = new Map(), revived = new Set();
   if ($("dq").value.trim().toLowerCase() !== q) return;  // a newer search is on its way
   // rows: [item name, place (number into Dr.paths), 1 = Revived's own data, best chance % or null]
   for (const [name, at, onMap, chance] of Dr.index) {
@@ -2957,17 +3148,39 @@ async function renderDrops() {
     S.where.push([p.toLowerCase(), p, id, [appear * (1 - (1 - cap / 100) ** n), runChance(cap, n, appear)]]); } }  // [chance per run, its text]
   const caught = new Map();
   for (const [low, p, id, ch] of S.where) if (low.includes(q)) { const at = caught.get(p) || caught.set(p, new Map()).get(p); if (!(at.get(id)?.[0] >= ch[0])) at.set(id, ch); }
-  const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).slice(0, 30);
+  const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).slice(0, 30), qh = questsHtml(BQ, I, q);
   $("dres").innerHTML = (units.length ? `<div class="sec"><h3 class="blue">Units</h3><div class="recent">${units.map(u => unitMini(u.id)).join("")}</div><p class="small dim" style="margin:4px 0 0">Open a unit for its summon gates, capture spots and rewards.</p></div>` : "")
     + (items.length ? `<div class="sec"><h3 class="purple">Items</h3>${items.map(s => `<div class="item" style="margin:0 0 8px" onclick="go('#/item/${s.id}')"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${esc(s.name)}${nogTag(s)}</div><div class="s">${esc(s.desc)}</div></div></div>`).join("")}</div>` : "")
+    + qh
     + (ranked.length ? `<div class="sec"><h3 class="green">Drops in</h3><div class="src">✓ Revived's own drop table (bfrevive.net)</div>${ranked.map(([p, ns]) => `<div class="place"><b>${qpath(p)}</b>${
         [...ns].sort((a, b) => (b[1] || 0) - (a[1] || 0) || a[0].localeCompare(b[0])).map(([n, c]) => { const i = Dr.ids[n];
         return `<span class="ichip" ${i ? `onclick="go('#/item/${i}')"` : ""}>${i ? `<img src="${iImg(i)}" alt="" onerror="this.remove()">` : ""}${esc(n)}${c ? `<small>${c}%</small>` : ""}</span>`; }).join("")}</div>`).join("")}</div>` : "")
     + (capPlaces.length ? `<div class="sec"><h3 class="green">Capture here</h3><div class="src">Your chance to get each unit in one run</div>${capPlaces.map(([p, us]) => `<div class="place"><b>${qpath(p)}</b>${
         [...us].sort((a, b) => b[1][0] - a[1][0] || UMAP[b[0]].r - UMAP[a[0]].r).map(([id, c]) => `<span class="ichip" onclick="go('#/unit/${id}')"><img src="${uImg(id)}" alt="" onerror="this.remove()">${esc(UMAP[id].n)}<small>${c[1]}%</small></span>`).join("")}</div>`).join("")}</div>` : "")
-    + (!items.length && !ranked.length && !units.length && !capPlaces.length ? `<div class="empty"><b>Nothing found</b>Try another name.</div>` : "");
+    + (!items.length && !ranked.length && !units.length && !capPlaces.length && !qh ? `<div class="empty"><b>Nothing found</b>Try another name.</div>` : "");
+  $("dres").querySelectorAll("[data-boss]").forEach(x => x.onclick = () => go(`#/boss/${x.dataset.boss}`));
+  $("dres").querySelectorAll(".bqc [data-item]").forEach(x => x.onclick = () => go(`#/item/${x.dataset.item}`));
+  $("dres").querySelectorAll(".bqc [data-unit]").forEach(x => x.onclick = () => go(`#/unit/${x.dataset.unit}`));
 }
 
+// the quests that match a Quests search, from the boss data (Revived's server, 26 Dec 2026): energy, battles, EXP, Zel,
+// Karma, first-clear rewards and the bosses you fight there (each opens its boss page)
+function questsHtml(B, I, q) {
+  if (!B?.q) return "";
+  if (!B.qboss) { B.qboss = {}; for (const [b, A] of Object.entries(B.a)) for (const x of A) (B.qboss[x[0]] ||= new Set()).add(b); }
+  const words = q.split(/\s+/).filter(Boolean), short = n => n >= 1e4 ? hpShort(n) : fmt(n);
+  const list = Object.entries(B.q).filter(([, Q]) => { const s = Q[0].toLowerCase(); return words.every(w => s.includes(w)); }).slice(0, 25);
+  if (!list.length) return "";
+  return `<div class="sec"><h3 class="green">Quests</h3><div class="src">From Revived's game server: what each quest costs and gives, and its bosses</div>${list.map(([id, Q]) => {
+    const path = Q[0].split(" › "), last = path.pop(), bosses = [...(B.qboss[id] || [])].filter(b => B.b[b]).sort((a, b) => B.b[b][3] - B.b[a][3]).slice(0, 8);
+    const meta = [Q[1] ? `${Q[1]} energy` : "", Q[3] ? `${Q[3]} battle${Q[3] > 1 ? "s" : ""}` : "", Q[4] ? `${fmt(Q[4])} EXP` : "", Q[5] ? `${short(Q[5])} Zel` : "", Q[6] ? `${short(Q[6])} Karma` : ""].filter(Boolean);
+    const first = (Q[7] || []).map(([t, nm, amt, tid]) => `<span class="bdrop"${t === "Unit" && UMAP[tid] ? ` data-unit="${tid}"` : I[tid] ? ` data-item="${tid}"` : ""}>${I[tid] ? `<img src="${iImg(tid)}" alt="" onerror="this.remove()">` : ""}${esc(nm)}${amt > 1 ? ` ×${fmt(amt)}` : ""}</span>`);
+    return `<div class="bqc">${Q[2] ? `<img class="qban" src="/thumbs/b/${Q[2]}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div class="bqt">${path.length ? `<span class="dim">${esc(path.join(" › "))} ›</span> ` : ""}<b>${esc(last)}</b></div>
+      ${meta.length ? `<div class="bqm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      ${first.length ? `<div class="brow"><b>First clear</b>${first.join("")}</div>` : ""}
+      ${bosses.length ? `<div class="brow"><b>Bosses</b>${bosses.map(b => `<span class="bdrop" data-boss="${b}">${B.b[b][4] ? `<img src="${uImg(B.b[b][4])}" alt="" onerror="this.remove()">` : ""}${esc(B.b[b][0])}<em class="hp">${hpShort(B.b[b][3])} HP</em></span>`).join("")}</div>` : ""}</div>`; }).join("")}${
+    list.length === 25 ? `<div class="src">Showing the first 25: type more of the name to narrow it down.</div>` : ""}</div>`;
+}
 // ---------------- pulls: what you pulled, as a picture to share, and into the box ----------------
 // PULLS: t its title, g the gate it's from (or null), n copies by unit, o the order they were added
 let PULLS = Object.assign({ t: "", g: null, n: {}, o: [] }, store.get("bf.pulls", {}));
@@ -5573,7 +5786,7 @@ async function showCompare() {
 }
 
 // ---------------- navigation ----------------
-const TABS = { units: "Units", elgifs: "Elgifs", spheres: "Items", drops: "Quests", team: "Team", favs: "Favorites & box" };  // as the game's buttons say
+const TABS = { units: "Units", elgifs: "Elgifs", spheres: "Items", drops: "Quests", bosses: "Bosses (beta)", team: "Team", favs: "Favorites & box" };  // as the game's buttons say
 let tab = "units", tabsDrawn = new Set();
 function setTitle(t, sub) {
   $("title").textContent = t; document.body.classList.toggle("sub", !!sub);
@@ -5914,6 +6127,7 @@ async function route() {
   if ((m = h.match(/^#\/elgif\/(\d)/))) return showElgifPick(+m[1]);
   if ((m = h.match(/^#\/spe\/(\d)/))) return showSpPick(+m[1]);
   if ((m = h.match(/^#\/gate\/(\d+)/))) return showGate(m[1]);
+  if ((m = h.match(/^#\/boss\/(\d+)/))) return showBoss(m[1]);
   if (h === "#/compare") return showCompare();
   if (h === "#/tiers") return showTiers();
   if (h === "#/builds") return showBuilds();
@@ -5932,7 +6146,7 @@ async function route() {
   if (tab === "favs") renderFavs();
   else if (tab === "team") renderTeam();
   else if (tab === "spheres" && tabsDrawn.has(tab)) refreshItemMarks();
-  else if (!tabsDrawn.has(tab)) { tabsDrawn.add(tab); if (tab === "units") renderUnits(); if (tab === "spheres") renderSpheres(); if (tab === "drops") renderDrops(); if (tab === "elgifs") renderElgifs(); }
+  else if (!tabsDrawn.has(tab)) { tabsDrawn.add(tab); if (tab === "units") renderUnits(); if (tab === "spheres") renderSpheres(); if (tab === "drops") renderDrops(); if (tab === "elgifs") renderElgifs(); if (tab === "bosses") renderBosses(); }
   requestAnimationFrame(() => window.scrollTo(0, scrollPos[tab] || 0));
 }
 addEventListener("scroll", () => { if (!document.body.classList.contains("sub")) scrollPos[tab] = scrollY; }, { passive: true });
@@ -6022,6 +6236,7 @@ let st; $("sq").oninput = () => { clearTimeout(st); itemSug(); st = setTimeout(r
 $("sq").addEventListener("focus", itemSug); $("sq").addEventListener("blur", () => setTimeout(itemSug, 300));
 $("ssug").onclick = e => { const b = e.target.closest("[data-sq]"); if (b) setItemQuery(b.dataset.sq); else if (e.target.closest(".sughelp")) itemSearchHelp(); };
 let et; $("eq").oninput = () => { clearTimeout(et); et = setTimeout(renderElgifs, 80); };
+let bt; $("bq").oninput = () => { clearTimeout(bt); bt = setTimeout(renderBosses, 100); };
 let dt; $("dq").oninput = () => { clearTimeout(dt); dt = setTimeout(renderDrops, 120); };
 $("dq").onchange = saveDropSearch;  // Enter or closing the keyboard keeps the search in "Recent searches"
 $("dres").addEventListener("click", e => { if (e.target.closest(".ichip, .item")) saveDropSearch(); });
