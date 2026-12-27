@@ -3234,8 +3234,8 @@ let saSec = store.get("bf.sasec", "arms"), saEl = store.get("bf.sael", "Fire"), 
 const SA_SRC = `<div class="src">From the game's own Summoner Arc tables, read from Revived's files</div>`;
 const saStars = r => STAR.repeat(Math.max(1, r));
 const saGet = A => A.start ? "You start with it"
-  : A.get.length ? A.get.map(([q, n, ok]) => ok ? `First clear of <b>${esc(n)}</b>` : `<span class="no">From ${esc(n)}, a quest that isn't in Revived now</span>`).join(" · ")
-  : `<span class="dim">How to get it isn't in the data</span>`;
+  : A.get.some(g => g[2]) ? A.get.filter(g => g[2]).map(([q, n]) => `First clear of <b>${esc(n)}</b>`).join(" · ")
+  : `<span class="no">Not in Revived now</span>`;  // no source, or only a quest Revived took out (the user, 26 Dec 2026)
 const saChips = (box, list, cur, set) => { box.innerHTML = ""; for (const [k, l] of list) { const c = chip(l, k === cur);
   c.onclick = () => { set(k); [...box.children].forEach(x => x.classList.toggle("on", x === c)); }; box.append(c); } };
 // a quest in the Quests tab, where its bosses and more are
