@@ -289,8 +289,13 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .bsay { font-size: 10px; padding: 0 5px; border-radius: 4px; background: rgba(255,255,255,.12); color: var(--dim); vertical-align: 1px; }
 .bthen { margin: 7px 0 1px; padding: 6px 0 0 8px; border-top: 1px dashed rgba(233,200,104,.3); } .bthh { font-size: 11px; color: var(--orange); text-shadow: var(--ol); margin-bottom: 4px; } .bthen .bmv { background: rgba(255,255,255,.05); margin-bottom: 4px; }
 .balt { margin: 2px 0 0; padding-left: 16px; font-size: 11.5px; color: #ece6d6; } .balt li { margin: 1px 0; }
-@media (min-width: 1000px) { .bgrp { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; align-items: start; } .bgrp > .bgh { grid-column: 1 / -1; } }
-.bmv .bfx { color: #ece6d6; font-size: 11.5px; margin-top: 3px; line-height: 1.35; }
+.bgh em { font: 11.5px Arial, sans-serif; color: var(--dim); }
+.bkind { display: flex; align-items: center; gap: 6px; margin: 0; padding: 9px 0 4px; font: 11.5px Rodin, Arial, sans-serif; text-shadow: var(--ol); color: #c4c4c4; } .bkind span { font-size: 10px; color: var(--dim); }
+.bkind.atk { color: #ff8a7c; } .bkind.deb { color: #cda6ff; } .bkind.heal { color: #85e592; } .bkind.buf { color: #7fc0ff; } .bkind.sum { color: #6fe6da; }
+.bmv .bno { float: right; margin-left: 8px; font-size: 10px; color: var(--dim); opacity: .75; } .bmv .bq { margin-top: 3px; font-size: 11.5px; line-height: 1.35; }
+.btalk p { margin: 3px 0 3px 10px; font-size: 12px; color: var(--dim); }
+@media (min-width: 1000px) { .bcols { columns: 2; column-gap: 12px; } .bcols > * { break-inside: avoid; } .bcols > :only-child { column-span: all; } .btalk[open] { columns: 2; } .btalk > summary { column-span: all; } }
+.bmv .bfx { color: #ece6d6; font-size: 12.5px; margin-top: 2px; line-height: 1.4; }
 .item .eget { margin-top: 6px; font-size: 12px; color: var(--dim); } .item .eget > div { margin: 3px 0; } .item .eget b { color: #ece6d6; font-weight: normal; }
 .item .craft { margin-left: 6px; font-size: 9.5px; padding: 0 6px; border-radius: 999px; background: linear-gradient(#5aa8ff, #1e5fe0); text-shadow: var(--ol); vertical-align: 2px; }
 .recent { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; clear: both; } .recent::-webkit-scrollbar { display: none; }
@@ -2998,7 +3003,10 @@ const BOSS_SIDE = [[/\b(?:all foes|all enemies)'/g, "all your units'"], [/\b(?:a
   [/\bsingle (?:foe|enemy)'s\b/g, "one unit's"], [/\b(?:single (?:foe|enemy)|opposing unit)\b/g, "one of your units"],
   [/\ball allies'/g, "its side's"], [/\ball allies\b/g, "itself and its allies"], [/\bfor self\b/g, "for itself"], [/\bto self\b/g, "to itself"],
   [/\bby self\b/g, "by itself"], [/\bfrom self\b/g, "from itself"], [/\bretire self\b/g, "retire itself"], [/(?<!\b(?:its|their|your|on) )\bown\b/g, "its own"], [/^Itself take\b/, "It takes"]];
-const bossFx = t => BOSS_SIDE.reduce((s, [a, b]) => s.replace(a, b), t || "").replace(/\s*\((?:values|value)[^)]*\)/g, "").replace(/^[\w'’. -]{2,40} [Bb]oss\.\s*/, "").replace(/^For in-game dialogue\.?$/, "Only a line of dialogue.").trim();
+// the game's own markup out of a move's name (<br>, <anchor=center>)
+const bossName = t => (t || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+const bossFx = t => BOSS_SIDE.reduce((s, [a, b]) => s.replace(a, b), t || "").replace(/\s*\((?:values|value)[^)]*\)/g, "").replace(/^[\w'’. -]{2,40} [Bb]oss\.\s*/, "").replace(/^For in-game dialogue\.?$/, "Only a line of dialogue.")
+  .replace(/\b([Rr])estores 999999999 HP to/g, (_, r) => `${r === "R" ? "Fully" : "fully"} restores HP to`).replace(/\b\d{5,}\b/g, n => fmt(+n)).trim();
 function bossMove(B, r, setBy) {
   const [p, when, kind, target, sk, , free] = r, S = B.s[sk] || [];
   const parts = when.split(" and ").filter(x => x && x !== "always"); let group = [0, "Any turn"], hp = null; const mods = [];
@@ -3023,7 +3031,7 @@ function bossMove(B, r, setBy) {
   }
   if (p < 100) mods.unshift(`${p}%`);
   if (free) mods.push("free extra action");
-  const name = kind === "attack" ? "Normal attack" : kind === "turn_end" ? "Ends its turn" : kind === "wait" ? "Waits" : kind === "guard" ? "Guards" : S[0] || "";
+  const name = kind === "attack" ? bossName(S[0]) || "Normal attack" : kind === "turn_end" ? "Ends its turn" : kind === "wait" ? "Waits" : kind === "guard" ? "Guards" : bossName(S[0]);
   const to = (kind === "skill" || kind === "attack") && target !== "random target" ? bossTo(target) : "";
   if (to) mods.push(`aims at ${to}`);
   let fx = bossFx(S[1]); if (fx === "Only a line of dialogue.") fx = "";
@@ -3050,10 +3058,10 @@ const bossTries = T => { T = [...T].sort((a, b) => b - a); const sure = T.filter
 const BOSS_GI = { "-1": "⚑", 0: "↻", 1: "⟳", 3: "♥", 4: "♥", 5: "↪", 6: "⚑" };
 function bossAI(B, rules, acts) {
   const setBy = {};  // flag -> the move that turns it on, so "flag 1 is ON" reads "after it uses <move>"
-  for (const r of rules) for (const m of (r[5] || "").matchAll(/set flag (\d+)/g)) setBy[m[1]] ??= B.s[r[4]]?.[0] ? `“${B.s[r[4]][0]}”` : null;
+  for (const r of rules) for (const m of (r[5] || "").matchAll(/set flag (\d+)/g)) setBy[m[1]] ??= B.s[r[4]]?.[0] ? `“${bossName(B.s[r[4]][0]).replace(/^[(“"]|[)”"]$/g, "")}”` : null;
   const groups = new Map();
   for (const r of rules) { const m = bossMove(B, r, setBy), k = m.group.slice(0, 2).join("|");
-    m.sets = [...(r[5] || "").matchAll(/set flag (\d+)/g)].map(x => +x[1]); m.after = [];
+    m.sets = [...(r[5] || "").matchAll(/set flag (\d+)/g)].map(x => +x[1]); m.after = []; m.altSk = [m.sk];
     if (!groups.has(k)) groups.set(k, { g: m.group, list: [] });
     // the same move again in a row: "×2"; the same name with another effect (Energy Swap to each element): one card, each option listed
     const L = groups.get(k).list, last = L[L.length - 1], key = JSON.stringify([m.name, m.mods, m.fx]), near = JSON.stringify([m.name, m.mods]);
@@ -3063,7 +3071,7 @@ function bossAI(B, rules, acts) {
     const twin = m.name && L.find(x => x.alts.length === 1 && rest(x) === rest(m) && (x.tries || pct(x) !== pct(m)));
     if (twin) { (twin.tries ||= [pct(twin)]).push(pct(m)); twin.mods = twin.mods.filter(s => !/^\d+%$/.test(s)); }
     else if (last && last.key === key && last.alts.length === 1) last.n++;
-    else if (last && last.near === near && m.name && !last.alts.includes(m.fx)) { last.alts.push(m.fx); if (m.cat === "atk") last.cat = "atk"; }
+    else if (last && last.near === near && m.name && !last.alts.includes(m.fx)) { last.alts.push(m.fx); last.altSk.push(m.sk); if (m.cat === "atk") last.cat = "atk"; }
     else L.push({ ...m, key, near, n: 1, alts: [m.fx] }); }
   // "After it uses X": shown inside X's card, as what it does next (a heading of its own only when X isn't found)
   const every = [...groups.values()].flatMap(H => H.list);  // all cards, also those already put inside another (a chain: flag 1 -> 2 -> 3)
@@ -3072,15 +3080,40 @@ function bossAI(B, rules, acts) {
     const host = every.find(c => c.sets?.includes(G.g[2]) && !inside(c, G));
     if (host) { host.after.push(...G.list); groups.delete(k); } }
   const sorted = [...groups.values()].sort((a, b) => a.g[0] - b.g[0] || (a.g[2] || 0) - (b.g[2] || 0));
-  const card = (m, d = 0) => `<div class="bmv ${m.cat}"><div class="bmt">${m.unnamed ? `<span class="dim">Unnamed skill</span>` : m.talk && !m.fx && m.alts.length < 2 ? `<span class="bsay">says</span> <i>“${esc(m.name.replace(/^[“"]|[”"]$/g, ""))}”</i>` : m.talk ? `<i>${esc(m.name)}</i>` : `<b>${esc(m.name)}</b>`}${m.n > 1 ? ` <span class="bx">×${m.n}</span>` : ""}</div>${
-    (m.mods.length || m.tries) ? `<div class="bmm">${m.tries ? `<span>${esc(bossTries(m.tries))}</span>` : ""}${m.mods.map(x => `<span>${esc(x)}${m.alts.length > 1 && /^\d+%$/.test(x) ? " each" : ""}</span>`).join("")}</div>` : ""}${
-    (m.alts.length < 2 && m.fx ? fxChips(FXI?.s[m.sk]) : "") + (m.alts.length > 1 ? `<div class="bfx">One of:</div><ul class="balt">${m.alts.map(f => `<li>${esc(f || "nothing")}</li>`).join("")}</ul>` : m.fx ? `<div class="bfx">${esc(m.fx)}</div>` : "")}${
-    m.after.length && d < 6 ? `<div class="bthen"><div class="bthh">↪ ${m.after.every(x => x.talk && !x.fx) ? "Then it says" : m.after.some(x => x.talk && !x.fx) ? "Then" : "Then it uses"}</div>${m.after.map(x => card(x, d + 1)).join("")}</div>` : ""}</div>`;
+  // one move: what it does comes first; a spoken line that goes with it sits small underneath
+  const say = t => /^\[.*\]$/.test(t) ? `<i>${esc(t.slice(1, -1))}</i>` : `<i>“${esc(t.replace(/^[(“"]+|[)”"]+$/g, ""))}”</i>`;
+  const chat = m => m.talk && !m.fx && m.alts.length < 2;  // only talk, no effect
+  const isPct = x => /^\d+%$/.test(x);
+  const card = (m, d = 0, hide = "") => { const quote = m.talk && !chat(m), mods = m.mods.filter(x => x !== hide), says = m.says || [m.name];
+    return `<div class="bmv ${m.cat}">${m.no ? `<span class="bno">${m.no.map(x => `#${x}`).join(" ")}</span>` : ""}${
+      quote ? "" : `<div class="bmt">${m.unnamed ? `<span class="dim">Unnamed skill</span>` : chat(m) ? `<span class="bsay">says</span> ${say(m.name)}` : `<b>${esc(m.name)}</b>`}${m.n > 1 ? ` <span class="bx">×${m.n}</span>` : ""}</div>`}${
+      m.alts.length > 1 ? `<div class="bfx">One of:</div><ul class="balt">${m.alts.map((f, i) => `<li>${esc(f || "nothing")}${fxChips(FXI?.s[m.altSk[i]])}</li>`).join("")}</ul>` : m.fx ? `<div class="bfx">${esc(m.fx)}</div>` : ""}${
+      m.alts.length < 2 && m.fx ? fxChips(FXI?.s[m.sk]) : ""}${
+      mods.length || m.tries ? `<div class="bmm">${m.tries ? `<span>${esc(bossTries(m.tries))}</span>` : ""}${mods.map(x => `<span>${esc(x)}${isPct(x) ? ` chance${m.alts.length > 1 ? " each" : ""}` : ""}</span>`).join("")}</div>` : ""}${
+      quote ? `<div class="bq">${says.map(say).join(" · ")}${m.n > 1 ? ` <span class="bx">×${m.n}</span>` : ""}</div>` : ""}${
+      m.after.length && d < 6 ? `<div class="bthen"><div class="bthh">↪ ${m.after.every(chat) ? "Then it says" : m.after.some(chat) ? "Then" : "Then it uses"}</div>${m.after.map(x => card(x, d + 1)).join("")}</div>` : ""}</div>`; };
+  // one heading: spoken moves with the very same effect become one card, a chance they all share is said once, a long list is
+  // sorted by what the moves do (#n keeps the game's order), and 3+ lines of plain talk fold away
+  const KINDS = [["atk", "Attacks"], ["deb", "Weakens your squad"], ["heal", "Heals"], ["buf", "Boosts or guards"], ["sum", "Summons"], ["line", "Other"]];
+  const block = G => { const list = [];
+    G.list.forEach((m, i) => { const plain = x => x.talk && x.fx && x.alts.length < 2 && !x.after.length && !x.tries && x.n < 2;
+      const same = plain(m) && list.find(x => plain(x) && x.fx === m.fx && x.mods.join() === m.mods.join());
+      if (same) { same.no.push(i + 1); if (!same.says.includes(m.name)) same.says.push(m.name); } else list.push({ ...m, no: [i + 1], says: [m.name] }); });
+    const pcts = list.flatMap(m => m.mods.filter(isPct)), hide = pcts.length > 2 && new Set(pcts).size === 1 ? pcts[0] : "";
+    const talk = list.filter(m => chat(m) && !m.after.length && !m.name.startsWith("[") && m.mods.every(x => x === hide)), fold = talk.length > 2 ? talk : [];
+    const moves = list.filter(m => !fold.includes(m)), kinds = KINDS.map(([k, l]) => [k, l, moves.filter(m => m.cat === k)]).filter(x => x[2].length), split = moves.length > 4 && kinds.length > 1;
+    if (!split && !fold.length) moves.forEach(m => { m.no = null; });  // a short list is already in the game's order
+    const all = hide && list.every(m => m.mods.includes(hide) || m.tries);
+    return `<div class="bgrp"><div class="bgh"><span>${BOSS_GI[G.g[0]] || "•"}</span>${esc(G.g[1])}${hide ? `<em>${hide} chance each${all ? "" : ", unless it says otherwise"}</em>` : ""}</div><div class="bcols">${
+      (split ? kinds : [["", "", moves]]).map(([k, l, ms]) => ms.map((m, i) => { const c = card(hide && !m.mods.some(isPct) && !m.tries ? { ...m, mods: ["always, when it gets this far", ...m.mods] } : m, 0, hide);
+        return !i && l ? `<div class="bkh"><div class="bkind ${k}">${l}<span>${ms.length}</span></div>${c}</div>` : c; }).join("")).join("")}</div>${
+      fold.length ? `<details class="bmore btalk"><summary>${fold.length} lines it only says (no effect)</summary>${fold.map(m => `<p>${say(m.name)}</p>`).join("")}</details>` : ""}</div>`; };
   const n = +(acts.match(/\d+/) || [1])[0];
   return `<div class="bmh"><b>Its moves</b>${acts ? `<span class="bacts">${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} action${acts.startsWith("1 ") ? "" : "s"} a turn</span>` : ""}</div>
-    <details class="bhow"><summary>How it picks a move</summary><p>Each action, it goes down its list in the game's order and uses the first move whose condition is met${n > 1 ? `. It acts ${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} times a turn, so one move can come more than once` : ""}. Under each heading the moves are in that order. A % is the chance it uses the move when its turn comes to it. When the game lists the same move more than once with different chances, it's one card here: “Always used · 50% chance it's used again” means it surely comes once and may come a second time.</p>
+    <details class="bhow"><summary>How it picks a move</summary><p>Each action, it goes down its list in the game's order and uses the first move whose condition is met${n > 1 ? `. It acts ${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} times a turn, so one move can come more than once` : ""}. In a long list the moves are sorted by what they do, and # is each move's place in that order. A % is the chance it uses the move when its turn comes to it. When the game lists the same move more than once with different chances, it's one card here: “Always used · 50% chance it's used again” means it surely comes once and may come a second time.</p>
+    <p>The icons are the game's own, for effects that stay on a unit (Atk Down, Poison, Doom). Plain damage, instant heals and removing buffs have no icon in the game.</p>
     <p class="blegend"><span class="atk">Attack</span><span class="deb">Weakens your squad (no damage)</span><span class="buf">Boosts or guards itself</span><span class="heal">Heals</span><span class="sum">Summons</span><span class="line">Only talks (no effect)</span></p></details>${
-    sorted.map(G => `<div class="bgrp"><div class="bgh"><span>${BOSS_GI[G.g[0]] || "•"}</span>${esc(G.g[1])}</div>${G.list.map(x => card(x)).join("")}</div>`).join("")}`;
+    sorted.map(block).join("")}`;
 }
 async function showBoss(id) {
   const nav = NAV, [B, I] = await Promise.all([loadBoss(), load("items"), loadFx()]); if (nav !== NAV) return;
