@@ -834,6 +834,8 @@ const ELS = ["Fire", "Water", "Earth", "Thunder", "Light", "Dark"];
 const orb = e => e ? `<img src="/static/orb_${e}.png" alt="">` : "";
 // the game's own stars: rarity (orange) and favorite (yellow)
 const STAR = `<img class="sti" src="/static/star.png" alt="★">`, FAVSTAR = `<img class="sti" src="/static/star_fav.png" alt="★">`;
+// an LS Sphere (type 6 in the game, 25 Dec 2026) is worn by the Summoner: never in a unit's sphere slots, Fill or the damage list
+const unitSph = s => !!s.type && s.type !== "LS Sphere";
 // the game's purple star: an Elgif's rarity, and the stars on an Imbued Tablet Elgif
 const ESTAR = `<img class="sti" src="/static/star_elgif.png" alt="★">`, starFor = u => u.id === "50792" ? ESTAR : STAR;
 const OMNI = `<img class="sti omi" src="/static/omni.png" alt="">`;  // the game's Omni rarity mark
@@ -2254,7 +2256,7 @@ function esSpheres(id, d, w, I) {
   if (!d?.es_generic && d?.es_spheres?.length) return d.es_spheres.filter(i => I[i]);
   const names = ((w?.skills || []).find(s => s.kind === "Extra Skill")?.item || "").toLowerCase().split(/\s*(?:,|\/|\bor\b|\band\b|\n)\s*/).filter(Boolean);
   const byName = {};
-  for (const s of Object.values(I)) if (s.type && names.includes(s.name.toLowerCase()) && (!byName[s.name] || s.ok === 1)) byName[s.name] = s;
+  for (const s of Object.values(I)) if (unitSph(s) && names.includes(s.name.toLowerCase()) && (!byName[s.name] || s.ok === 1)) byName[s.name] = s;
   return Object.values(byName).map(s => s.id);
 }
 // the spheres Revived gives (or, gettable false, the ones it doesn't) that suit a unit best, without the ones already
@@ -2262,7 +2264,7 @@ function esSpheres(id, d, w, I) {
 // (a unit carries two spheres). ctx: what it already has (sphereCtx). fits: each pick's own score.
 function bestSpheres(id, I, d, n, skip = [], gettable = true, ctx = null) {
   const focus = unitFocus(id, ctx?.extra), bonus = bonusTypes(d), el = (UMAP[id]?.e || "").toLowerCase();
-  const pool = Object.values(I).filter(s => s.type && (s.ok === 1) === gettable && !skip.includes(s.id)).map(s => [s, sphereFit(s, id, focus, bonus, ctx), sphereMain(s, el, ctx)]), list = [], fits = [], mains = [];
+  const pool = Object.values(I).filter(s => unitSph(s) && (s.ok === 1) === gettable && !skip.includes(s.id)).map(s => [s, sphereFit(s, id, focus, bonus, ctx), sphereMain(s, el, ctx)]), list = [], fits = [], mains = [];
   while (list.length < n && pool.length) {
     // at most 2 of a sphere type (a third only if nothing else is left), and a mix of main effects
     const score = ([s, f, m]) => { const same = list.filter(x => x.type === s.type).length; return same >= 2 ? -1e9 + f : f - 2.5 * same - 1.25 * mains.filter(x => x === m).length; };
@@ -3140,9 +3142,9 @@ async function showItem(id) {
   if (nav !== NAV) return;  // left the page while it loaded
   const users = Object.entries(D).filter(([, d]) => (d.es_spheres || []).includes(id)).map(([u]) => u).filter(u => UMAP[u]);
   $("page").innerHTML = `<div class="cols"><div class="sec" style="display:flex;gap:12px;align-items:center"><img src="${iImg(id)}" alt="" style="width:72px;height:72px;object-fit:contain" onerror="this.style.visibility='hidden'">
-      <div style="min-width:0"><h2 style="margin:0;font-size:20px;text-shadow:var(--ol)">${esc(s.name)}</h2><div class="badges">${s.type ? `<span class="badge">${esc(s.type)} sphere</span>` : `<span class="badge">Item</span>`}${s.rarity ? `<span class="badge star">${s.rarity}${STAR}</span>` : ""}${nogTag(s)}</div></div>
+      <div style="min-width:0"><h2 style="margin:0;font-size:20px;text-shadow:var(--ol)">${esc(s.name)}</h2><div class="badges">${s.type ? `<span class="badge">${esc(s.type)}${s.type === "LS Sphere" ? "" : " sphere"}</span>` : `<span class="badge">Item</span>`}${s.rarity ? `<span class="badge star">${s.rarity}${STAR}</span>` : ""}${nogTag(s)}</div></div>
       <button class="favbtn inl ${ifavs.has(id) ? "on" : ""}" id="ifavbtn" aria-label="Favorite"><img src="/static/star_fav.png" alt=""></button></div>
-    ${s.desc ? `<div class="sec"><h3 class="blue">Effect</h3><div class="lore">${hl(s.desc)}</div></div>` : ""}
+    ${s.desc ? `<div class="sec"><h3 class="blue">Effect</h3><div class="lore">${hl(s.desc)}</div>${s.type === "LS Sphere" ? `<div class="small dim" style="margin-top:6px">An LS Sphere is worn by your Summoner, not by a unit: its effect is for all your units.</div>` : ""}</div>` : ""}
     <div class="sec"><h3 class="green">Where to get it</h3>${getHtml(s)}</div>
     ${R[id] ? `<div class="sec"><h3>Crafting plan</h3><div class="qty"><button class="gbtn small dark" id="cminus" aria-label="Fewer">−</button><b id="cq">1</b><button class="gbtn small dark" id="cplus" aria-label="More">+</button><span class="small dim">to craft</span></div>${
       s.cr === 0 ? `<p class="small" style="margin:0 0 8px;color:var(--warn)">${s.type ? "Forge Sphere" : "Synthesis"} can't make it right now: some materials have no way to get in Revived (below).</p>` : ""}<div id="cplan"></div></div>` : ""}
@@ -5668,7 +5670,7 @@ async function showSpherePick(slot, n) {
     TEAM_D = D; TEAM_I = I;
     const measure = sid => { TSPH[at][slot][n] = sid; const Nm = t.map((x, i) => x && UMAP[x] ? unitNumbers(i, t, W, D, I) : null), B = battleCheck(t, W, Nm, D);
       return B.rows.reduce((a, r) => a + (r.sFull || r.sDmg || 0) * (B.ok(r) ? 1 : .5) * (1 + (dmgInfo(r.id, r.i).hp || 0) / 10), 0); };
-    const todo = Object.values(I).filter(x => x.type && x.name && !clash(x) && canAddDmg(x));
+    const todo = Object.values(I).filter(x => unitSph(x) && x.name && !clash(x) && canAddDmg(x));
     try {
       dmgBase = measure(null); let tb = performance.now(), k = 0;
       for (const x of todo) { dmgOf.set(x.id, measure(x.id)); k++;
@@ -5686,7 +5688,7 @@ async function showSpherePick(slot, n) {
       <div class="t">${ifavs.has(s.id) ? IFSTAR : ""}${esc(s.name)} <span class="dim small">${s.rarity ? `${s.rarity}${STAR}` : ""} ${esc(s.type || "")}</span>${s.ok === 1 ? `<span class="craft got">in Revived</span>` : ""}</div>${
       no ? `<div class="clashw">Can't go with ${esc(other.name)}: a unit can't hold two ${esc(s.type)} spheres</div>` : ""}${dmgTag(s)}${b ? `<div class="sb">${esc(b)}</div>` : ""}<div class="s">${esc(s.desc)}</div></div></div>`; };
   $("page").innerHTML = `<div id="sphpage"><div class="bar2"><div class="searchrow"><input id="spq" type="search" placeholder="Search spheres…" value="${esc(sphQ)}" autocomplete="off"></div>
-      <div class="scroller"><button class="chip on" id="spnone">No sphere</button><button class="chip${sphDmg ? " on" : ""}" id="spdmg">Most damage</button><button class="chip rev${sphRev ? " on" : ""}" id="sprev">Can get in Revived (${Object.values(I).filter(s => s.type && s.name && s.ok === 1).length})</button>${[...ifavs].some(x => I[x]?.type) ? `<button class="chip${sphFav ? " on" : ""}" id="spfav">${FAVSTAR} Favorites</button>` : ""}</div></div>
+      <div class="scroller"><button class="chip on" id="spnone">No sphere</button><button class="chip${sphDmg ? " on" : ""}" id="spdmg">Most damage</button><button class="chip rev${sphRev ? " on" : ""}" id="sprev">Can get in Revived (${Object.values(I).filter(s => unitSph(s) && s.name && s.ok === 1).length})</button>${[...ifavs].some(x => I[x]?.type) ? `<button class="chip${sphFav ? " on" : ""}" id="spfav">${FAVSTAR} Favorites</button>` : ""}</div></div>
     ${!best.length ? "" : esOn ? `<div class="count">${esc(other.name)} (sphere ${2 - n}) already switches on ${esc(u.n)}'s extra skill</div>`
       : bestOk.length ? `<div class="count">These switch on ${esc(u.n)}'s extra skill</div><div style="padding-top:8px" id="spbest">${bestOk.map(x => row(I[x])).join("")}</div>`
       : `<div class="count">${esc(u.n)}'s extra skill needs ${best.map(x => esc(I[x].name)).join(" or ")}, which can't go with ${esc(other.name)} (both ${esc(other.type)}): put it in sphere ${2 - n} instead to switch it on</div>`}
@@ -5704,7 +5706,7 @@ async function showSpherePick(slot, n) {
     if (sphDmg && dmgState !== "done") { $("spcount").textContent = "Working out each sphere's damage…"; $("splist").innerHTML = ""; runDmg(); return; }
     const dm = s => sphDmg ? dmgOf.get(s.id) || dmgBase : 0;
     if ($("spbest")) $("spbest").innerHTML = bestOk.map(x => row(I[x])).join("");  // with their damage too (or without)
-    const list = Object.values(I).filter(s => s.type && s.name && (!sphFav || ifavs.has(s.id)) && (!sphRev || s.ok === 1) && (!q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)))
+    const list = Object.values(I).filter(s => unitSph(s) && s.name && (!sphFav || ifavs.has(s.id)) && (!sphRev || s.ok === 1) && (!q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)))
       .map(s => [s, gain(s)]).sort((a, b) => clash(a[0]) - clash(b[0]) || dm(b[0]) - dm(a[0]) || b[1] - a[1] || (b[0].rarity || 0) - (a[0].rarity || 0) || a[0].name.localeCompare(b[0].name)).map(x => x[0]);
     const only = `${sphFav ? "of your favorite " : ""}${sphRev ? "Revived " : ""}`;
     $("spcount").textContent = sphDmg ? `${list.length} ${only}spheres, the most team damage first: the battle check's damage per turn (crits, sparks, a weak foe) with it in sphere ${n + 1}, against none there${
