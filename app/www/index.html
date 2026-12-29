@@ -37,13 +37,15 @@ try { document.querySelector("meta[name=viewport]").content = viewportFor(zoom0)
   --bg: #0b0a14; --card: #141a2e; --card2: #1b2340; --line: #2a3350; --text: #fff; --dim: #c9c3b2; --accent: #ffd45c; --warn: #ff9a3c;
   --gold: #e9c868; --gold2: #b8902f; --gold3: #5a3f12; --orange: #f7a21b; --blue: #3f8cff;
   --Fire: #ff6a47; --Water: #49a4ff; --Earth: #5fc56c; --Thunder: #ffd24a; --Light: #f2ecd8; --Dark: #b382ff;
+  --olt: 0 0 1px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
   --ol: 0 0 2px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 3px rgba(0,0,0,.7);
   --steel: url(/static/iphx_footer.png); --navh: 78px; --toph: 57px;  /* the header's height, for the bars that stick under it */
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 html { color-scheme: dark; }
-body { margin: 0; color: var(--text); font: 14px/1.45 Arial, "Segoe UI", sans-serif; background: var(--bg); overscroll-behavior-y: none; overflow-x: clip; }
+/* all text in the game's Rodin with its thin black outline, like the game's own windows (29 Dec 2026); Rodin has one weight, so no fake bold */
+body { margin: 0; color: var(--text); font: 13.5px/1.45 Rodin, Arial, "Segoe UI", sans-serif; font-synthesis: none; text-shadow: var(--olt); background: var(--bg); overscroll-behavior-y: none; overflow-x: clip; }
 /* the backdrop on its own fixed layer: a "fixed" page background makes a phone repaint the whole page while scrolling */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; transform: translateZ(0);
   background: linear-gradient(rgba(6,4,16,.5), rgba(6,4,16,.75)), var(--bg) url(/static/base.jpg) center top / cover; }
@@ -59,7 +61,7 @@ input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; app
 .qwrap.has .qx { display: block; } .qx:active { background: rgba(255,255,255,.3); }
 /* a long note (over 5 lines) shows its first 3 and a button that opens or closes the rest */
 p.fold { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
-.foldbtn { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 0; padding: 6px 2px; background: none; border: 0; color: var(--accent); font: bold 12.5px Arial, sans-serif; text-shadow: var(--ol); cursor: pointer; }
+.foldbtn { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 0; padding: 6px 2px; background: none; border: 0; color: var(--accent); font: 12.5px Rodin, Arial, sans-serif; text-shadow: var(--ol); cursor: pointer; }
 .foldbtn:active { opacity: .7; }
 select { text-shadow: var(--ol); font-size: 13px; }
 
@@ -132,7 +134,7 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .copies { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 8px 12px 0; font-size: 12.5px; } .copies[hidden] { display: none; }
 .copies b { min-width: 22px; text-align: center; font-family: Rodin, Arial, sans-serif; color: var(--accent); }
 .gu .own { position: absolute; top: 1px; right: 1px; width: 19px; height: 19px; border-radius: 50%; background: linear-gradient(#7ad67a, #2a8f3a); border: 1px solid #c8f5c8;
-  font: 12px/17px Arial, sans-serif; color: #fff; text-shadow: var(--ol); box-shadow: 0 1px 2px #000; } .gu .own.f { right: 24px; }
+  font: 12px/17px Rodin, Arial, sans-serif; color: #fff; text-shadow: var(--ol); box-shadow: 0 1px 2px #000; } .gu .own.f { right: 24px; }
 .gu .cpyw { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1; pointer-events: none; }
 .gu .cpy { position: absolute; right: 2px; bottom: 2px; padding: 0 4px; border-radius: 8px; background: rgba(0,0,0,.82); border: 1px solid rgba(255,255,255,.45);
   font: 10px/14px Rodin, Arial, sans-serif; color: #fff; text-shadow: var(--ol); }
@@ -212,7 +214,7 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .scard { position: relative; min-width: 0; padding: 8px; border-radius: 10px; border: 2px solid var(--gold2); background: linear-gradient(90deg, color-mix(in srgb, var(--el) 22%, transparent), rgba(0,0,0,.45) 60%), linear-gradient(#141a2e, #0a0d18); box-shadow: inset 0 0 0 1px #000; }
 .sch { display: flex; align-items: center; gap: 8px; } .sch .ic { width: 46px; height: 46px; flex: none; cursor: pointer; }
 .scn { flex: 1; min-width: 0; font-family: Rodin, Arial, sans-serif; font-size: 13px; text-shadow: var(--ol); line-height: 1.2; cursor: pointer; }
-.scn small { display: block; font-family: Arial, sans-serif; font-size: 11px; color: var(--dim); }
+.scn small { display: block; font-family: Rodin, Arial, sans-serif; font-size: 11px; color: var(--dim); }
 .ttype { height: 30px; font-size: 11.5px; padding: 0 6px; flex: 0 1 auto; min-width: 0; max-width: 42%; text-overflow: ellipsis; }
 .scs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 8px; margin: 8px 0 4px; padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.1);
   font-family: Rodin, Arial, sans-serif; font-size: 15px; text-shadow: var(--ol); font-variant-numeric: tabular-nums; }
@@ -500,7 +502,7 @@ select.gsel { height: 38px; font-size: 12.5px; padding: 0 10px; }
 .slot .sl.lead { background: linear-gradient(#ffe38a, #c98a16); } .slot .sl.friend { background: linear-gradient(#7ad6ff, #1e8fe0); }
 .mem { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--gold3); } .mem:first-child { border-top: 0; }
 .mem img.ic { width: 44px; height: 44px; flex: none; cursor: pointer; } .mem .mn { flex: 1; min-width: 0; font-family: Rodin, Arial, sans-serif; font-size: 13px; text-shadow: var(--ol); cursor: pointer; }
-.mem .mn small { display: block; font-family: Arial, sans-serif; font-size: 11px; color: var(--dim); }
+.mem .mn small { display: block; font-family: Rodin, Arial, sans-serif; font-size: 11px; color: var(--dim); }
 .cov { display: grid; grid-template-columns: 1fr; gap: 0; }
 /* one column per squad slot, so a unit stays in its column on every row; under it, where it gets the role */
 .cov > div { display: grid; grid-template-columns: 92px repeat(6, minmax(0, 1fr)); align-items: start; column-gap: 2px; padding: 5px 0; border-top: 1px solid rgba(255,255,255,.06); min-height: 40px; }
@@ -752,6 +754,26 @@ body.boxedit .totop { bottom: calc(var(--navh) + 78px); } body.boxedit .toast { 
 .bglink { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px 1px 2px; border-radius: 6px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted rgba(255,215,106,.55); text-underline-offset: 3px; }
 .bglink:hover { background: rgba(255,215,106,.12); color: #ffe9b0; }
 .bslot .bgear .bglink img { width: 22px; height: 22px; margin: 0; border-radius: 0; object-fit: contain; }
+
+/* ===== the game's look (29 Dec 2026): windows, list bars, buttons, plates, from the game's own screens ===== */
+/* game windows: a dark see-through panel in a thin gold double line, with gold curls in two corners (the game's summon/notice windows) */
+.sec { position: relative; border-radius: 4px; border: 2px solid #caa24a; background: linear-gradient(rgba(14,11,6,.78), rgba(8,7,4,.84));
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px rgba(240,205,120,.35), 0 3px 8px rgba(0,0,0,.8); }
+.sec::before, .sec::after { content: ""; position: absolute; width: 30px; height: 30px; background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZjNjMCIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjZTJiOTU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGE1ZjE4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFhMGYwMiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNMyAzMCBWOSBRMyAzIDkgMyBIMzAiLz48cGF0aCBkPSJNOCAyMiBROCA4IDIyIDgiLz48cGF0aCBkPSJNMTQgOCBxLTYgLTEgLTYgNiIvPjxwYXRoIGQ9Ik0yMiA4IHE1IDAgNSA1IHEwIDQgLTQgNCBxLTMgMCAtMyAtMyIvPjxwYXRoIGQ9Ik04IDIyIHEwIDUgNSA1IHE0IDAgNCAtNCBxMCAtMyAtMyAtMyIvPjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPHBhdGggZD0iTTMgMzAgVjkgUTMgMyA5IDMgSDMwIi8+PHBhdGggZD0iTTggMjIgUTggOCAyMiA4Ii8+PHBhdGggZD0iTTE0IDggcS02IC0xIC02IDYiLz48cGF0aCBkPSJNMjIgOCBxNSAwIDUgNSBxMCA0IC00IDQgcS0zIDAgLTMgLTMiLz48cGF0aCBkPSJNOCAyMiBxMCA1IDUgNSBxNCAwIDQgLTQgcTAgLTMgLTMgLTMiLz48L2c+CjxjaXJjbGUgY3g9IjMuMiIgY3k9IjMuMiIgcj0iMi42IiBmaWxsPSJ1cmwoI2cpIiBzdHJva2U9IiMxYTBmMDIiIHN0cm9rZS13aWR0aD0iMSIvPjwvc3ZnPg==) center / contain no-repeat; pointer-events: none; z-index: 1; filter: drop-shadow(0 1px 1px #000); }
+.sec::before { left: -6px; top: -6px; } .sec::after { right: -6px; bottom: -6px; transform: rotate(180deg); }
+/* filter chips: the game's small blue buttons in a silver rim (its OK button); the lit one gold (its Summon button) */
+.chip { border-radius: 8px; border: 2px solid #a9b4c6; background: linear-gradient(#3b62c4, #1c3a8f 50%, #142a6c 51%, #1d3d96); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 1px #000, 0 2px 3px rgba(0,0,0,.7); opacity: .7; }
+.chip.on { opacity: 1; border-color: #fff2b8; background: linear-gradient(#f6d77a, #d9a63c 50%, #b9811f 51%, #d29a2e); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 0 0 1px #000, 0 2px 4px rgba(0,0,0,.8); }
+.chip.rev.on { border-color: #d8ffd0; background: linear-gradient(#7fd774, #3d9a3a 50%, #2a7d29 51%, #3a9437); }
+/* small labels: the game's slate plates with a light rim */
+.badge, .pill { border-radius: 4px; border: 1px solid #8d97a8; background: linear-gradient(#4a5163, #2a2f3c 55%, #1f2330); color: #fff; box-shadow: 0 0 0 1px #000; }
+
+/* the page title on the game's slate plate with its arrow tip ("Back | Summon") */
+.top h1 { flex: 1; padding: 3px 26px 3px 12px; border-style: solid; border-width: 10px 24px 10px 8px; border-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgNDAiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImYiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4Yjg0NjgiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjNWQ1ODQzIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiM0YjQ2MzQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM1YTU0NDAiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmNGVmZDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5Yzk2N2MiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZD0iTTYgMS41IEgxMDEgTDExOCAyMCBMMTAxIDM4LjUgSDYgUTEuNSAzOC41IDEuNSAzNCBWNiBRMS41IDEuNSA2IDEuNSBaIiBmaWxsPSIjMDAwIiBvcGFjaXR5PSIuODUiLz4KPHBhdGggZD0iTTYgMyBIMTAwIEwxMTUuNSAyMCBMMTAwIDM3IEg2IFEzIDM3IDMgMzQgVjYgUTMgMyA2IDMgWiIgZmlsbD0idXJsKCNmKSIgZmlsbC1vcGFjaXR5PSIuODgiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik05NyA4IEwxMDguNSAyMCBMOTcgMzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U5ZTNjNiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIuOCIvPjwvc3ZnPg==) 10 24 10 8 fill / 10px 24px 10px 8px stretch; padding: 0 4px; line-height: 22px; }
+
+/* list rows (spheres, items, quests, bosses, units in a list): the game's list bars, the same gold double line, no curls */
+.item, .lu, .scard, .tpick { border-radius: 4px; border: 2px solid #caa24a; background: linear-gradient(rgba(20,16,9,.82), rgba(9,8,5,.88));
+  box-shadow: inset 0 0 0 1px #000, inset 0 0 0 3px rgba(240,205,120,.22), 0 2px 5px rgba(0,0,0,.7); }
 </style>
 </head>
 <body>
@@ -3633,7 +3655,7 @@ async function shareUnit(id) {
   let y = 200; const lines = [["HP", u.hp], ["ATK", u.atk], ["DEF", u.def], ["REC", u.rec]];
   for (const [k, v] of lines) { ot(k, 28, y, 18, col("--orange")); ot(fmt(v), 100, y, 22); y += 34; }
   y = art ? 520 : 360; g.fillStyle = "rgba(8,10,20,.85)"; g.fillRect(16, y - 30, W - 32, H - y + 14);
-  const wrap = (text, x, yy, maxw, px, color) => { g.font = `${px}px Arial`; const words = String(text).split(" "); let line = "";
+  const wrap = (text, x, yy, maxw, px, color) => { g.font = `${px}px Rodin, Arial`; const words = String(text).split(" "); let line = "";
     for (const wd of words) { if (g.measureText(line + wd).width > maxw && line) { g.fillStyle = color; g.fillText(line, x, yy); yy += px * 1.3; line = ""; } line += wd + " "; }
     g.fillStyle = color; g.fillText(line, x, yy); return yy + px * 1.3; };
   for (const s of (w.skills || []).filter(s => ["Leader Skill", "SBB", "UBB"].includes(s.kind)).slice(0, 3)) {
@@ -5594,7 +5616,7 @@ async function shareTeam(team, W) {
     return [om !== "Omni" ? om : "", s?.k?.length ? `SP: ${s.b === "app" ? "the app's pick" : s.b || "own build"} (${spUsed(W[i]?.sp, s.k)})` : ""].filter(Boolean).join(" · "); };
   const extra = i => (elgOf(i) ? 1 : 0) + (spOf(i) ? 1 : 0), RH = 88 + 16 * Math.max(0, ...members.map(([, i]) => extra(i)));
   // word-wrapped lines of a text, measured before the canvas exists so the picture is exactly as tall as it needs
-  const lines = (ctx, text, maxw, px) => { ctx.font = `${px}px Arial`; const out = []; let line = "";
+  const lines = (ctx, text, maxw, px) => { ctx.font = `${px}px Rodin, Arial`; const out = []; let line = "";
     for (const w of String(text).split(" ")) { if (ctx.measureText(line + w).width > maxw && line) { out.push(line); line = ""; } line += w + " "; }
     return [...out, line]; };
   const probe = document.createElement("canvas").getContext("2d");
@@ -5622,7 +5644,7 @@ async function shareTeam(team, W) {
     const u = UMAP[id], x = 20 + (n % 2) * 350, y = FH + 64 + Math.floor(n / 2) * RH, N = unitNumbers(i, ids, W, D, I), e = elgOf(i);
     if (icons[i]) g.drawImage(icons[i], x, y, 64, 64);
     ot(u.n, x + 74, y + 20, 16, "#fff", 262);
-    g.font = "12px Arial"; g.fillStyle = col("--dim");
+    g.font = "12px Rodin, Arial"; g.fillStyle = col("--dim");
     g.fillText(`${SLOTS[i]} · Lv.${N.lv} · ${u.r === 8 ? "Omni" : u.r + "★"} ${u.e || ""} · Cost ${u.c || "?"}`, x + 74, y + 40, 262);
     ot(`HP ${N.s[0].toLocaleString("en")}  ATK ${N.s[1].toLocaleString("en")}`, x + 74, y + 58, 13, col("--accent"), 262);
     ot(`DEF ${N.s[2].toLocaleString("en")}  REC ${N.s[3].toLocaleString("en")}`, x + 74, y + 75, 13, col("--accent"), 262);
