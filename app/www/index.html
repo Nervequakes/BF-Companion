@@ -1933,7 +1933,11 @@ const TYPE_DIFF = {
 const REX_LV = [[10, 15], [1, 2], [1, 2], [1, 2]];
 const rexStats = (u, lord) => { const n = (MAXLV[u.r] || 0) - 1; return n > 0 ? lord.map((v, k) => v + Math.round(n * (REX_LV[k][0] + REX_LV[k][1]) / 2)) : null; };
 function typeStats(u, T = {}) {
-  const lord = T.lord || (u.hp ? [u.hp, u.atk, u.def, u.rec] : null);
+  // Revived's own max-level stats win over the wiki's (Janice's buffed ones, and about 30 typing slips there)
+  const own = u.hp ? [u.hp, u.atk, u.def, u.rec] : null;
+  if (own && T.lord && TYPE_DIFF[u.r] && own.some((v, k) => v !== T.lord[k]))
+    return { ...T, lord: own, ...Object.fromEntries(Object.entries(TYPE_DIFF[u.r]).map(([t, d]) => [t, own.map((v, k) => v + d[k])])), rex: rexStats(u, own) };
+  const lord = T.lord || own;
   if (!lord) return T;
   const rex = T.rex || rexStats(u, lord);
   if (!TYPE_DIFF[u.r] || ["anima", "breaker", "guardian", "oracle"].some(t => T[t])) return rex ? { ...T, rex } : T;
@@ -2052,9 +2056,12 @@ function rvAttack(s, g, id) {
 function rvChanges(w, d, el, id) {  // {add: {LS|ES|BB|SBB|UBB: [kinds Revived added]}, num: {...: [[label, global, Revived, unit]]}}
   const gk = Object.fromEntries((d.skills || []).map(s => [s.label, s])), out = {}, num = {};
   const gtxt = { LS: d.leader?.desc, ES: d.extra, BB: gk.BB?.desc, SBB: gk.SBB?.desc, UBB: gk.UBB?.desc };
+  // only the skills Revived really changed: tags.json "rvk", checked against the original Global game's data (revived_flags.py)
+  const real = TAGS.rvk ? TAGS.rvk[id] || [] : null, more = TAGS.rvx?.[id] || {};
   for (const s of w.skills || []) {
     const k = RV_KEY[s.kind];
-    if (!k) continue;
+    if (!k || (real && !real.includes(k))) continue;
+    if (more.only?.includes(k)) { num[k] = more[k]; continue; }
     const both = !!(s.desc && gtxt[k]);  // the kinds of effect compare only when both texts are there; the numbers always
     const a = both ? rvKinds(s.desc) : new Set(); let b = both ? rvKinds(gtxt[k]) : new Set();
     if (gk[k]) {  // BB, SBB, UBB: a new kind the game's numbers can show must be there
@@ -2074,6 +2081,7 @@ function rvChanges(w, d, el, id) {  // {add: {LS|ES|BB|SBB|UBB: [kinds Revived a
       const diff = Object.keys(RV_NUM).filter(x => x in gn && x in rn && Math.abs(gn[x] - rn[x]) >= 1).map(x => [RV_NUM_LABEL[x], gn[x], rn[x], x === "bbf" ? " BC" : "%"]);
       if (gk[k] && +s.bc > 0 && +gk[k].bc > 0 && +s.bc !== +gk[k].bc) diff.push(["BC cost", +s.bc, +gk[k].bc, ""]);  // its cost
       if (gk[k]) diff.push(...rvAttack(s, gk[k], id));  // its first attack's damage and hits
+      diff.push(...(more[k] || []));  // numbers the wiki comparison misses
       if (diff.length) num[k] = diff;
     }
   }
@@ -2551,7 +2559,7 @@ async function showUnit(id) {
   // what Revived changed in them (its own data against the wiki's): a button by Skills shows Revived's version
   const rvc = w.skills?.length ? rvChanges({ ...w, skills }, d, u.e, u.id) : { add: {}, num: {} };  // with a cut-off wiki text finished
   const rvUp = Object.keys(rvc.add).length > 0 || Object.values(rvc.num).some(v => v.some(rvBetter)), rvOn = rvUp || Object.keys(rvc.num).length > 0;
-  const rvLabel = rvUp ? "▲ Buffed in Revived" : "Changed in Revived";
+  const rvLabel = rvUp ? "▲ Buffed in Revived" : "▼ Nerfed in Revived";
   if (!skills.length) skills = [
     d.leader?.desc ? { kind: "Leader Skill", name: d.leader.name, desc: d.leader.desc } : null,
     ...(d.skills || []).map(s => ({ ...s, kind: s.label })),
