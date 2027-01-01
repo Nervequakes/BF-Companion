@@ -296,6 +296,27 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .btalk p { margin: 3px 0 3px 10px; font-size: 12px; color: var(--dim); }
 @media (min-width: 1000px) { .bcols { columns: 2; column-gap: 12px; } .bcols > * { break-inside: avoid; } .bcols > :only-child { column-span: all; } .btalk[open] { columns: 2; } .btalk > summary { column-span: all; } }
 .bmv .bfx { color: #ece6d6; font-size: 12.5px; margin-top: 2px; line-height: 1.4; }
+/* a boss's moves as one table (bossTable): the new look has its own colours for it */
+html:not(.wk) .bna { color: var(--dim); font-size: 11.5px; }
+html:not(.wk) .bky { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 7px; color: var(--dim); font-size: 11.5px; } html:not(.wk) .bky span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--k, #8a8a8a); }
+html:not(.wk) :is(.bky, .bt) .atk { --k: #ff5a4a; } html:not(.wk) :is(.bky, .bt) .deb { --k: #b77cff; } html:not(.wk) :is(.bky, .bt) .buf { --k: #4aa3ff; } html:not(.wk) :is(.bky, .bt) .heal { --k: #5bd66a; } html:not(.wk) :is(.bky, .bt) .sum { --k: #3fd6c8; }
+html:not(.wk) .bt { container-type: inline-size; margin: 0 0 8px; border: 1px solid rgba(233,200,104,.35); border-radius: 8px; overflow: hidden; background: rgba(0,0,0,.42); font-size: 12.5px; line-height: 18px; color: #ece6d6; }
+html:not(.wk) .bph { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 5px 10px; border-bottom: 1px solid rgba(233,200,104,.3); background: linear-gradient(rgba(233,200,104,.2), rgba(233,200,104,.1)); } html:not(.wk) .bt > * + .bph { border-top: 1px solid rgba(233,200,104,.3); }
+html:not(.wk) .bph b { color: var(--orange); font: 13px/19px Rodin, Arial, sans-serif; text-shadow: var(--ol); } html:not(.wk) .bph span { color: var(--dim); font-size: 11.5px; }
+html:not(.wk) .bro { display: grid; grid-template-columns: 196px minmax(0, 1fr); } html:not(.wk) .bt > :is(.bro, .bsl) + :is(.bro, .bsl, .btk) { border-top: 1px solid rgba(255,255,255,.13); }
+html:not(.wk) .bsl { padding: 6px 10px 6px 12px; background: rgba(255,255,255,.045); box-shadow: inset 4px 0 0 var(--k, #8a8a8a); } html:not(.wk) .bsl em { color: var(--dim); font-style: normal; } html:not(.wk) .bsl small { margin-left: 8px; color: var(--dim); font-size: 11.5px; } html:not(.wk) .bsl.bsub { padding-left: 26px; } html:not(.wk) .bsl b, html:not(.wk) .brn b { color: #fff; font-size: 13px; }
+html:not(.wk) .brn { padding: 7px 10px 7px 12px; border-right: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.045); box-shadow: inset 4px 0 0 var(--k, #8a8a8a); }
+html:not(.wk) .brn ul { margin: 2px 0 0; padding: 0; list-style: none; color: var(--dim); font-size: 11.5px; line-height: 16px; } html:not(.wk) .brn em { display: block; color: var(--dim); font-size: 11.5px; font-style: normal; line-height: 16px; } html:not(.wk) .brx { color: var(--dim); }
+html:not(.wk) .bsub .brn { padding-left: 26px; } html:not(.wk) .bt > .bsub.bsub.bsub { border-top-style: dashed; }
+html:not(.wk) .bre { display: flex; flex-direction: column; min-width: 0; padding: 2px 0 4px; } html:not(.wk) .bno1 { margin: 0; padding: 5px 10px 3px; color: #cfc9ba; } html:not(.wk) .bre .fxic { margin: 0; padding: 2px 10px 6px; }
+html:not(.wk) .bre .sfx { margin: 0; border: 0; border-radius: 0; background: none; } html:not(.wk) .bre .qdh { align-items: flex-start; align-self: start; padding: 7px 4px 3px 10px; background: none; } html:not(.wk) .bre .qdh b { font-size: 12px; } html:not(.wk) .bre .qd + .qd { border-top: 1px solid rgba(255,255,255,.07); }
+html:not(.wk) .sfx .qdr > li { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 28px; } html:not(.wk) .bre .sfx .qdr > li { padding: 2px 10px; border: 0; }
+html:not(.wk) .sfi { display: flex; flex: none; flex-wrap: wrap; gap: 2px; max-width: 70px; } html:not(.wk) .sfi :is(i, img, u) { flex: none; width: 22px; height: 22px; border-radius: 3px; } html:not(.wk) .sfi i { background: url(static/fx_icons.png) no-repeat; background-size: 352px auto; } html:not(.wk) .sfi u { background: radial-gradient(circle, #a49d8b 0 2.5px, transparent 3px); }
+html:not(.wk) .sfx .qn { flex: 1; } html:not(.wk) .sfd { flex: none; color: var(--dim); font-size: 11.5px; white-space: nowrap; }
+html:not(.wk) .bor { padding: 4px 10px 0; color: var(--dim); font-size: 11.5px; } html:not(.wk) .btk { padding: 6px 12px; } html:not(.wk) .btk summary { color: var(--gold); cursor: pointer; } html:not(.wk) .btk p { margin: 3px 0; color: var(--dim); }
+@container (min-width: 420px) { html:not(.wk) .bre .sfx .qd { display: grid; grid-template-columns: 138px minmax(0, 1fr); } html:not(.wk) .bre .qdh { padding: 6px 4px 4px 10px; } }
+@container (max-width: 640px) { html:not(.wk) .bro { grid-template-columns: minmax(0, 1fr); } html:not(.wk) .brn { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.07); } html:not(.wk) .brn ul { display: flex; flex-wrap: wrap; } html:not(.wk) .brn li + li::before { content: "·"; margin: 0 5px; } }
+@container (max-width: 330px) { html:not(.wk) .sfx .qdr > li:has(.sfi > :nth-child(4)) { flex-wrap: wrap; row-gap: 3px; } html:not(.wk) .sfi:has(> :nth-child(4)) { flex: 0 0 100%; max-width: none; } }
 .item .eget { margin-top: 6px; font-size: 12px; color: var(--dim); } .item .eget > div { margin: 3px 0; } .item .eget b { color: #ece6d6; font-weight: normal; }
 .item .craft { margin-left: 6px; font-size: 9.5px; padding: 0 6px; border-radius: 999px; background: linear-gradient(#5aa8ff, #1e5fe0); text-shadow: var(--ol); vertical-align: 2px; }
 .recent { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; clear: both; } .recent::-webkit-scrollbar { display: none; }
@@ -1723,6 +1744,22 @@ html.wk .blegend span { font-size: 12.55px; border-left-width: 5px; }
 html.wk .bgh { color: #000; font: 700 13.6px/20px var(--sans); text-shadow: none; }
 html.wk .bgh span { border: 0; background: none; color: #54595d; font-size: 14px; }
 html.wk .bgh em { font: 400 12.55px/18px var(--sans); }
+html.wk .bna { color: #54595d; font-size: 13px; }
+html.wk .bky { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 2px 0 8px; color: #54595d; font-size: 12.55px; } html.wk .bky span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--k, #a2a9b1); }
+html.wk :is(.bky, .bt) .atk { --k: #b32424; } html.wk :is(.bky, .bt) .deb { --k: #7d4fb5; } html.wk :is(.bky, .bt) .buf { --k: #2a6fc4; } html.wk :is(.bky, .bt) .heal { --k: #2f8a45; } html.wk :is(.bky, .bt) .sum { --k: #14866d; }
+html.wk .bt { container-type: inline-size; margin: 0 0 10px; border: 1px solid #aaa; background: #fff; font-size: 13px; line-height: 19px; }
+html.wk .bph { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding: 5px 10px; border-bottom: 1px solid #aaa; background: #dfe3e8; } html.wk .bt > * + .bph { border-top: 1px solid #aaa; }
+html.wk .bph b { color: #000; font: 700 14px/20px var(--sans); } html.wk .bph span { color: #54595d; font-size: 12.55px; }
+html.wk .bro { display: grid; grid-template-columns: 196px minmax(0, 1fr); } html.wk .bt > :is(.bro, .bsl) + :is(.bro, .bsl, .btk) { border-top: 1px solid #c8ccd1; }
+html.wk .bsl { padding: 6px 10px 6px 11px; background: #f8f9fa; box-shadow: inset 4px 0 0 var(--k, #c8ccd1); color: #000; } html.wk .bsl em { color: #54595d; font-style: normal; } html.wk .bsl small { margin-left: 8px; color: #54595d; font-size: 12.3px; } html.wk .bsl.bsub { padding-left: 25px; } html.wk .bsl b { font-size: 13.6px; }
+html.wk .brn { padding: 7px 10px 7px 11px; border-right: 1px solid #c8ccd1; background: #f8f9fa; box-shadow: inset 4px 0 0 var(--k, #c8ccd1); color: #000; } html.wk .brn b { font-size: 13.6px; } html.wk .brn i { color: #202122; }
+html.wk .brn ul { margin: 2px 0 0; padding: 0; list-style: none; color: #54595d; font-size: 12.3px; line-height: 17px; } html.wk .brn em { display: block; color: #54595d; font-size: 12.3px; font-style: normal; line-height: 16px; } html.wk .brx { color: #54595d; }
+html.wk .bsub .brn { padding-left: 25px; } html.wk .bt > .bsub.bsub.bsub { border-top-style: dashed; }
+html.wk .bre { display: flex; flex-direction: column; min-width: 0; padding: 2px 0 4px; } html.wk .bno1 { margin: 0; padding: 5px 10px 3px; color: #54595d; } html.wk .bno1 i { color: #54595d; } html.wk .bre .fxic { margin: 0; padding: 2px 10px 6px; }
+html.wk .bre .sfx { margin: 0; border: 0; background: none; } html.wk .bre .qdh { align-items: flex-start; align-self: start; padding: 7px 4px 3px 10px; background: none; } html.wk .bre .qdh b { color: #54595d; font-size: 12.55px; font-weight: 700; } html.wk .bre .qd + .qd { border-top: 1px solid #eaecf0; } html.wk .bre .sfx .qdr > li { min-height: 28px; padding: 2px 10px; border: 0; }
+html.wk .bor { padding: 4px 10px 0; color: #54595d; font-size: 12.3px; } html.wk .btk { padding: 6px 11px; } html.wk .btk summary { color: #36c; cursor: pointer; } html.wk .btk p { margin: 3px 0; }
+@container (min-width: 420px) { html.wk .bre .sfx .qd { grid-template-columns: 138px minmax(0, 1fr); } html.wk .bre .qdh { padding: 6px 4px 4px 10px; } }
+@container (max-width: 640px) { html.wk .bro { grid-template-columns: minmax(0, 1fr); } html.wk .brn { border-right: 0; border-bottom: 1px solid #eaecf0; } html.wk .brn ul { display: flex; flex-wrap: wrap; } html.wk .brn li + li::before { content: "·"; margin: 0 5px; } }
 html.wk .bmv { margin: 0 0 -1px; border: solid #aaa; border-width: 1px 1px 1px 5px; border-radius: 0; background: #fff; }
 html.wk .bmv.atk { border-left-color: #b32424; }
 html.wk .bmv.deb { border-left-color: #7d4fb5; }
@@ -2157,7 +2194,7 @@ const day = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month
 // skill and sphere text with its numbers picked out: "<b>150%</b> boost to Atk for <b>3</b> turns"
 // ABP and CBP written out: the points you win in the Arena and the Colosseum
 const pts = t => t.replace(/\bABP\+ (\d+%) CBP\+/g, "ABP and $1 CBP").replace(/(^|[^(\w])ABP\b/g, "$1Arena points (ABP)").replace(/(^|[^(\w])CBP\b/g, "$1Colosseum points (CBP)");
-const hl = t => pts(esc(t)).replace(/\d+(?:[.,]\d+)?(?:\s*[~-]\s*\d+(?:[.,]\d+)?)?%?/g, m => `<b class="nb">${m}</b>`);
+const hl = t => pts(esc(t)).replace(/\d+(?:,\d{3})*(?:[.,]\d+)?(?:\s*[~-]\s*\d+(?:,\d{3})*(?:[.,]\d+)?)?%?/g, m => `<b class="nb">${m}</b>`);
 // the chance to get a unit at least once in 10 pulls of p% each
 // the chance of at least one in n tries at p% each (10 pulls; or every copy of a unit in a quest, each rolling its own capture)
 const inN = (p, n) => { const v = 100 * (1 - (1 - p / 100) ** n); return v >= 99.95 ? ">99.9" : v < .1 ? "<0.1" : v < 10 ? v.toFixed(1) : Math.round(v); };
@@ -4383,7 +4420,7 @@ const bossRes = r => { if (!r) return ""; const x = r.split(", ").map(t => t.spl
 // its AI in plain words: each move under when it uses it (its HP, a turn, every few turns), the game's order kept as #n
 // the effect lines speak from the boss's side ("all foes" is your squad): say it from yours
 const BOSS_SIDE = [[/\b(?:all foes|all enemies)'/g, "all your units'"], [/\b(?:all foes|all enemies)\b/g, "all your units"],
-  [/\bsingle (?:foe|enemy)'s\b/g, "one unit's"], [/\b(?:single (?:foe|enemy)|opposing unit)\b/g, "one of your units"],
+  [/\ball (?:enemy|opposing) units\b/g, "all your units"], [/\ball allied units\b/g, "itself and its allies"], [/\bsingle (?:foe|enemy)'s\b/g, "one unit's"], [/\b(?:single (?:foe|enemy)|opposing unit)\b/g, "one of your units"],
   [/\ball allies'/g, "its side's"], [/\ball allies\b/g, "itself and its allies"], [/\bfor self\b/g, "for itself"], [/\bto self\b/g, "to itself"],
   [/\bby self\b/g, "by itself"], [/\bfrom self\b/g, "from itself"], [/\bretire self\b/g, "retire itself"], [/(?<!\b(?:its|their|your|on) )\bown\b/g, "its own"], [/^Itself take\b/, "It takes"]];
 // the game's own markup out of a move's name (<br>, <anchor=center>)
@@ -4417,13 +4454,13 @@ function bossMove(B, r, setBy) {
   const name = kind === "attack" ? bossName(S[0]) || "Normal attack" : kind === "turn_end" ? "Ends its turn" : kind === "wait" ? "Waits" : kind === "guard" ? "Guards" : bossName(S[0]);
   const to = (kind === "skill" || kind === "attack") && target !== "random target" ? bossTo(target) : "";
   if (to) mods.push(`aims at ${to}`);
-  let fx = bossFx(S[1]); if (fx === "Only a line of dialogue.") fx = "";
+  let fx = bossFx(S[1]); if (fx === "Only a line of dialogue." || /^(?:flavor text|story quest .*flavor text|the beast god: dialogue|preparation$|idle\.$|cardes(?: story quest endless)?$)/i.test(fx)) fx = "";
   // its look: red anything that deals damage (whatever else it does), green heals, blue boosts or guards for itself, purple what it does to your squad, teal summons, grey the rest
-  const t = fx.toLowerCase(), cat = kind === "attack" || /combo|attack on|\d+-hit|\bhits\b|damage on|as (?:piercing )?damage|piercing damage|\baoe\b|deals \d|nuke|max hp (?:in )?damage|additional attack/.test(t) ? "atk" : /ummons|brings back/.test(t) ? "sum"
-    : /^(?:gradually )?restores|fully restores/.test(t) ? "heal" : /your units|one of your units|one unit's/.test(t) ? "deb" : t ? "buf" : "line";
+  const t = fx.toLowerCase(), cat = kind === "attack" || /combo|attack on|\d+-hit|\bhits\b|damage on|as (?:piercing )?damage|piercing damage|\baoe\b|deals \d|nuke|max hp (?:in )?damage|additional attack|fixed damage|lethal damage|% of the hp of|hp by a certain|(?:defeat|retire) (?:all|one of) your units/.test(t) ? "atk" : /ummons|brings back/.test(t) ? "sum"
+    : /^(?:gradually )?restores(?!.*when attacked)|fully restores|^(?:greatly )?recovers hp|^heals /.test(t) ? "heal" : /your units|one of your units|one unit's|to inflict/.test(t) ? "deb" : t ? "buf" : "line";
   // a line of talk (a name like "[Legato's power compels you…]" or "Hahahaha!") reads as speech
   const talk = name && kind === "skill" && (/^[[(“"]/.test(name) || /[.!?…]$/.test(name));
-  return { group, name, talk, mods, fx, cat, unnamed: !name, sk };
+  return { group, name, talk, mods, fx, cat, unnamed: !name, sk, kind };
 }
 // what to watch out for, read from all its moves' effects
 const BOSS_WARN = [[/% of (?:max|current) hp as/, "HP % damage"], [/pierc/, "Piercing hits"], [/removes buffs from (?:all your units|one of your units)|removes the buffs of/, "Removes your buffs"],
@@ -4438,8 +4475,41 @@ const bossTries = T => { T = [...T].sort((a, b) => b - a); const sure = T.filter
   const list = maybe.length > 1 ? `${maybe.slice(0, -1).map(p => `${p}%`).join(", ")} and ${maybe[maybe.length - 1]}% chances` : `${maybe[0]}% chance`;
   return sure ? `Always used${sure > 1 ? ` ${sure} times` : ""}${maybe.length ? ` · ${list} it's used again${T.length > 2 ? ` (up to ${T.length} times)` : ""}` : ""}`
     : `Up to ${T.length} times: ${list}`; };
-const BOSS_GI = { "-1": "⚑", 0: "↻", 1: "⟳", 3: "♥", 4: "♥", 5: "↪", 6: "⚑" };
-function bossAI(B, rules, acts) {
+// effects as a list (skfx.json for units, bossfx.json for bosses): whom they reach on the left, then each effect with its icon,
+// strength and turns. X: t the texts, el the unit's or boss's element, who the words for each target
+const fxList = (L, X) => { const G = new Map(); [...L].sort((a, b) => (a[4] !== undefined) - (b[4] !== undefined)).forEach(x => { const k = x[0] + "|" + (x[4] ?? ""); (G.get(k) || G.set(k, []).get(k)).push(x); });
+  const ic = c => c < 0 ? `<img src="/static/orb_${c < -1 ? ELS[-2 - c] : X.el}.png" alt="">` : `<i title="${esc(FXI.i[c][1] || FXI.i[c][0])}" style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>`, turns = n => n === 998 ? "rest of the battle" : n === 999 ? "until used" : n ? `${n} turn${n > 1 ? "s" : ""}` : "";
+  return `<div class="qt sfx">${[...G.values()].map(l => `<div class="qd"><div class="qdh"><div><b>${X.who[l[0][0]]}</b>${l[0][4] === undefined ? "" : `<small>${esc(X.t[l[0][4]] ?? l[0][4])}</small>`}</div></div><ul class="qdr">${l.map(([, t, n, i]) => `<li><span class="sfi">${i.map(ic).join("") || "<u></u>"}</span><span class="qn">${hl(X.t[t])}</span>${n ? `<span class="sfd">${turns(n)}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>`; };
+// a boss's moves (bossfx.json, boss_fx.py): one table in the order of the fight. A heading for each moment, then a row for each
+// move: its name and when it's used on the left, whom it hits and what it does on the right; what follows a move sits under it
+let BOSSFX = null; const BOSS_WHO = ["All your units", "One of your units", "Random units of yours", "Itself and its allies", "One of its allies", "Itself"];
+const BOSS_KIND = { atk: "attack", deb: "weakens your squad", buf: "boosts or guards itself", heal: "heals", sum: "summons" };
+const loadBossFx = async () => { if (!BOSSFX) { const x = await load("bossfx"); if (x?.s && x?.t) BOSSFX = x; else delete DB.bossfx; } };
+const bossTable = ({ el, acts, groups, say, chat, isPct }) => {
+  const list = L => fxList(L, { t: BOSSFX.t, el, who: BOSS_WHO }), of = sk => FXI && BOSSFX?.s[sk], kinds = new Set(), plain = t => `<p class="bno1">${t}</p>`;
+  const does = (m, up) => {
+    if (up && up.sk === m.sk && m.fx) return plain("The same move again");
+    if (m.alts.length > 1) { const A = m.altSk.map(of);
+      if (A.every(a => a?.length === 1 && a[0][0] === A[0][0][0])) return list(A.map(([x]) => [x[0], x[1], x[2], x[3], "one of these"]));
+      return m.alts.map((f, i) => `<div class="bor">${i ? "or" : "one of these"}</div>${A[i] && f ? list(A[i]) : plain(esc(f || "Nothing"))}`).join(""); }
+    if (m.fx) return of(m.sk) ? list(of(m.sk)) : plain(esc(m.fx)) + fxChips(FXI?.s[m.sk]);
+    return plain("No effect listed"); };
+  const row = (m, hide = "", up = null, once = false) => { const hit = m.kind === "attack" && !m.fx && m.alts.length < 2, slim = hit || chat(m) || ["turn_end", "wait", "guard"].includes(m.kind), c = slim && !hit ? "line" : m.cat; kinds.add(c);
+    const mods = m.mods.filter(x => x !== hide && !(once && x === "once a battle") && !(up && up.mods.includes(x) && !isPct(x))), when = [...(m.tries ? [bossTries(m.tries)] : []), ...(hide && !up && !m.mods.some(isPct) && !m.tries ? ["always, when it gets this far"] : []), ...mods.map(x => isPct(x) ? `${x} chance${m.alts.length > 1 ? " each" : ""}` : x)];
+    const next = m.after.map(x => row(x, "", m, once)).join(""), times = m.n > 1 ? ` <span class="brx">×${m.n}</span>` : "";
+    if (slim) return `<div class="bsl${hit ? " atk" : ""}${up ? " bsub" : ""}">${up ? `<em>↳ then</em> ` : ""}${chat(m) ? `${up ? "says" : "Says"} ${say(m.name)}` : up ? esc(m.name[0].toLowerCase() + m.name.slice(1)) : `<b>${esc(m.name)}</b>`}${times}${when.length ? ` <small>${when.map(esc).join(" · ")}</small>` : ""}</div>${next}`;
+    const name = m.talk ? (m.says || [m.name]).map(say).join("<br>") : m.unnamed ? `<span class="dim">Unnamed skill</span>` : `<b>${esc(m.name)}</b>`;
+    return `<div class="bro ${c}${up ? " bsub" : ""}"><div class="brn">${up ? `<em>↳ then</em>` : ""}<div>${name}${times}</div>${when.length ? `<ul>${when.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div><div class="bre">${does(m, up)}</div></div>${next}`; };
+  const body = groups.map(({ g, list: L, hide, fold, all }) => `<div class="bph"><b>${esc(g[1])}</b>${hide ? `<span>${hide} chance each${all ? "" : ", unless it says otherwise"}</span>` : ""}</div>${
+    L.filter(m => !fold.includes(m)).map(m => row(m, hide, null, g[0] === -1 || g[0] === 6)).join("")}${
+    fold.length ? `<details class="btk"><summary>${fold.length} lines it only says</summary>${fold.map(m => `<p>${say(m.name)}</p>`).join("")}</details>` : ""}`).join("");
+  const many = acts.replace(/ (?:actions? )?per turn.*/, ""), n = +(acts.match(/\d+/) || [1])[0];
+  return `<div class="bmh"><b>Its moves</b>${acts ? `<span class="bna">${esc(many)} action${acts.startsWith("1 ") ? "" : "s"} a turn</span>` : ""}</div>
+    <p class="bky">${Object.entries(BOSS_KIND).filter(([k]) => kinds.has(k)).map(([k, t]) => `<span class="${k}">${t}</span>`).join("")}</p>
+    <div class="bt">${body}</div>
+    <details class="bhow"><summary>How it picks a move</summary><p>Each action, it goes through the moves it can use at that moment, from top to bottom, and takes the first one whose condition is met${n > 1 ? `. It acts ${esc(many)} times a turn, so one move can come more than once` : ""}. A % is the chance it takes the move when it gets to it. “Always used · 50% chance it's used again” means it surely comes once and may come a second time.</p>
+    <p>“200% BB Atk” comes on top of its normal attack: that hits for 300% of its ATK in all. The icons are the game's own, for effects that stay on a unit; the coloured orb is an attack of that element.</p></details>`; };
+function bossAI(B, rules, acts, el) {
   const setBy = {};  // flag -> the move that turns it on, so "flag 1 is ON" reads "after it uses <move>"
   for (const r of rules) for (const m of (r[5] || "").matchAll(/set flag (\d+)/g)) setBy[m[1]] ??= B.s[r[4]]?.[0] ? `“${bossName(B.s[r[4]][0]).replace(/^[(“"]|[)”"]$/g, "")}”` : null;
   const groups = new Map();
@@ -4451,8 +4521,11 @@ function bossAI(B, rules, acts) {
     // the same move again with only another chance (Svarog at 50%, then Svarog for sure): one card, "for sure, 50% chance of one more"
     const pct = x => +(x.mods.find(s => /^\d+%$/.test(s)) || "100%").slice(0, -1), rest = x => JSON.stringify([x.name, x.fx, x.mods.filter(s => !/^\d+%$/.test(s))]);
     // (anywhere under the same heading: another rule can sit between them in the game's list)
+    const noAim = x => x.mods.map(y => y.startsWith("aims at ") ? "aims" : y).join();
     const twin = m.name && L.find(x => x.alts.length === 1 && rest(x) === rest(m) && (x.tries || pct(x) !== pct(m)));
     if (twin) { (twin.tries ||= [pct(twin)]).push(pct(m)); twin.mods = twin.mods.filter(s => !/^\d+%$/.test(s)); }
+    else if (last && m.name && last.alts.length === 1 && last.fx === m.fx && last.name === m.name && last.mods.join() !== m.mods.join() && noAim(last) === noAim(m) && !m.mods.some(x => /^\d+%$/.test(x))) {
+      const aim = x => x.mods.find(y => y.startsWith("aims at ")).slice(8); last.mods = last.mods.map(x => x.startsWith("aims at ") ? `${x}, or else ${aim(m)}` : x); }
     else if (last && last.key === key && last.alts.length === 1) last.n++;
     else if (last && last.near === near && m.name && !last.alts.includes(m.fx)) { last.alts.push(m.fx); last.altSk.push(m.sk); if (m.cat === "atk") last.cat = "atk"; }
     else L.push({ ...m, key, near, n: 1, alts: [m.fx] }); }
@@ -4467,39 +4540,19 @@ function bossAI(B, rules, acts) {
   const say = t => /^\[.*\]$/.test(t) ? `<i>${esc(t.slice(1, -1))}</i>` : `<i>“${esc(t.replace(/^[(“"]+|[)”"]+$/g, ""))}”</i>`;
   const chat = m => m.talk && !m.fx && m.alts.length < 2;  // only talk, no effect
   const isPct = x => /^\d+%$/.test(x);
-  const card = (m, d = 0, hide = "") => { const quote = m.talk && !chat(m), mods = m.mods.filter(x => x !== hide), says = m.says || [m.name];
-    return `<div class="bmv ${m.cat}">${m.no ? `<span class="bno">${m.no.map(x => `#${x}`).join(" ")}</span>` : ""}${
-      quote ? "" : `<div class="bmt">${m.unnamed ? `<span class="dim">Unnamed skill</span>` : chat(m) ? `<span class="bsay">says</span> ${say(m.name)}` : `<b>${esc(m.name)}</b>`}${m.n > 1 ? ` <span class="bx">×${m.n}</span>` : ""}</div>`}${
-      m.alts.length > 1 ? `<div class="bfx">One of:</div><ul class="balt">${m.alts.map((f, i) => `<li>${esc(f || "nothing")}${fxChips(FXI?.s[m.altSk[i]])}</li>`).join("")}</ul>` : m.fx ? `<div class="bfx">${esc(m.fx)}</div>` : ""}${
-      m.alts.length < 2 && m.fx ? fxChips(FXI?.s[m.sk]) : ""}${
-      mods.length || m.tries ? `<div class="bmm">${m.tries ? `<span>${esc(bossTries(m.tries))}</span>` : ""}${mods.map(x => `<span>${esc(x)}${isPct(x) ? ` chance${m.alts.length > 1 ? " each" : ""}` : ""}</span>`).join("")}</div>` : ""}${
-      quote ? `<div class="bq">${says.map(say).join(" · ")}${m.n > 1 ? ` <span class="bx">×${m.n}</span>` : ""}</div>` : ""}${
-      m.after.length && d < 6 ? `<div class="bthen"><div class="bthh">↪ ${m.after.every(chat) ? "Then it says" : m.after.some(chat) ? "Then" : "Then it uses"}</div>${m.after.map(x => card(x, d + 1)).join("")}</div>` : ""}</div>`; };
-  // one heading: spoken moves with the very same effect become one card, a chance they all share is said once, a long list is
-  // sorted by what the moves do (#n keeps the game's order), and 3+ lines of plain talk fold away
-  const KINDS = [["atk", "Attacks"], ["deb", "Weakens your squad"], ["heal", "Heals"], ["buf", "Boosts or guards"], ["sum", "Summons"], ["line", "Other"]];
-  const block = G => { const list = [];
-    G.list.forEach((m, i) => { const plain = x => x.talk && x.fx && x.alts.length < 2 && !x.after.length && !x.tries && x.n < 2;
+  // one heading: spoken moves with the very same effect become one card, a chance they all share is said once,
+  // and 3+ lines of plain talk fold away
+  const prep = G => { const list = [];
+    G.list.forEach(m => { const plain = x => x.talk && x.fx && x.alts.length < 2 && !x.after.length && !x.tries && x.n < 2;
       const same = plain(m) && list.find(x => plain(x) && x.fx === m.fx && x.mods.join() === m.mods.join());
-      if (same) { same.no.push(i + 1); if (!same.says.includes(m.name)) same.says.push(m.name); } else list.push({ ...m, no: [i + 1], says: [m.name] }); });
+      if (same) { if (!same.says.includes(m.name)) same.says.push(m.name); } else list.push({ ...m, says: [m.name] }); });
     const pcts = list.flatMap(m => m.mods.filter(isPct)), hide = pcts.length > 2 && new Set(pcts).size === 1 ? pcts[0] : "";
     const talk = list.filter(m => chat(m) && !m.after.length && !m.name.startsWith("[") && m.mods.every(x => x === hide)), fold = talk.length > 2 ? talk : [];
-    const moves = list.filter(m => !fold.includes(m)), kinds = KINDS.map(([k, l]) => [k, l, moves.filter(m => m.cat === k)]).filter(x => x[2].length), split = moves.length > 4 && kinds.length > 1;
-    if (!split && !fold.length) moves.forEach(m => { m.no = null; });  // a short list is already in the game's order
-    const all = hide && list.every(m => m.mods.includes(hide) || m.tries);
-    return `<div class="bgrp"><div class="bgh"><span>${BOSS_GI[G.g[0]] || "•"}</span>${esc(G.g[1])}${hide ? `<em>${hide} chance each${all ? "" : ", unless it says otherwise"}</em>` : ""}</div><div class="bcols">${
-      (split ? kinds : [["", "", moves]]).map(([k, l, ms]) => ms.map((m, i) => { const c = card(hide && !m.mods.some(isPct) && !m.tries ? { ...m, mods: ["always, when it gets this far", ...m.mods] } : m, 0, hide);
-        return !i && l ? `<div class="bkh"><div class="bkind ${k}">${l}<span>${ms.length}</span></div>${c}</div>` : c; }).join("")).join("")}</div>${
-      fold.length ? `<details class="bmore btalk"><summary>${fold.length} lines it only says (no effect)</summary>${fold.map(m => `<p>${say(m.name)}</p>`).join("")}</details>` : ""}</div>`; };
-  const n = +(acts.match(/\d+/) || [1])[0];
-  return `<div class="bmh"><b>Its moves</b>${acts ? `<span class="bacts">${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} action${acts.startsWith("1 ") ? "" : "s"} a turn</span>` : ""}</div>
-    <details class="bhow"><summary>How it picks a move</summary><p>Each action, it goes down its list in the game's order and uses the first move whose condition is met${n > 1 ? `. It acts ${esc(acts.replace(/ (?:actions? )?per turn.*/, ""))} times a turn, so one move can come more than once` : ""}. In a long list the moves are sorted by what they do, and # is each move's place in that order. A % is the chance it uses the move when its turn comes to it. When the game lists the same move more than once with different chances, it's one card here: “Always used · 50% chance it's used again” means it surely comes once and may come a second time.</p>
-    <p>The icons are the game's own, for effects that stay on a unit (Atk Down, Poison, Doom). Plain damage, instant heals and removing buffs have no icon in the game.</p>
-    <p class="blegend"><span class="atk">Attack</span><span class="deb">Weakens your squad (no damage)</span><span class="buf">Boosts or guards itself</span><span class="heal">Heals</span><span class="sum">Summons</span><span class="line">Only talks (no effect)</span></p></details>${
-    sorted.map(block).join("")}`;
+    return { list, hide, fold, all: hide && list.every(m => m.mods.includes(hide) || m.tries) }; };
+  return bossTable({ el, acts, groups: sorted.map(G => ({ g: G.g, ...prep(G) })), say, chat, isPct });
 }
 async function showBoss(id) {
-  const nav = NAV, [B, I] = await Promise.all([loadBoss(), load("items"), loadFx()]); if (nav !== NAV) return;
+  const nav = NAV, [B, I] = await Promise.all([loadBoss(), load("items"), loadFx(), loadBossFx()]); if (nav !== NAV) return;
   const b = B?.b[id]; if (!b) return showMissing();
   setTitle(b[0], true);
   const A = B.a[id] || [], P = B.p[id] || {}, pats = [...new Set(A.map(x => x[5]))].filter(k => P[k]);
@@ -4533,7 +4586,7 @@ async function showBoss(id) {
     ${A.length > 1 ? `<p class="small dim" style="margin:4px 0 0">Stats of its strongest fight${sets.length > 1 ? `. It fights differently in some quests: one box below for each set of moves` : ""}.</p>` : ""}
     ${warn.length ? `<div class="bwarn"><b>Watch out for</b>${warn.map(w => `<span>${esc(w)}</span>`).join("")}</div>` : ""}${BOSS_SRC}</div>
     ${sets.map(([k, qs], n) => `<div class="sec"><h3 class="green">${sets.length > 1 ? `Moves set ${n + 1}: ` : ""}${qs.length > 1 ? `${qs.length} quests` : "Where you fight it"}</h3>${qlist(qs)}
-      <div class="bmoves">${bossAI(B, P[k], qs[0][6] || "")}</div></div>`).join("")}${
+      <div class="bmoves">${bossAI(B, P[k], qs[0][6] || "", b[1])}</div></div>`).join("")}${
     rest.length ? `<div class="sec"><h3 class="green">More quests</h3><p class="small dim" style="margin:0 0 4px">Its moves here aren't in the data.</p>${qlist(rest)}</div>` : ""}`;
   $("page").querySelectorAll("[data-unit]").forEach(x => x.onclick = () => go(`#/unit/${x.dataset.unit}`));
   $("page").querySelectorAll("[data-item]").forEach(x => x.onclick = () => go(`#/item/${x.dataset.item}`));
@@ -7754,7 +7807,7 @@ async function route() {
   if ((m = h.match(/^#\/elgif\/(\d)/))) return showElgifPick(+m[1]);
   if ((m = h.match(/^#\/spe\/(\d)/))) return showSpPick(+m[1]);
   if ((m = h.match(/^#\/gate\/(\d+)/))) return showGate(m[1]);
-  if ((m = h.match(/^#\/boss\/(\d+)/))) return showBoss(m[1]);
+  if ((m = h.match(/^#\/boss\/([^/?]+)/))) return showBoss(decodeURIComponent(m[1]));
   if ((m = h.match(/^#\/arm\/(\d+)/))) return showArm(m[1]);
   if (h === "#/compare") return showCompare();
   if (h === "#/tiers") return showTiers();
@@ -8142,14 +8195,11 @@ window.BFBack = () => {
   // a BB/SBB/UBB as a list (skfx.json, skill_fx.py): who gets it on the left, then each effect with its icon, strength and turns
   let SKFX = null, SK_CUR = null; const WHO = ["All enemies", "One enemy", "Random enemies", "All allies", "One ally", "This unit", "Enemies in PvP"];
   window.loadSkFx = async id => { if (!SKFX) { const x = await load("skfx"); if (x?.u && x?.t) SKFX = x; else delete DB.skfx; } SK_CUR = SKFX?.u[id] && FXI ? { el: UMAP[id]?.e, k: SKFX.u[id] } : null; };
-  const fxList = L => { const G = new Map(); [...L].sort((a, b) => (a[4] !== undefined) - (b[4] !== undefined)).forEach(x => { const k = x[0] + "|" + (x[4] ?? ""); (G.get(k) || G.set(k, []).get(k)).push(x); });
-    const ic = c => c < 0 ? `<img src="/static/orb_${SK_CUR.el}.png" alt="">` : `<i title="${esc(FXI.i[c][1] || FXI.i[c][0])}" style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>`, turns = n => n >= 99 ? "until used" : n ? `${n} turn${n > 1 ? "s" : ""}` : "";
-    return `<div class="qt sfx">${[...G.values()].map(l => `<div class="qd"><div class="qdh"><div><b>${WHO[l[0][0]]}</b>${l[0][4] === undefined ? "" : `<small>${esc(SKFX.t[l[0][4]])}</small>`}</div></div><ul class="qdr">${l.map(([, t, n, i]) => `<li><span class="sfi">${i.map(ic).join("") || "<u></u>"}</span><span class="qn">${hl(SKFX.t[t])}</span>${n ? `<span class="sfd">${turns(n)}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>`; };
   const skRow = (s, at = "") => {
     const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", UBB: "ubb", SBB: "sbb", BB: "bb" }[s.kind] || "", fx = SK_CUR?.k[s.kind], pid = s.partner && unitIdByName(s.partner), mod = fullMod(s);
     const facts = [s.type, s.hits, s.kind === "Dual BB" ? "" : s.bc, mod ? `${fmt(mod)}%` : ""], has = facts.some(Boolean);
     const name = `<td class="skn"${has ? ` rowspan="2"` : ""}><span class="tag ${cls}">${s.kind}</span><span class="nm">${esc(s.name)}</span>${s.partner ? `<a class="dbbp" href="${pid ? `#/unit/${pid}` : "#"}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span>with <b>${esc(s.partner)}</b></span></a>` : ""}</td>`;
-    const dur = d => /^9{3,}\s*turns?$/i.test(d.trim()), text = `<td colspan="4" class="skt"><p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${fx ? fxList(fx) : fxChips(FX_CUR?.[s.kind])}${
+    const dur = d => /^9{3,}\s*turns?$/i.test(d.trim()), text = `<td colspan="4" class="skt"><p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${fx ? fxList(fx, { t: SKFX.t, el: SK_CUR.el, who: WHO }) : fxChips(FX_CUR?.[s.kind])}${
       s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, a, r, u]) => `<span class="pill ${rvBetter([l, a, r]) ? "up" : "down"}">${esc(l)} ${a}${u} → ${r}${u}</span>`).join("")}</div>` : ""}${s.item && !fx?.some(x => /\bwith /.test(SKFX.t[x[4]] || "")) ? `<p><b>Needs:</b> ${esc(s.item)}</p>` : ""}${
       fx ? "" : s.fx?.length ? `<details><summary>Numbers</summary><ul>${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? ` <span class="dim">(${[e.d && esc(dur(e.d) ? /\bko\b/i.test(e.p) ? "until used" : "whole battle" : e.d), e.t && esc(e.t)].filter(Boolean).join(", ")})</span>` : ""}</li>`).join("")}</ul></details>`
         : s.note ? `<details><summary>Numbers</summary><ul>${String(s.note).split(/\n+/).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</td>`;
