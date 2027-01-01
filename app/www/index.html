@@ -3532,7 +3532,7 @@ const shortNote = short => short.length ? `<div class="note short">Not enough to
 const getLine = g => { const short = g.mats ? craftShort(g) : [];
   return `<li><span class="gtag ${slug(g.kind)}">${esc(g.kind)}</span><div>${g.drops ? dropsHtml(g) : g.clears ? questFold(g.clears) : g.texts ? `<ul class="qlist drops">${g.texts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(g.text)}${shortNote(short)}${
   g.mats ? `<ul class="mlist">${g.mats.map(m => { const s = short.find(([x]) => x === m);
-    return `<li><b>${m.count}× ${esc(m.name)}</b>${s ? `<span class="nog">only ${s[1]} to get</span>` : ""}${revGet(m).length ? `<ul class="get">${getLines(m)}</ul>` : ""}</li>`; }).join("")}</ul>` : ""}</div></li>`; };
+    return `<li><b>${m.count}× ${esc(m.name)}</b>${s ? `<span class="nog">only ${s[1]} to get</span>` : ""}${revGet(m).length ? `<ul class="get">${getLines(m)}</ul>` : ""}</li>`; }).join("")}</ul>` : ""}${g.alt ? `<div class="small dim" style="margin-top:4px">Or forge it from: ${g.alt.map(esc).join("; ")}</div>` : ""}</div></li>`; };
 // the ways of one kind under one label: first clears as quests, shops and Grand Quest rewards as lines
 const getLines = s => { const out = [], at = {};
   for (const g of revGet(s)) { const c = g.kind === "Clear reward" && /^(First|Every) clear of (.+?)((?: ×[\d,]+)?)$/.exec(g.text);
@@ -4565,7 +4565,7 @@ async function showBoss(id) {
   const qrow = ([q, st, hp, atk, df, , , res, raw = [], cap = []], one) => {
     const drops = []; for (const d of raw) { const o = drops.find(x => x[0] === d[0] && x[1] === d[1] && x[2] === d[2]); if (o) o[3] = +(o[3] + d[3]).toFixed(2); else drops.push([...d]); } const Q = B.q[q] || [], path = (Q[0] || `Quest ${q}`).split(" › "), last = path.pop();
     const meta = [st && Q[3] ? `battle ${st} of ${Q[3]}` : st ? `battle ${st}` : "", Q[1] ? `${Q[1]} energy` : "", Q[4] ? `${fmt(Q[4])} EXP` : "", Q[5] ? `${short(Q[5])} Zel` : "", Q[6] ? `${short(Q[6])} Karma` : ""].filter(Boolean);
-    const first = (Q[7] || []).map(([t, nm, amt, tid]) => `<span class="bdrop"${t === "Unit" && UMAP[tid] ? ` data-unit="${tid}"` : I[tid] ? ` data-item="${tid}"` : ""}>${I[tid] ? `<img src="${iImg(tid)}" alt="" onerror="this.remove()">` : ""}${esc(nm)}${amt > 1 ? ` ×${fmt(amt)}` : ""}</span>`);
+    const first = (Q[7] || []).map(([t, nm, amt, tid]) => t === "Summoner Arm" ? `<a class="bdrop" href="#/arm/${tid}">${esc(nm)}</a>` : `<span class="bdrop"${t === "Unit" && UMAP[tid] ? ` data-unit="${tid}"` : I[tid] ? ` data-item="${tid}"` : ""}>${I[tid] ? `<img src="${iImg(tid)}" alt="" onerror="this.remove()">` : ""}${esc(nm)}${amt > 1 ? ` ×${fmt(amt)}` : ""}</span>`);
     const facts = `${meta.length ? `<p class="dgm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}${first.length ? `<div class="brow"><b>First clear</b>${first.join("")}</div>` : ""}`;
     return `<div class="place bqr"><div class="dgq"><b>${esc(last)}</b>${facts}</div><div class="dgc">
       ${A.length > 1 ? `<p class="dgs"><span><em>HP</em> ${fmt(hp)}</span><span><em>ATK</em> ${fmt(atk)}</span><span><em>DEF</em> ${fmt(df)}</span></p>` : ""}
@@ -4733,7 +4733,7 @@ function questsHtml(B, I, q) {
   return `<div class="sec"><h3 class="green">Quests</h3><div class="src">From Revived's game server: what each quest costs and gives, and its bosses. Tap a boss for its moves.</div>${G.map(([d, L]) => dungeonBox(d, banQuest(d, L[0][1][1][2]), L.map(([name, [id, Q]]) => {
     const bosses = [...(B.qboss[id] || [])].filter(b => B.b[b]).sort((a, b) => B.b[b][3] - B.b[a][3]).slice(0, 8);
     const meta = [Q[1] ? `${Q[1]} energy` : "", Q[3] ? `${Q[3]} battle${Q[3] > 1 ? "s" : ""}` : "", Q[4] ? `${fmt(Q[4])} EXP` : "", Q[5] ? `${short(Q[5])} Zel` : "", Q[6] ? `${short(Q[6])} Karma` : ""].filter(Boolean);
-    const first = (Q[7] || []).map(([t, nm, amt, tid]) => { const to = t === "Unit" && UMAP[tid] ? "unit" : I[tid] ? "item" : "", x = face(to === "unit" ? uImg(tid) : to ? iImg(tid) : "", esc(nm) + (amt > 1 ? ` ×${fmt(amt)}` : "")); return to ? `<a href="#/${to}/${tid}">${x}</a>` : `<span>${x}</span>`; });
+    const first = (Q[7] || []).map(([t, nm, amt, tid]) => { const to = t === "Summoner Arm" ? "arm" : t === "Unit" && UMAP[tid] ? "unit" : I[tid] ? "item" : "", x = face(to === "unit" ? uImg(tid) : to === "item" ? iImg(tid) : "", esc(nm) + (amt > 1 ? ` ×${fmt(amt)}` : "")); return to ? `<a href="#/${to}/${tid}">${x}</a>` : `<span>${x}</span>`; });
     return dungeonRow(name, `${meta.length ? `<p class="dgm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}${first.length ? `<p class="dgf"><em>First clear</em>${first.join("")}</p>` : ""}`,
       bosses.map(b => `<a class="dgb" href="#/boss/${b}">${face(B.b[b][4] ? uImg(B.b[b][4]) : "", `<span>${esc(B.b[b][0])}<em>${hpShort(B.b[b][3])} HP</em></span>`)}</a>`).join("")); }).join(""))).join("")}${moreNote(G, all.length, "quests")}</div>`;
 }
