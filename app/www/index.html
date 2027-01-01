@@ -503,7 +503,7 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .dg > .place:has(.rspots) { align-items: start; } .rics { display: flex; flex-wrap: wrap; gap: 3px; flex: 0 0 100%; } .rics a, .rics img { display: block; width: 26px; height: 26px; } .rics img, .rspots td img { object-fit: contain; }
 .rspots { flex: 0 0 100%; min-width: 0; margin: 0; } .rspots .tbl { width: 100%; margin: 4px 0 2px; font-size: 12px; } .rspots .tbl th, .rspots .tbl td { text-align: left !important; vertical-align: top; font-weight: normal; } .rspots .tbl tr > :nth-child(2) { text-align: center !important; } .rspots td:last-child { padding: 3px 6px; }
 .rspots td a { display: inline-flex; align-items: center; gap: 4px; margin: 1px 12px 1px 0; color: inherit; text-decoration: none; } .rspots td a b { font-weight: normal; color: #9ff09f; margin: 0; } .rspots td img { width: 20px; height: 20px; }
-.rcs { margin: 6px 0; } .rics .hit { outline: 2px solid var(--gold); border-radius: 4px; } .rspots td .hit { outline: 1px solid var(--gold); outline-offset: 1px; border-radius: 3px; }
+.iqh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 8px; font-size: 13px; } .iqh img { width: 36px; height: 36px; object-fit: contain; } .iqh a { white-space: nowrap; } .iqs { display: flex; flex-wrap: wrap; gap: 4px; } .iqs .ichip { text-decoration: none; margin: 0; } .rcs { margin: 6px 0; } .rics .hit { outline: 2px solid var(--gold); border-radius: 4px; } .rspots td .hit { outline: 1px solid var(--gold); outline-offset: 1px; border-radius: 3px; }
 .place { padding: 10px 0; border-top: 1px dashed var(--gold3); } .place b { display: block; margin-bottom: 6px; font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); font-size: 13px; }
 .ichip { display: inline-flex; align-items: center; gap: 5px; margin: 0 6px 6px 0; padding: 3px 10px 3px 4px; border-radius: 999px; border: 2px solid var(--gold2); background: linear-gradient(#0a1020, #121a36); font-size: 12.5px; text-shadow: var(--ol); }
 .ichip img { width: 24px; height: 24px; object-fit: contain; }
@@ -2132,7 +2132,7 @@ if (wkOn) {
   </section>
   <section class="view" id="v-drops">
     <div class="sec" style="text-align:center"><img src="/static/home_win_quest.png" alt="" style="height:96px;filter:drop-shadow(0 4px 6px #000)">
-      <p class="dim small" style="margin:6px 0 10px">Type an item or unit to see where to get it, or a quest, area, raid or Raid Class to see what you get there.</p>
+      <p class="dim small" style="margin:6px 0 10px">Type a quest or area to see what you get there, or an item to see which quests give it.</p>
       <input id="dq" type="search" placeholder="Blue Claw, Kagan Desert, RC7…" style="width:100%" autocomplete="off"></div>
     <div id="dres"></div>
   </section>
@@ -3537,7 +3537,7 @@ const questFold = (rows, n = 5) => {
 const dropFacts = d => `<span class="chance">${d.c}%</span><span class="fxt">per ${d.w === "hit" ? "hit" : "kill"}</span>${
   d.n > 1 ? `<span class="fxt">${d.w === "hit" ? "up to " : "×"}${d.n}</span>` : ""}${d.b ? `<span class="boss">Boss</span>` : ""}`;
 const dropsHtml = g => `<div class="src">✓ Revived's own drop table (bfrevive.net) · best chance first</div>${questFold(g.drops.map(d => [d.p, dropFacts(d)]), 6)}${
-  g.total > g.drops.length ? `<div class="src">…and ${g.total - g.drops.length} more with lower chances</div>` : ""}`;
+  g.total > g.drops.length ? `<div class="src">…and ${g.total - g.drops.length} more, none with a better chance</div>` : ""}`;
 // the most of a material the ways listed give: Infinity when one repeats (drops, raids) or doesn't say how many (a shop
 // may restock; Frontier, Grand Quest, achievement and Arena rewards give no count); a first clear says "×N", once
 const mostOf = (s, depth = 0) => {
@@ -4738,7 +4738,7 @@ async function showItem(id) {
 
 // ---------------- drops ----------------
 // before typing: your last searches and a few examples, as chips
-const DROP_EXAMPLES = ["Blue Claw", "Kagan Desert", "Excelsior Lead", "Holy Blade", "Mistral"];
+const DROP_EXAMPLES = ["Blue Claw", "Kagan Desert", "Excelsior Lead", "Dandelga", "Mistral"];
 let dropRecent = store.get("bf.dq", []);
 function dropChips() {
   const S = USRC || {}, pic = t => { const i = DRP?.ids?.[t], u = i ? 0 : UNITS.find(x => x.n === t); return i || u ? `<img class="cpic" src="${i ? iImg(i) : uImg(u.id)}" alt="" onerror="this.remove()">` : ""; };
@@ -4772,6 +4772,17 @@ const dungeonBox = (d, ban, rows) => { const P = d.split(" › "), n = P.pop();
   return `<div class="dg"><div class="dgh">${ban ? `<img class="qban" src="/thumbs/b/${ban}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div>${P.length ? `<small>${esc(P.join(" › "))}</small>` : ""}<b>${esc(n)}</b>${rotTag(d)}</div></div>${rows}</div>`; };
 const moreNote = (G, all, what) => { const n = G.reduce((k, g) => k + g[1].length, 0); return n < all ? `<div class="src dgmore">Showing ${n} of ${fmt(all)} ${what}: type more of the name to narrow it down.</div>` : ""; };
 const dungeonRow = (name, facts, chips) => `<div class="place${facts ? "" : " dglist"}"><div class="dgq"><b>${esc(name)}</b>${facts}</div><div class="dgc">${chips}</div></div>`;
+// the Quests page is about places, Spheres and items about the things: an item typed here shows the quests that give it
+const QUEST_WAYS = new Set(["Drops", "Clear reward"]);
+function itemQuests(items, q) {
+  const ways = s => revGet(s).filter(g => QUEST_WAYS.has(g.kind)), kinds = s => [...new Set(revGet(s).filter(g => !QUEST_WAYS.has(g.kind)).map(g => g.kind))];
+  const pic = s => `<img src="${iImg(s.id)}" alt="" onerror="this.remove()">`, full = items.filter((s, i) => ways(s).length && (s.name.toLowerCase() === q || items.length < 4)), rest = items.filter(s => !full.includes(s));
+  const more = s => `<a href="#/item/${s.id}">${kinds(s).length ? `Also from ${esc(kinds(s).join(", "))}` : `More about ${esc(s.name)}`} ›</a>`;
+  return full.map(s => `<div class="sec iq"><h3 class="purple">Quests that give ${esc(s.name)}</h3><div class="iqh">${pic(s)}<span>${esc(s.desc)}</span>${more(s)}</div><ul class="get">${getLines({ get: ways(s) })}</ul></div>`).join("")
+    + (rest.length ? `<div class="sec"><h3 class="purple">${full.length ? "Other items" : "Items"}</h3><div class="iqs">${rest.map(s => { const n = ways(s).reduce((t, g) => t + (g.total || 1), 0);
+      return `<a class="ichip" ${n && s.ok !== 0 ? `href="#/drops" data-iq="${esc(s.name)}"` : `href="#/item/${s.id}"`}>${pic(s)}${esc(s.name)}<small>${s.ok === 0 ? "not in Revived now" : n ? `${fmt(n)} quest${n > 1 ? "s" : ""}` : kinds(s).length ? `not from quests: ${esc(kinds(s).join(", "))}` : "not from quests"}</small></a>`; }).join("")}</div></div>` : "");
+}
+document.addEventListener("click", e => { const a = e.target.closest?.("[data-iq]"); if (!a || e.ctrlKey || e.metaKey) return; e.preventDefault(); $("dq").value = a.dataset.iq; saveDropSearch(); renderDrops(); window.scrollTo(0, 0); });
 async function renderDrops() {
   const q = $("dq").value.trim().toLowerCase();
   if (q.length < 2) { DRP = await load("drops"); USRC = await load("usrc"); if (!$("dq").value.trim()) dropChips(); return; }
@@ -4793,7 +4804,7 @@ async function renderDrops() {
   const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])), qh = questsHtml(BQ, I, q), rh = raidsHtml(RA, I, q), order = questOrder(BQ);
   const boxes = (list, n, chips) => { const G = byDungeon(list, x => x[0], n); return G.map(([d, L]) => dungeonBox(d, banOf(d), L.sort((a, b) => order(d, a, b)).map(([name, x]) => dungeonRow(name, "", chips(x[1]))).join(""))).join("") + moreNote(G, list.length, "places"); };
   $("dres").innerHTML = (units.length ? `<div class="sec"><h3 class="blue">Units</h3><div class="recent">${units.map(u => unitMini(u.id)).join("")}</div><p class="small dim" style="margin:4px 0 0">Open a unit for its summon gates, capture spots and rewards.</p></div>` : "")
-    + (items.length ? `<div class="sec"><h3 class="purple">Items</h3>${items.map(s => `<div class="item" style="margin:0 0 8px" onclick="go('#/item/${s.id}')"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${esc(s.name)}${nogTag(s)}</div><div class="s">${esc(s.desc)}</div></div></div>`).join("")}</div>` : "")
+    + itemQuests(items, q)
     + rh + qh
     + (ranked.length ? `<div class="sec"><h3 class="green">Drops in</h3><div class="src">✓ Revived's own drop table (bfrevive.net)</div>${boxes(ranked, 60, ns =>
         [...ns].sort((a, b) => (b[1] || 0) - (a[1] || 0) || a[0].localeCompare(b[0])).map(([n, c]) => { const i = Dr.ids[n];
@@ -7905,7 +7916,7 @@ async function route() {
   fadeSoon();  // its rows of chips, shown again
   document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   $("favtab").classList.toggle("on", tab === "favs");
-  setTitle(TABS[tab], false);
+  setTitle(tab === "spheres" && window.wkOn ? "Spheres and items" : TABS[tab], false);
   if (tab === "favs") renderFavs();
   else if (tab === "team") renderTeam();
   else if (tab === "spheres" && tabsDrawn.has(tab)) refreshItemMarks();
@@ -8118,7 +8129,7 @@ window.BFBack = () => {
   // ---------------- the menus at the sides: a heading opens or closes its list (kept) ----------------
   const GROUPS = [["Navigation", [["#/home", "Main page"], ["#/units", "Units"], ["about", "What's new"], ["random", "Random unit"], ["week", "This week in Revived"]]],
     ["Units", [["#/units", "Unit list"], ["#/tiers", "Tier list"], ["#/compare", "Compare units"], ["#/favs", "Favorites and box"], ["#/pulls", "My pulls"]]],
-    ["Equipment", [["#/spheres", "Spheres and items"], ["#/elgifs", "Elgifs"]]], ["Gameplay", [["#/drops", "Quests and drops"], ["#/raids", "Raids"], ["#/gates", "Summon gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]]],
+    ["Equipment", [["#/spheres", "Spheres and items"], ["#/elgifs", "Elgifs"]]], ["Gameplay", [["#/drops", "Quests"], ["#/raids", "Raids"], ["#/gates", "Summon gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]]],
     ["Teams", [["#/team", "Team builder"], builds]], ["Units by Element", ELS.map(e => [`el:${e}`, e, `/static/orb_${e}.png`])]];
   left.innerHTML = `<a class="wklogo" href="#/home"><img src="/static/logo.png" alt="Brave Frontier"></a><div class="wkcard"><span class="wkx"><a role="button" tabindex="0"></a></span>${
     GROUPS.map(([t, l]) => `<h3 role="button" tabindex="0">${t}</h3>${list(l)}`).join("")}</div><div class="wkcard" id="wkrec" hidden><h3>Recently Viewed</h3><ul></ul></div>`;
@@ -8137,7 +8148,7 @@ window.BFBack = () => {
   tools.append(back, share, $("uedit"), mode, news); const rel = el("div", "btnrow wkrel"); head.append($("title"), tabs, rel);
   tabs.firstChild.firstChild.onclick = e => { e.preventDefault(); window.scrollTo(0, 0); };
   load("version").then(V => { if (V.version) $("wkver").textContent = ` ${V.version}${V.built ? `, updated ${day(V.built)}` : ""}`; });
-  const U = [["#/units", "Unit list"], ["#/tiers", "Tier list"], ["#/compare", "Compare units"]], I = [["#/spheres", "Spheres and items"], ["#/elgifs", "Elgifs"]], Q = [["#/drops", "Quests and drops"], ["#/raids", "Raids"], ["#/gates", "Summon gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]],
+  const U = [["#/units", "Unit list"], ["#/tiers", "Tier list"], ["#/compare", "Compare units"]], I = [["#/spheres", "Spheres and items"], ["#/elgifs", "Elgifs"]], Q = [["#/drops", "Quests"], ["#/raids", "Raids"], ["#/gates", "Summon gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]],
     T = [["#/team", "Team builder"], builds].filter(Boolean), F = [["#/favs", "Favorites and box"], ["#/pulls", "My pulls"], ["#/compare", "Compare units"]];
   const REL = { units: U, tiers: U, compare: U, spheres: I, elgifs: I, drops: Q, raids: Q, gates: Q, bosses: Q, sa: Q, team: T, builds: T, favs: F, pulls: F };
 
@@ -8204,7 +8215,7 @@ window.BFBack = () => {
     const way = new Map(A.map(e => [e, new Set(elgifWays(e, S).map(w => w[0]))]));
     return [
       P("Units", () => unitsWith({ rar: "all" }), "unit list characters", "unit"), I({}, "Spheres and items", "equipment materials list", () => true), P("Elgifs", () => elgifsWith("All"), "elgif list", "elgif"), P("Bosses", () => bossesWith("All"), "boss list fights moves ai", "boss"),
-      P("Quests and drops", () => drops1(() => null), "quest drop farm where map", "quest"), P("Summon gates", "#/gates", "gate banner pull rates summoning", "unit"), P("This week in Revived", DO.week, "event events calendar today rotation", "quest"),
+      P("Quests", () => drops1(() => null), "quests and drops quest drop farm where map", "quest"), P("Summon gates", "#/gates", "gate banner pull rates summoning", "unit"), P("This week in Revived", DO.week, "event events calendar today rotation", "quest"),
       P("Tier list", "#/tiers", "best units ranking tiers", "unit"), P("Team builder", "#/team", "squad party auto fill damage coverage", "team"), ...(buildsShown() ? [P("Community builds", "#/builds", "squads shared posts", "team")] : []),
       P("Compare units", "#/compare", "versus vs", "unit"), P("Favorites and box", "#/favs", "my box favourite owned", "unit"), P("My pulls", "#/pulls", "pull summoned", "unit"), P("What's new", DO.about, "update changes version changelog", "quest"), P("Random unit", DO.random, "surprise", "unit"),
       ...[["arms", "Summoner Arms", "weapons"], ["quests", "Summoner Arc quests", "story"], ["abilities", "Summoner abilities", "ability tree"], ["elements", "Summoner element levels", ""], ["levels", "Summoner levels", "exp"]].map(([k, t, kw]) => ({ t, kw: `sa arc ${kw}`, at: "Summoner Arc", img: "/static/nav_sa.png", go: () => saWith(k) })),
@@ -8454,7 +8465,7 @@ window.BFBack = () => {
   const home = el("section", "view wkhome"); home.id = "v-home"; $("v-units").before(home);
   const btns = ls => `<div class="wkbs">${ls.filter(Boolean).map(([to, t, img]) => `<a class="gbtn" ${to.startsWith("http") ? `href="${to}" target="_blank" rel="noopener"` : to[0] === "#" ? `href="${to}"` : `href="#/units" data-do="${esc(to)}"`}>${img ? `<img src="${img}" alt="">` : ""}${t}</a>`).join("")}</div>`;
   const navSec = (t, h) => h && `<section><h3>${t}</h3>${h}</section>`;
-  const ROUND = [["#/units", "Units"], ["#/tiers", "Tier List"], ["#/spheres", "Spheres and Items"], ["#/elgifs", "Elgifs"], ["#/drops", "Quests and Drops"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"], ["#/team", "Team Builder"]];
+  const ROUND = [["#/units", "Units"], ["#/tiers", "Tier List"], ["#/spheres", "Spheres and Items"], ["#/elgifs", "Elgifs"], ["#/drops", "Quests"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"], ["#/team", "Team Builder"]];
   const badge = (to, a, b, d) => `<a class="wkbadge" href="${to}" target="_blank" rel="noopener">${svg(d)}<span><small>${a}</small>${b}</span></a>`;
   home.innerHTML = `<img class="wkban" src="/static/wiki_home.webp" srcset="/static/wiki_home_s.webp 800w, /static/wiki_home.webp 1600w" sizes="(max-width: 850px) 100vw, 1100px" width="1600" height="412" alt="Brave Frontier: the fan-made guide to Brave Frontier Revived">
     <div class="wkget"><p><b>Play the game, and take the guide with you</b></p><p>${badge("https://bfrevive.net", "Play the game", "Brave Frontier Revived", `<path d="M17.500 1 8 10.500l1.500 1.500L19 2.500V1zM6.500 9 5 10.500l1.700 1.700L2 17l1 1 4.800-4.700L9.500 15l1.500-1.500z"/>`)}${badge(APK, "Works offline", "Android App", `<path d="M9 1h2v9l3.300-3.300 1.400 1.400L10 13.800 4.300 8.100l1.400-1.400L9 10zM2 15h2v2.500h12V15h2v4.500H2z"/>`)}</p><p class="wkfine">BF Companion is fan-made and not affiliated with gumi or the BF Revive team.</p></div>
@@ -8486,7 +8497,7 @@ window.BFBack = () => {
     put(".wkmp-nav", `<h2>Navigation</h2><div>${[navSec("Getting Started", list([["box", "Mark the units you have"], ["#/team", "Fill a team from your units"], ["#/tiers", "See the strongest units"], ["#/drops", "Find where an item drops"], ["help", "What can I search?"]])),
         navSec("Units", btns([["#/units", "Unit List"], ["#/tiers", "Tier List"], ["#/compare", "Compare Units"], ["#/favs", "Favorites and Box"], ["#/pulls", "My Pulls"], ["random", "Random Unit"]])),
         navSec("Units by Element", btns(ELS.map(e => [`el:${e}`, e, `/static/orb_${e}.png`]))), navSec("Units by Rarity", btns([["rar:omni", "Omni", "/static/omni.png"], ...["7", "6", "5"].map(r => [`rar:${r}`, `${r}★`]), ["rar:low", "4★ and Lower"]]))].join("")}</div><div>${[
-        navSec("Units by Role", btns(roles)), navSec("Equipment", btns([["#/spheres", "Spheres and Items"], ["#/elgifs", "Elgifs"]])), navSec("Gameplay", btns([["#/drops", "Quests and Drops"], ["#/raids", "Raids"], ["#/gates", "Summon Gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]])), navSec("Teams", btns([["#/team", "Team Builder"], builds && [builds[0], "Community Builds"]]))].join("")}</div>`);
+        navSec("Units by Role", btns(roles)), navSec("Equipment", btns([["#/spheres", "Spheres and Items"], ["#/elgifs", "Elgifs"]])), navSec("Gameplay", btns([["#/drops", "Quests"], ["#/raids", "Raids"], ["#/gates", "Summon Gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]])), navSec("Teams", btns([["#/team", "Team Builder"], builds && [builds[0], "Community Builds"]]))].join("")}</div>`);
     // how many units of each element and rarity; a number opens them
     const R = [["omni", "Omni", u => u.r === 8], ...[7, 6, 5].map(r => [String(r), `${r}★`, u => u.r === r]), ["low", "4★ and lower", u => u.r < 5], ["all", "All", () => true]], num = n => n.toLocaleString("en");
     put(".wkstat", `<h3>Statistics for All Units</h3><div class="scroller wrap"><table class="wkt"><thead><tr><th>Element</th>${R.map(r => `<th>${r[1]}</th>`).join("")}</tr></thead><tbody>${ELS.map(e => { const l = UNITS.filter(u => u.e === e); return `<tr><th scope="row">${orbOf(e)}</th>${R.map(([k, , f]) => `<td><a href="#/units" data-do="el:${e},rar:${k}">${num(l.filter(f).length)}</a></td>`).join("")}</tr>`; }).join("")}<tr><th scope="row">All</th>${R.map(([k, , f]) => `<td><a href="#/units" data-do="rar:${k}"><b>${num(UNITS.filter(u => ELS.includes(u.e) && f(u)).length)}</b></a></td>`).join("")}</tr></tbody></table></div>`);
