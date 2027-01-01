@@ -459,6 +459,14 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .mlist .get > li { border-top: 0; padding: 2px 0; }
 .note.para { border-left-color: #7fd3ff; color: #dff3ff; white-space: normal; margin: 8px 0 0; } .note.para b { color: var(--accent); font-weight: normal; font-family: Rodin, Arial, sans-serif; }
 .note.short { border-left-color: #e8a33d; color: #ffe0b0; white-space: normal; }
+/* a Quests search, dungeon by dungeon: the banner and name once, the quests in rows (on a phone the faces go under the name) */
+.dg { container-type: inline-size; margin: 8px 0 0; border: 1px solid rgba(255,255,255,.12); border-radius: 9px; overflow: hidden; background: rgba(0,0,0,.28); }
+.dgh { display: flex; gap: 10px; align-items: center; padding: 6px 9px; background: rgba(255,255,255,.08); } .dgh > div { min-width: 0; } .dgh small { display: block; font-size: 11px; color: var(--dim); } .dgh b { font-size: 13.5px; font-weight: normal; color: var(--gold); } .dgh .qban { height: 40px; }
+.dg > .place { display: grid; gap: 7px 14px; align-items: center; padding: 8px 9px; border-top: 1px solid rgba(255,255,255,.07); } .dg > .place b { margin: 0; }
+.dg > .place.dglist { align-items: start; } .dgq, .dgc { min-width: 0; } .dgq { display: flex; flex-wrap: wrap; gap: 3px 12px; } .dgq > b { flex: 0 0 100%; } .dgc:empty { display: none; } .dgc { display: flex; flex-wrap: wrap; gap: 5px; } .dgc .ichip { margin: 0; }
+.dgm, .dgf { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 10px; margin: 0 !important; font-size: 11.5px; color: var(--dim); } .dgf { gap: 3px 8px; } .dgf em { font-style: normal; color: var(--gold); } .dgf a, .dgf > span { display: inline-flex; align-items: center; gap: 4px; color: inherit; } .dgf img { width: 20px; height: 20px; object-fit: contain; }
+.dgb { display: flex; gap: 6px; align-items: center; min-width: 0; padding: 3px 9px 3px 3px; border-radius: 7px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.12); font-size: 11.5px; line-height: 1.25; color: inherit; text-decoration: none; } .dgb img { width: 34px; height: 34px; } .dgb em { display: block; font-style: normal; font-size: 11px; color: var(--dim); }
+@container (min-width: 560px) { .dg > .place { grid-template-columns: 250px minmax(0, 1fr); } .dg > .place.dglist { grid-template-columns: minmax(130px, 27%) minmax(0, 1fr); } .dgm, .dgf { flex: 0 0 100%; } .dg > .place.dglist b { padding-top: 3px; } }
 .place { padding: 10px 0; border-top: 1px dashed var(--gold3); } .place b { display: block; margin-bottom: 6px; font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); font-size: 13px; }
 .ichip { display: inline-flex; align-items: center; gap: 5px; margin: 0 6px 6px 0; padding: 3px 10px 3px 4px; border-radius: 999px; border: 2px solid var(--gold2); background: linear-gradient(#0a1020, #121a36); font-size: 12.5px; text-shadow: var(--ol); }
 .ichip img { width: 24px; height: 24px; object-fit: contain; }
@@ -1659,6 +1667,9 @@ html.wk .bwarn > b { font: 700 12.55px/20px var(--sans); color: #000; }
 html.wk .bwarn > .small { flex: 1 0 100%; margin: 2px 0; }
 html.wk .bwarn .gbtn { width: auto; margin: 0; }
 html.wk .bwarn span, html.wk .bwarn > div:not(.small) { margin: 0; padding: 1px 5px; border: 1px solid #808080; border-radius: 0; background: #ffc9c9; color: #000; font: 400 12px/17px var(--sans); text-shadow: none; }
+html.wk .dg { margin: 0 0 12px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .dgh { padding: 7px 9px; border-bottom: 1px solid #a2a9b1; background: #e7e7e7; color: #000; } html.wk .dgh small { color: #54595d; font-size: 12px; } html.wk .dgh b { color: #000; font-size: 14.5px; font-weight: 700; }
+html.wk .dg > .place { padding: 8px 9px; border-top: 1px solid #c8ccd1; } html.wk .dgh + .place { border-top: 0 !important; } html.wk .dgq b { color: #000; font-size: 13.3px; } html.wk .dgm, html.wk .dgf { color: #54595d; font-size: 12.55px; line-height: 18px; } html.wk .dgf em { color: #54595d; } html.wk .dgf > span { color: #000; } html.wk .dgf a { color: #36c; }
+html.wk .dgb { padding: 2px 8px 2px 2px; border: 1px solid #a2a9b1; border-radius: 0; background: #f8f9fa; color: #36c; font-size: 12.55px; } html.wk .dgb:hover span { text-decoration: underline; } html.wk .dgb em { color: #54595d; font-size: 12px; }
 html.wk .bqc { margin: 0 0 8px; padding: 9px 11px; border: 1px solid #000; border-radius: 0; background: #fff; font-size: 12.92px; }
 html.wk .bqt { font-size: 13.6px; }
 html.wk .bqt b { color: #000; }
@@ -4524,6 +4535,27 @@ function saveDropSearch() {
   if (q.length < 2) return;
   dropRecent = [q, ...dropRecent.filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 8); store.set("bf.dq", dropRecent);
 }
+// the places a search found, dungeon by dungeon: [["Vortex › Brave Summer 2020 › Battle on the Beach", [[the quest's name, x], …]], …],
+// whole dungeons until there are n places
+function byDungeon(list, pathOf, n) {
+  const G = new Map(), out = []; let k = 0;
+  for (const x of list) { const P = pathOf(x).split(/ [›>] /), last = P.pop(), d = P.join(" › ") || last; (G.get(d) || G.set(d, []).get(d)).push([last, x]); }
+  for (const g of G) { if (k >= n) break; out.push(g); k += g[1].length; }
+  return out;
+}
+// the quests of a dungeon in the game's order (the boss data's), the ones it doesn't have by name
+function questOrder(B) {
+  if (!B?.q) return () => 0;
+  B.ord ||= new Map(Object.values(B.q).map((Q, i) => [Q[0].split(" › ").slice(1).join(" › "), i]));
+  const at = (d, n) => B.ord.get([...d.split(" › ").slice(1), n].join(" › ")) ?? 1e9;
+  return (d, a, b) => at(d, a[0]) - at(d, b[0]) || a[0].localeCompare(b[0], "en", { numeric: true });
+}
+// a Vortex dungeon's own banner by its name, else the picture the boss data names, else its event's
+const banQuest = (d, id) => { if (!d.startsWith("Vortex › ")) return banOf(d) || id || ""; const P = d.split(" › ").slice(1); return banNamed(P.join(" › ")) || id || banNamed(P[0]); };
+const dungeonBox = (d, ban, rows) => { const P = d.split(" › "), n = P.pop();
+  return `<div class="dg"><div class="dgh">${ban ? `<img class="qban" src="/thumbs/b/${ban}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div>${P.length ? `<small>${esc(P.join(" › "))}</small>` : ""}<b>${esc(n)}</b>${rotTag(d)}</div></div>${rows}</div>`; };
+const moreNote = (G, all, what) => { const n = G.reduce((k, g) => k + g[1].length, 0); return n < all ? `<div class="src dgmore">Showing ${n} of ${fmt(all)} ${what}: type more of the name to narrow it down.</div>` : ""; };
+const dungeonRow = (name, facts, chips) => `<div class="place${facts ? "" : " dglist"}"><div class="dgq"><b>${esc(name)}</b>${facts}</div><div class="dgc">${chips}</div></div>`;
 async function renderDrops() {
   const q = $("dq").value.trim().toLowerCase();
   if (q.length < 2) { DRP = await load("drops"); USRC = await load("usrc"); if (!$("dq").value.trim()) dropChips(); return; }
@@ -4535,26 +4567,24 @@ async function renderDrops() {
     if (!place.toLowerCase().includes(q)) continue;
     (places.get(place) || places.set(place, new Map()).get(place)).set(name, chance); if (onMap) revived.add(place);
   }
-  const ranked = [...places].sort((a, b) => revived.has(b[0]) - revived.has(a[0]) || b[1].size - a[1].size || a[0].localeCompare(b[0])).slice(0, 60);
+  const ranked = [...places].sort((a, b) => revived.has(b[0]) - revived.has(a[0]) || b[1].size - a[1].size || a[0].localeCompare(b[0]));
   // what Revived gives first (the game has two "Memory Fragment"s; only one is in Revived), then by name
   const items = Object.values(I).filter(s => s.name.toLowerCase().includes(q)).sort((a, b) => (b.ok || 0) - (a.ok || 0) || a.name.localeCompare(b.name)).slice(0, 12);
   const units = UNITS.filter(u => S.u?.[u.id] && u.n.toLowerCase().includes(q)).sort(SORTS.rarity).slice(0, 12);
   // units you can capture in the quests that match: "Kagan Desert" lists who joins there
   const caught = new Map();
   for (const [low, p, id, ch] of whereOf(S)) if (low.includes(q)) { const at = caught.get(p) || caught.set(p, new Map()).get(p); if (!(at.get(id)?.[0] >= ch[0])) at.set(id, ch); }
-  const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).slice(0, 30), qh = questsHtml(BQ, I, q);
+  const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])), qh = questsHtml(BQ, I, q), order = questOrder(BQ);
+  const boxes = (list, n, chips) => { const G = byDungeon(list, x => x[0], n); return G.map(([d, L]) => dungeonBox(d, banOf(d), L.sort((a, b) => order(d, a, b)).map(([name, x]) => dungeonRow(name, "", chips(x[1]))).join(""))).join("") + moreNote(G, list.length, "places"); };
   $("dres").innerHTML = (units.length ? `<div class="sec"><h3 class="blue">Units</h3><div class="recent">${units.map(u => unitMini(u.id)).join("")}</div><p class="small dim" style="margin:4px 0 0">Open a unit for its summon gates, capture spots and rewards.</p></div>` : "")
     + (items.length ? `<div class="sec"><h3 class="purple">Items</h3>${items.map(s => `<div class="item" style="margin:0 0 8px" onclick="go('#/item/${s.id}')"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${esc(s.name)}${nogTag(s)}</div><div class="s">${esc(s.desc)}</div></div></div>`).join("")}</div>` : "")
     + qh
-    + (ranked.length ? `<div class="sec"><h3 class="green">Drops in</h3><div class="src">✓ Revived's own drop table (bfrevive.net)</div>${ranked.map(([p, ns]) => `<div class="place"><b>${qpath(p)}</b>${
+    + (ranked.length ? `<div class="sec"><h3 class="green">Drops in</h3><div class="src">✓ Revived's own drop table (bfrevive.net)</div>${boxes(ranked, 60, ns =>
         [...ns].sort((a, b) => (b[1] || 0) - (a[1] || 0) || a[0].localeCompare(b[0])).map(([n, c]) => { const i = Dr.ids[n];
-        return `<span class="ichip" ${i ? `onclick="go('#/item/${i}')"` : ""}>${i ? `<img src="${iImg(i)}" alt="" onerror="this.remove()">` : ""}${esc(n)}${c ? `<small>${c}%</small>` : ""}</span>`; }).join("")}</div>`).join("")}</div>` : "")
-    + (capPlaces.length ? `<div class="sec"><h3 class="green">Capture here</h3><div class="src">Your chance to get each unit in one run</div>${capPlaces.map(([p, us]) => `<div class="place"><b>${qpath(p)}</b>${
-        [...us].sort((a, b) => b[1][0] - a[1][0] || UMAP[b[0]].r - UMAP[a[0]].r).map(([id, c]) => `<span class="ichip" onclick="go('#/unit/${id}')"><img src="${uImg(id)}" alt="" onerror="this.remove()">${esc(UMAP[id].n)}<small>${c[1]}%</small></span>`).join("")}</div>`).join("")}</div>` : "")
+        return `<span class="ichip" ${i ? `onclick="go('#/item/${i}')"` : ""}>${i ? `<img src="${iImg(i)}" alt="" onerror="this.remove()">` : ""}${esc(n)}${c ? `<small>${c}%</small>` : ""}</span>`; }).join(""))}</div>` : "")
+    + (capPlaces.length ? `<div class="sec"><h3 class="green">Capture here</h3><div class="src">Your chance to get each unit in one run</div>${boxes(capPlaces, 30, us =>
+        [...us].sort((a, b) => b[1][0] - a[1][0] || UMAP[b[0]].r - UMAP[a[0]].r).map(([id, c]) => `<span class="ichip" onclick="go('#/unit/${id}')"><img src="${uImg(id)}" alt="" onerror="this.remove()">${esc(UMAP[id].n)}<small>${c[1]}%</small></span>`).join(""))}</div>` : "")
     + (!items.length && !ranked.length && !units.length && !capPlaces.length && !qh ? `<div class="empty"><b>Nothing found</b>Try another name.</div>` : "");
-  $("dres").querySelectorAll("[data-boss]").forEach(x => x.onclick = () => go(`#/boss/${x.dataset.boss}`));
-  $("dres").querySelectorAll(".bqc [data-item]").forEach(x => x.onclick = () => go(`#/item/${x.dataset.item}`));
-  $("dres").querySelectorAll(".bqc [data-unit]").forEach(x => x.onclick = () => go(`#/unit/${x.dataset.unit}`));
 }
 
 // the quests that match a Quests search, from the boss data (Revived's server, 26 Dec 2026): energy, battles, EXP, Zel,
@@ -4563,17 +4593,15 @@ function questsHtml(B, I, q) {
   if (!B?.q) return "";
   if (!B.qboss) { B.qboss = {}; for (const [b, A] of Object.entries(B.a)) for (const x of A) (B.qboss[x[0]] ||= new Set()).add(b); }
   const words = q.split(/\s+/).filter(Boolean), short = n => n >= 1e4 ? hpShort(n) : fmt(n);
-  const list = Object.entries(B.q).filter(([, Q]) => { const s = Q[0].toLowerCase(); return words.every(w => s.includes(w)); }).slice(0, 25);
-  if (!list.length) return "";
-  return `<div class="sec"><h3 class="green">Quests</h3><div class="src">From Revived's game server: what each quest costs and gives, and its bosses</div>${list.map(([id, Q]) => {
-    const path = Q[0].split(" › "), last = path.pop(), bosses = [...(B.qboss[id] || [])].filter(b => B.b[b]).sort((a, b) => B.b[b][3] - B.b[a][3]).slice(0, 8);
+  const all = Object.entries(B.q).filter(([, Q]) => { const s = Q[0].toLowerCase(); return words.every(w => s.includes(w)); }), G = byDungeon(all, ([, Q]) => Q[0], 25);
+  if (!all.length) return "";
+  const face = (src, more) => `${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ""}${more}`;
+  return `<div class="sec"><h3 class="green">Quests</h3><div class="src">From Revived's game server: what each quest costs and gives, and its bosses. Tap a boss for its moves.</div>${G.map(([d, L]) => dungeonBox(d, banQuest(d, L[0][1][1][2]), L.map(([name, [id, Q]]) => {
+    const bosses = [...(B.qboss[id] || [])].filter(b => B.b[b]).sort((a, b) => B.b[b][3] - B.b[a][3]).slice(0, 8);
     const meta = [Q[1] ? `${Q[1]} energy` : "", Q[3] ? `${Q[3]} battle${Q[3] > 1 ? "s" : ""}` : "", Q[4] ? `${fmt(Q[4])} EXP` : "", Q[5] ? `${short(Q[5])} Zel` : "", Q[6] ? `${short(Q[6])} Karma` : ""].filter(Boolean);
-    const first = (Q[7] || []).map(([t, nm, amt, tid]) => `<span class="bdrop"${t === "Unit" && UMAP[tid] ? ` data-unit="${tid}"` : I[tid] ? ` data-item="${tid}"` : ""}>${I[tid] ? `<img src="${iImg(tid)}" alt="" onerror="this.remove()">` : ""}${esc(nm)}${amt > 1 ? ` ×${fmt(amt)}` : ""}</span>`);
-    return `<div class="bqc">${Q[2] ? `<img class="qban" src="/thumbs/b/${Q[2]}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div class="bqt">${path.length ? `<span class="dim">${esc(path.join(" › "))} ›</span> ` : ""}<b>${esc(last)}</b></div>
-      ${meta.length ? `<div class="bqm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-      ${first.length ? `<div class="brow"><b>First clear</b>${first.join("")}</div>` : ""}
-      ${bosses.length ? `<div class="brow"><b>Bosses</b>${bosses.map(b => `<span class="bdrop" data-boss="${b}">${B.b[b][4] ? `<img src="${uImg(B.b[b][4])}" alt="" onerror="this.remove()">` : ""}${esc(B.b[b][0])}<em class="hp">${hpShort(B.b[b][3])} HP</em></span>`).join("")}</div>` : ""}</div>`; }).join("")}${
-    list.length === 25 ? `<div class="src">Showing the first 25: type more of the name to narrow it down.</div>` : ""}</div>`;
+    const first = (Q[7] || []).map(([t, nm, amt, tid]) => { const to = t === "Unit" && UMAP[tid] ? "unit" : I[tid] ? "item" : "", x = face(to === "unit" ? uImg(tid) : to ? iImg(tid) : "", esc(nm) + (amt > 1 ? ` ×${fmt(amt)}` : "")); return to ? `<a href="#/${to}/${tid}">${x}</a>` : `<span>${x}</span>`; });
+    return dungeonRow(name, `${meta.length ? `<p class="dgm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}${first.length ? `<p class="dgf"><em>First clear</em>${first.join("")}</p>` : ""}`,
+      bosses.map(b => `<a class="dgb" href="#/boss/${b}">${face(B.b[b][4] ? uImg(B.b[b][4]) : "", `<span>${esc(B.b[b][0])}<em>${hpShort(B.b[b][3])} HP</em></span>`)}</a>`).join("")); }).join(""))).join("")}${moreNote(G, all.length, "quests")}</div>`;
 }
 // ---------------- Summoner Arc: the summoner's weapons (arms), story quests, ability tree and levels ----------------
 // from the user's research workbook (BF_Revive_Complete.xlsx, its SA sheets: the game's own Summoner Arc tables); sa_extra.py
