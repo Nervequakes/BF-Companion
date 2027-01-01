@@ -466,6 +466,16 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .dg > .place.dglist { align-items: start; } .dgq, .dgc { min-width: 0; } .dgq { display: flex; flex-wrap: wrap; gap: 3px 12px; } .dgq > b { flex: 0 0 100%; } .dgc:empty { display: none; } .dgc { display: flex; flex-wrap: wrap; gap: 5px; } .dgc .ichip { margin: 0; }
 .dgm, .dgf { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 10px; margin: 0 !important; font-size: 11.5px; color: var(--dim); } .dgf { gap: 3px 8px; } .dgf em { font-style: normal; color: var(--gold); } .dgf a, .dgf > span { display: inline-flex; align-items: center; gap: 4px; color: inherit; } .dgf img { width: 20px; height: 20px; object-fit: contain; }
 .dgb { display: flex; gap: 6px; align-items: center; min-width: 0; padding: 3px 9px 3px 3px; border-radius: 7px; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.12); font-size: 11.5px; line-height: 1.25; color: inherit; text-decoration: none; } .dgb img { width: 34px; height: 34px; } .dgb em { display: block; font-style: normal; font-size: 11px; color: var(--dim); }
+.qt { container-type: inline-size; margin: 3px 0 5px; border: 1px solid rgba(255,255,255,.12); border-radius: 8px; overflow: hidden; background: rgba(0,0,0,.2); } .qd + .qd { border-top: 1px solid rgba(255,255,255,.12); } .qt + details > summary { margin: 2px 0; }
+.qdh { display: flex; gap: 8px; align-items: center; min-width: 0; padding: 5px 8px; background: rgba(255,255,255,.07); } .qdh > div { min-width: 0; } .qdh small { display: block; font-size: 10.5px; line-height: 1.3; color: var(--dim); } .qdh b { font-size: 12.5px; font-weight: normal; color: var(--gold); }
+.qdr { list-style: none; margin: 0; padding: 0; min-width: 0; } .qdr > li { display: flex; flex-wrap: wrap; gap: 1px 12px; align-items: baseline; padding: 4px 8px; } .qdr > li + li { border-top: 1px solid rgba(255,255,255,.06); } .qdr .qn { flex: 1 1 45%; min-width: 0; } .qdr .fxm { margin-top: 0; align-items: baseline; }
+.dgs { display: flex; flex-wrap: wrap; gap: 2px 14px; flex: 0 0 100%; margin: 0 !important; font-size: 12px; } .dgs em { font-style: normal; color: var(--dim); } .place.bqr .brow { flex: 0 0 100%; margin-top: 0; } .dg > .place.bqr { align-items: start; } .bres1 { margin: 0 0 6px; }
+.bqs .dgh small { display: inline; } .bqs .dgh small::after { content: " › "; } .dgv { font-size: 11px; color: var(--dim); } .dgq > b:has(+ .dgv) { flex: 0 1 auto; } .qdh .rot, .dgh .rot { margin-left: 0; } .qdh b, .dgh b { margin-right: 4px; }
+@container (max-width: 210px) { .qdh { flex-wrap: wrap; gap: 3px 8px; } .qdh > div { flex: 1 1 100%; } }
+.qdh, .qdr { overflow-wrap: anywhere; } .qdh .qban { max-width: 100%; }
+@media (max-width: 850px) { .mlist .get > li { display: block; } .mlist .get > li > .gtag { display: inline-block; margin: 0 0 3px; } }
+@container (min-width: 520px) { .qd { display: grid; grid-template-columns: minmax(180px, 40%) minmax(0, 1fr); } .qdr { align-self: center; } }
+@container (min-width: 660px) { .qdr > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .qdr .chance { min-width: 42px; text-align: right; } }
 @container (min-width: 560px) { .dg > .place { grid-template-columns: 250px minmax(0, 1fr); } .dg > .place.dglist { grid-template-columns: minmax(130px, 27%) minmax(0, 1fr); } .dgm, .dgf { flex: 0 0 100%; } .dg > .place.dglist b { padding-top: 3px; } }
 .place { padding: 10px 0; border-top: 1px dashed var(--gold3); } .place b { display: block; margin-bottom: 6px; font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); font-size: 13px; }
 .ichip { display: inline-flex; align-items: center; gap: 5px; margin: 0 6px 6px 0; padding: 3px 10px 3px 4px; border-radius: 999px; border: 2px solid var(--gold2); background: linear-gradient(#0a1020, #121a36); font-size: 12.5px; text-shadow: var(--ol); }
@@ -501,6 +511,8 @@ select.gsel { height: 38px; font-size: 12.5px; padding: 0 10px; }
 /* compare on a phone: three narrow columns, so the skill marks go under the name */
 @media (max-width: 999px) { .cmp .roles { gap: 4px; } .cmp .role { display: flex; flex-wrap: wrap; box-sizing: border-box; width: 100%; gap: 3px; font-size: 10.5px; padding: 3px; white-space: normal; overflow-wrap: anywhere; } .cmp .role i { zoom: .73; } .cmp .role small { font-size: 8.5px; line-height: 12px; padding: 0 3px; margin: 0; } }
 .role.sp { border-color: #b9f0ae; background: linear-gradient(#4d8a48, #2c5f2b 50%, #1a421a 51%, #26572a); } .role.sp small { background: #2f9a2c; }
+.role.sp small.kL { background: #e2530a; } .role.sp small.kB { background: #0a57d8; } .role.sp small.kS { background: #1588c0; } .role.sp small.kU { background: #d81f77; }
+.sprl { margin: 2px 0 5px; font: 600 12px/16px Arial, sans-serif; color: var(--dim); } .cmp .sprl { margin: 7px 0 4px; }
 .acts { display: flex; gap: 8px; margin: 10px 10px 0; } .acts .gbtn { flex: 1; }
 .qty { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; } .qty .gbtn { width: 38px; padding: 0; font-size: 18px; }
 .qty b { font-family: Rodin, Arial, sans-serif; font-size: 20px; min-width: 30px; text-align: center; text-shadow: var(--ol); }
@@ -1206,6 +1218,7 @@ html.wk .wkres img { width: 32px; height: 32px; object-fit: contain; }
 html.wk .wkres small { margin-left: auto; color: #54595d; white-space: nowrap; }
 html.wk .wkres a.on, html.wk .wkres a:hover { background: #eaecf0; text-decoration: none; }
 html.wk .wkres p { margin: 0; padding: 8px 12px; color: #54595d; }
+html.wk .wkcol, html.wk .wkcol > * { display: contents; }
 html.wk .wkl, html.wk .wkr { display: none; font-size: 12.92px; line-height: 14.5px; }
 html.wk .wkcard { position: relative; margin: 0 0 13px; padding: 19.4px 19.4px 1px; background: rgba(252,252,252,.9); border: 1px solid #eaecf0; border-bottom-width: 2px; border-radius: 8px; }
 html.wk .wkx { display: block; margin: 0 0 6px; text-align: right; font-size: 12.3px; }
@@ -1469,8 +1482,10 @@ html.wk .bdrop em { padding: 0; border-radius: 0; background: none; color: #5459
 html.wk .bdrop em.hp { background: none; }
 html.wk .bdrop[data-item], html.wk .bdrop[data-unit], html.wk .bdrop[data-boss] { color: #36c; }
 html.wk .roles { display: flex !important; flex-wrap: wrap; align-items: flex-start; gap: 4px; margin: 0; }
-html.wk .role { margin: 0 !important; display: inline-flex !important; align-items: center; gap: 4px; min-height: 26px; padding: 1px 5px 1px 1px !important; border: 1px solid #808080 !important; border-radius: 0; background: #90ee90 !important; color: #000 !important; font: 400 12.55px/18px var(--sans) !important; text-shadow: none; box-shadow: none !important; }
-html.wk .role.sp { background: #eee !important; }
+html.wk .role { margin: 0 !important; display: inline-flex !important; align-items: center; gap: 4px; min-height: 26px; padding: 1px 5px 1px 1px !important; border: 1px solid #808080 !important; border-radius: 0; background: #eee !important; color: #000 !important; font: 400 12.55px/18px var(--sans) !important; text-shadow: none; box-shadow: none !important; }
+html.wk .role.sp { background: #90ee90 !important; }
+html.wk .sprl { margin: 8px 0 4px; color: #33383d; font: 700 12.55px/18px var(--sans); }
+html.wk .role.sp small.spc, html.wk .sec > .roles .role.sp small.spc { color: #0d4a06; font-weight: 700 !important; }
 html.wk .role i, html.wk .sec > .roles .role i:not(.rx) { width: 22px; height: 22px; margin: 0; transform: none; }
 html.wk .role .rk, html.wk .sec > .roles .rk { display: contents; }
 html.wk .role b { color: #000; font-weight: 700; font-size: 12.55px !important; }
@@ -1602,6 +1617,21 @@ html.wk .wksk th[colspan], html.wk .wksk .skt { border-top: 1px dashed #aaa; }
 html.wk .wksk .ska td:not(.skn) { padding: 2px 6px; text-align: center; border-left-style: dashed; border-right-style: dashed; border-bottom-style: dashed; }
 html.wk .wksk td.skn { text-align: center; vertical-align: middle; }
 html.wk .wksk .skn .tag { display: block; width: fit-content; margin: 0 auto 4px; }
+/* the game's own labels (bfrevive.net's pictures of them); the words stay for readers and searches. Dual BB's is drawn after them */
+html.wk .wksk .skn .tag { box-sizing: border-box; width: 121px; max-width: 100%; aspect-ratio: 121 / 19; padding: 0; border: 0; border-radius: 0; background: none center / contain no-repeat; font-size: 0; line-height: 0; color: transparent; overflow: hidden; }
+html.wk .wksk .skn .tag.ls { background-image: url(/static/sk_ls.png); } html.wk .wksk .skn .tag.es { background-image: url(/static/sk_es.png); } html.wk .wksk .skn .tag.dbb { background-image: url(/static/sk_dbb.png); }
+html.wk .wksk .skn :is(.tag.bb, .tag.sbb, .tag.ubb) { width: 100px; aspect-ratio: 134 / 70; } html.wk .wksk .skn .tag.bb { background-image: url(/static/sk_bb.png); } html.wk .wksk .skn .tag.sbb { background-image: url(/static/sk_sbb.png); } html.wk .wksk .skn .tag.ubb { background-image: url(/static/sk_ubb.png); }
+html.wk .sfx { margin: 7px 0 3px; text-align: left; }
+html.wk .sfx .qdr > li { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 29px; }
+html.wk .sfi { display: flex; flex: none; flex-wrap: wrap; gap: 2px; max-width: 70px; }
+html.wk .sfi :is(i, img, u) { flex: none; width: 22px; height: 22px; border-radius: 2px; }
+html.wk .sfi i { background: url(/static/fx_icons.png) no-repeat; background-size: 352px auto; }
+html.wk .sfi u { background: radial-gradient(circle, #a2a9b1 0 2.5px, transparent 3px); }
+html.wk .sfx .qdh small { display: block; margin-top: 1px; color: #54595d; font-size: 11.5px; font-weight: 400; line-height: 1.35; }
+html.wk .sfx .qn { flex: 1; } html.wk .sfd { flex: none; color: #54595d; white-space: nowrap; }
+@container (min-width: 520px) { html.wk .sfx .qd { grid-template-columns: 124px minmax(0, 1fr); } }
+@container (max-width: 330px) { html.wk .sfx .qdr > li:has(.sfi > :nth-child(4)) { flex-wrap: wrap; row-gap: 3px; padding-top: 4px; padding-bottom: 4px; } html.wk .sfi:has(> :nth-child(4)) { flex: 0 0 100%; max-width: none; } }
+@container (max-width: 215px) { html.wk .sfx .qdr > li:has(.sfi > :nth-child(3)) { flex-wrap: wrap; row-gap: 3px; padding-top: 4px; padding-bottom: 4px; } html.wk .sfi:has(> :nth-child(3)) { flex: 0 0 100%; max-width: none; } }
 html.wk .wksk .nm { display: block; color: #36c; font: 400 12.55px/18px var(--sans); text-shadow: none; }
 html.wk .wksk .skt { padding: 7px 10px; }
 html.wk .wksk .skt p { margin: 0 0 5px; }
@@ -1670,6 +1700,9 @@ html.wk .bwarn span, html.wk .bwarn > div:not(.small) { margin: 0; padding: 1px 
 html.wk .dg { margin: 0 0 12px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .dgh { padding: 7px 9px; border-bottom: 1px solid #a2a9b1; background: #e7e7e7; color: #000; } html.wk .dgh small { color: #54595d; font-size: 12px; } html.wk .dgh b { color: #000; font-size: 14.5px; font-weight: 700; }
 html.wk .dg > .place { padding: 8px 9px; border-top: 1px solid #c8ccd1; } html.wk .dgh + .place { border-top: 0 !important; } html.wk .dgq b { color: #000; font-size: 13.3px; } html.wk .dgm, html.wk .dgf { color: #54595d; font-size: 12.55px; line-height: 18px; } html.wk .dgf em { color: #54595d; } html.wk .dgf > span { color: #000; } html.wk .dgf a { color: #36c; }
 html.wk .dgb { padding: 2px 8px 2px 2px; border: 1px solid #a2a9b1; border-radius: 0; background: #f8f9fa; color: #36c; font-size: 12.55px; } html.wk .dgb:hover span { text-decoration: underline; } html.wk .dgb em { color: #54595d; font-size: 12px; }
+html.wk .qt { margin: 4px 0 6px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .qd + .qd { border-top: 1px solid #aaa; } html.wk .qdh { padding: 5px 8px; background: #f0f1f3; } html.wk .qdh small { color: #54595d; font-size: 11.5px; } html.wk .qdh b { color: #000; font-size: 13px; font-weight: 700; }
+html.wk .get:has(.qt) { width: 100%; } html.wk .dgv { color: #54595d; font-size: 12px; } html.wk .bqs .dgh small { font-size: 13px; }
+html.wk .qdr > li { padding: 3px 8px; } html.wk .qdr > li + li { border-top: 1px dashed #c8ccd1; } html.wk .qdr .qn { color: #000; } html.wk .dgs { color: #000; font-size: 12.92px; } html.wk .dgs em { color: #54595d; }
 html.wk .bqc { margin: 0 0 8px; padding: 9px 11px; border: 1px solid #000; border-radius: 0; background: #fff; font-size: 12.92px; }
 html.wk .bqt { font-size: 13.6px; }
 html.wk .bqt b { color: #000; }
@@ -1886,7 +1919,7 @@ html.wk #v-units .bar2 { position: sticky; top: calc(var(--toph) - 118px); z-ind
 }
 @media (min-width: 1100px) {
 html.wk { --pad: max(14px, calc((100vw - 1551px) / 2)); }
-html.wk body { grid-template: "l m" auto "r m" 1fr "f f" auto / 177px minmax(0, 1fr); column-gap: 13px; }
+html.wk body { grid-template: "l m" 1fr "f f" auto / 177px minmax(0, 1fr); column-gap: 13px; }
 html.wk .top { grid-template-columns: 177px minmax(0, 1fr) auto auto auto; gap: 0 6px; }
 html.wk .top::after { background: linear-gradient(90deg, #b32424 0 calc(var(--pad) + 183px), #2a4b8d 0); }
 html.wk .wkb-menu, html.wk .wkb-tools { display: none; }
@@ -1896,7 +1929,9 @@ html.wk .wkdrop { right: var(--pad); }
 html.wk .wkcover { opacity: 0 !important; background: none; }
 html.wk .wksq { margin-right: 8px; }
 html.wk .wkl, html.wk .wkr { display: block; }
-html.wk .wkl { grid-area: l; }
+html.wk .wkcol { display: block; grid-area: l; min-height: 100%; }
+html.wk .wkcol > i { display: block; }
+html.wk .wkcol > div { display: block; position: sticky; }
 html.wk .wkr { grid-area: r; }
 html.wk .wklogo { height: 149px; display: grid; place-items: center; }
 html.wk .wklogo img { max-width: 177px; max-height: 140px; width: 100%; object-fit: contain; }
@@ -1924,6 +1959,7 @@ html.wk .wklist .wki img { width: 46px; height: 46px; }
 html.wk .wksk col.skn { width: 113px; }
 html.wk .wktabs { margin-bottom: 12px; }
 html.wk .wkinfo th[scope=row] { width: 104px; }
+html.wk .mlist .get > li, html.wk .item .get > li { display: block; } html.wk .mlist .get > li > .gtag, html.wk .item .get > li > .gtag { justify-content: flex-start; padding: 2px 8px; border-right: 0; text-align: left; } html.wk .mlist .get > li > div, html.wk .item .get > li > div { padding: 4px 6px; }
 html.wk .get > li { grid-template-columns: 92px minmax(0, 1fr); }
 html.wk .tier .tl { width: 46px; }
 html.wk .tier .eu { width: 72px; }
@@ -1953,6 +1989,7 @@ html.wk #v-units .searchrow select { max-width: 116px; }
 @media (max-width: 340px) {
 html.wk .wksk col.skn { width: 84px; }
 html.wk .wksk .ska th, html.wk .wksk .ska td { padding-left: 1px; padding-right: 1px; }
+html.wk .wksk thead th { font-size: 10.5px; }
 html.wk .qpath { flex-wrap: wrap; min-width: 0; }
 html.wk .qpath > *, html.wk .qban { max-width: 100%; }
 html.wk .prow, html.wk .wktable td { overflow-wrap: anywhere; }
@@ -2450,7 +2487,7 @@ function tierNums(DET, P, u) {
   const own = [mx("atk") + Math.max(0, ...sk.map(s => convPct(u, s.own?.conv))), mx("spark"), mx("critrate")];
   const mod = sbb?.dmg || 0, n = {}, base = {}, moves = [];
   // its SP options for its BB/SBB (within 100 SP each) and how often that skill fires
-  const S = Object.values(TAGS.sp?.[u.id] || {}).filter(x => x[0] > 0 && x[0] <= SP_BUDGET && /[BS]/.test(x[1]));
+  const S = Object.values(!TAGS.spg?.includes(u.id) && TAGS.sp?.[u.id] || {}).filter(x => x[0] > 0 && x[0] <= SP_BUDGET && /[BS]/.test(x[1]));
   // SBB damage, with the SP that raises it: attacks SP adds to the SBB (their modifier at full HP) and buffs on itself
   // (own ATK, spark, critical rate: the bigger of its skills' and its SP's); the options that add most per SP, in 100 SP
   const OWN_SP = ["own_atk", "own_spark", "own_critrate"];
@@ -2638,8 +2675,25 @@ const roleIcon = (id, c) => { if (!FXI?.r) return ""; let x = FXI.r[c]; const E 
   return x == null ? `<i class="rx">✚</i>` : `<i style="background-position:${-(x % 16) * 22}px ${-Math.floor(x / 16) * 22}px"></i>`; };
 const rolePills = id => Object.entries(TAGS.units[id] || {}).map(([c, s]) => { const p = powerOf(id, c);
   return `<span class="role">${roleIcon(id, c)}<span class="rn">${esc(TAGS.labels[c] || c)}</span><span class="rk">${p ? `<b>${fmtPower(c, p)}</b>` : ""}${[...new Set(s)].map(k => `<small class="k${k}">${SKILL_NAMES[k]}</small>`).join("")}</span></span>`; }).join("");
-// the roles its SP options can add to its BB/SBB/UBB (not ones its skills give), with the least SP for each
-const spRolePills = id => Object.entries(spAdds(id, false)).filter(([c]) => TAGS.labels[c]).map(([c, n]) => `<span class="role sp">${roleIcon(id, c)}<span class="rn">${esc(TAGS.labels[c])}</span><span class="rk"><small>SP ${n}</small></span></span>`).join("");
+// what its SP options do for its roles, skill by skill: [["SP can add", pills], ["SP improves", ...], ["SP, only for itself", ...]].
+// A role is new where that skill doesn't give it yet (Mitigation on its SBB, for a unit with it on its BB); each skill with its
+// cheapest option, what that one needs first included. Stronger: the option with the biggest number (or a longer effect)
+function spRoleRows(id) {
+  const have = TAGS.units[id] || {}, rows = [new Map(), new Map(), new Map()], opts = Object.values(spRoleOpts(id));
+  const put = (m, c, l, x) => { const k = `${c} ${l}`, o = m.get(k), v = x[3]?.[c] || 0;
+    if (!o || (m === rows[1] ? v > (o[3]?.[c] || 0) || v === (o[3]?.[c] || 0) && x[0] < o[0] : x[0] < o[0] || x[0] === o[0] && x[1].length > o[1].length)) m.set(k, x); };
+  for (const x of opts) for (const l of x[1]) {
+    for (const c of x[2].split(" ")) if (TAGS.labels[c]) put(have[c]?.includes(l) ? rows[1] : rows[0], c, l, x);
+    for (const c of (x[5] || "").split(" ")) if (TAGS.labels[c]) put(rows[2], c, l, x);
+  }
+  const order = Object.keys(TAGS.labels);
+  return rows.map((m, i) => { const by = new Map();  // the skills one option covers, on one pill
+    for (const [k, x] of m) { const [c, l] = k.split(" "), o = by.get(x) || by.set(x, {}).get(x); o[c] = (o[c] || "") + l; }
+    return [["SP can add", "SP improves", "SP, only for itself"][i], [...by].flatMap(([x, cs]) => Object.entries(cs).map(([c, ls]) => [c, ls, x]))
+      .sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]) || a[2][0] - b[2][0])]; }).filter(r => r[1].length);
+}
+const spRolePills = id => spRoleRows(id).map(([t, l]) => `<div class="sprl">${t}</div><div class="roles spr">${l.map(([c, ls, x]) => `<span class="role sp">${roleIcon(id, c)}<span class="rn">${esc(TAGS.labels[c])}</span><span class="rk">${
+  x[3]?.[c] && (t !== "SP improves" || x[3][c] > (powerOf(id, c)?.[0] || 0)) ? `<b>${fmtPower(c, [x[3][c]])}</b>` : ""}${[..."LBSU"].filter(k => ls.includes(k)).map(k => `<small class="k${k}">${SKILL_NAMES[k]}</small>`).join("")}<small class="spc">${x[0]} SP</small></span></span>`).join("")}</div>`).join("");
 // the role a list is about: the first role filter, or a role named in the search
 const activeRole = () => [...uState.roles][0] || (uState.q.trim() ? parseQuery(uState.q.trim().toLowerCase()).roles[0] : undefined);
 const byPower = c => (a, b) => (powerOf(b.id, c)?.[0] || 0) - (powerOf(a.id, c)?.[0] || 0) || b.r - a.r || b.no - a.no;
@@ -3402,11 +3456,23 @@ document.addEventListener("click", e => {
   modal(`<img class="bigban${HD ? " hd" : ""}" src="${hd}" alt="" onerror="this.onerror=null;this.className='bigban';this.src='${src}'"><p class="small" style="margin:8px 0">${esc(b.nextElementSibling?.textContent || "")}</p>
     <div class="btnrow" style="justify-content:center"><button class="gbtn mclose">Close</button></div>`);
 }, true);
+// quests as a table, dungeon by dungeon: its banner and name once, its quests beside it, in the order given (the best
+// chance first). rows: [path, facts as HTML]. The same quest again shares one row: an item's chance per kill and per
+// hit, or the Frontier Spire, which the game holds up to 72 times ("27 versions")
+const questFold = (rows, n = 5) => {
+  const G = byDungeon(rows, r => r[0], 1e9).map(([d, L]) => { const Q = new Map(); for (const [name, [, f]] of L) { const F = Q.get(name) || Q.set(name, new Map()).get(name); F.set(f, (F.get(f) || 0) + 1); } return [d, [...Q], banOf(Q.size > 1 ? d : L[0][1][0])]; });
+  const box = ([d, L, ban]) => { const P = d.split(" › "), last = P.pop();
+    return `<div class="qd"><div class="qdh">${ban ? `<img class="qban" src="/thumbs/b/${ban}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div>${P.length ? `<small>${esc(P.join(" › "))}</small>` : ""}<b>${esc(last)}</b>${rotTag(d)}</div></div><ul class="qdr">${
+      L.map(([name, F]) => `<li><span class="qn">${esc(name)}</span><div>${[...F].map(([f, k]) => `<span class="fxm">${f}${k > 1 ? `<span class="fxt" title="The game has this quest ${k} times, all with this chance">${k} versions</span>` : ""}</span>`).join("")}</div></li>`).join("")}</ul></div>`; };
+  const table = g => `<div class="qt">${g.map(box).join("")}</div>`;
+  let at = 0, k = 0; while (at < G.length && k < n) k += G[at++][1].length;
+  const rest = G.slice(at), m = rest.reduce((t, x) => t + x[1].length, 0);
+  return table(G.slice(0, at)) + (m ? `<details><summary>${m} more quest${m > 1 ? "s" : ""}</summary>${table(rest)}</details>` : "");
+};
 // one quest of Revived's drop table: chance per enemy kill (chests) or per hit, how many, boss only
-const dropRow = d => `<li><b>${qpath(d.p)}</b><span class="fxm"><span class="chance">${d.c}%</span><span class="fxt">per ${d.w === "hit" ? "hit" : "kill"}</span>${
-  d.n > 1 ? `<span class="fxt">${d.w === "hit" ? "up to " : "×"}${d.n}</span>` : ""}${d.b ? `<span class="boss">Boss</span>` : ""}</span></li>`;
-const dropsHtml = g => `<div class="src">✓ Revived's own drop table (bfrevive.net) · best chance first</div><ul class="qlist drops">${g.drops.slice(0, 6).map(dropRow).join("")}</ul>${
-  g.drops.length > 6 ? `<details><summary>${g.drops.length - 6} more quest${g.drops.length > 7 ? "s" : ""}</summary><ul class="qlist drops">${g.drops.slice(6).map(dropRow).join("")}</ul></details>` : ""}${
+const dropFacts = d => `<span class="chance">${d.c}%</span><span class="fxt">per ${d.w === "hit" ? "hit" : "kill"}</span>${
+  d.n > 1 ? `<span class="fxt">${d.w === "hit" ? "up to " : "×"}${d.n}</span>` : ""}${d.b ? `<span class="boss">Boss</span>` : ""}`;
+const dropsHtml = g => `<div class="src">✓ Revived's own drop table (bfrevive.net) · best chance first</div>${questFold(g.drops.map(d => [d.p, dropFacts(d)]), 6)}${
   g.total > g.drops.length ? `<div class="src">…and ${g.total - g.drops.length} more with lower chances</div>` : ""}`;
 // the most of a material the ways listed give: Infinity when one repeats (drops, raids) or doesn't say how many (a shop
 // may restock; Frontier, Grand Quest, achievement and Arena rewards give no count); a first clear says "×N", once
@@ -3425,9 +3491,17 @@ const craftShort = g => (g.mats || []).map(m => [m, mostOf(m)]).filter(([m, n]) 
 const shortNote = short => short.length ? `<div class="note short">Not enough to craft it in Revived: ${short.map(([m, n]) =>
   `it needs ${m.count} ${esc(m.name)}, and the ways listed give only ${n} (once each)`).join("; ")}.</div>` : "";
 const getLine = g => { const short = g.mats ? craftShort(g) : [];
-  return `<li><span class="gtag ${slug(g.kind)}">${esc(g.kind)}</span><div>${g.drops ? dropsHtml(g) : esc(g.text) + (g.kind === "Clear reward" ? rotTag(g.text.replace(/^First clear of /, "")) : "")}${shortNote(short)}${
+  return `<li><span class="gtag ${slug(g.kind)}">${esc(g.kind)}</span><div>${g.drops ? dropsHtml(g) : g.clears ? questFold(g.clears) : g.texts ? `<ul class="qlist drops">${g.texts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(g.text)}${shortNote(short)}${
   g.mats ? `<ul class="mlist">${g.mats.map(m => { const s = short.find(([x]) => x === m);
-    return `<li><b>${m.count}× ${esc(m.name)}</b>${s ? `<span class="nog">only ${s[1]} to get</span>` : ""}${revGet(m).length ? `<ul class="get">${revGet(m).map(getLine).join("")}</ul>` : ""}</li>`; }).join("")}</ul>` : ""}</div></li>`; };
+    return `<li><b>${m.count}× ${esc(m.name)}</b>${s ? `<span class="nog">only ${s[1]} to get</span>` : ""}${revGet(m).length ? `<ul class="get">${getLines(m)}</ul>` : ""}</li>`; }).join("")}</ul>` : ""}</div></li>`; };
+// the ways of one kind under one label: first clears as quests, shops and Grand Quest rewards as lines
+const getLines = s => { const out = [], at = {};
+  for (const g of revGet(s)) { const c = g.kind === "Clear reward" && /^(First|Every) clear of (.+?)((?: ×[\d,]+)?)$/.exec(g.text);
+    if (c) { if (!at.clear) out.push(at.clear = { kind: g.kind, clears: [] }); at.clear.clears.push([c[2], `<span class="fxt">${c[1].toLowerCase()} clear${esc(c[3])}</span>`]); }
+    else if (g.drops || g.mats) out.push(g);
+    else if (at[g.kind]) { const o = at[g.kind]; (o.texts ||= [o.text]).push(g.text); }
+    else out.push(at[g.kind] = { ...g }); }
+  return out.map(getLine).join(""); };
 // the ways Revived has to get an item: its server's quest drops, clear rewards and shops (bfrevive.net's item finder),
 // its raid tables, and Synthesis when every material can be had (revived_get.py drops the rest: the wiki's places are
 // the global game's, and the game files' old rewards made items look obtainable that aren't)
@@ -3437,7 +3511,7 @@ const NOGET = "No way to get it in Revived right now";
 const nogTag = s => s?.ok === 0 ? `<span class="nog">not in Revived now</span>` : "";
 // a raid material BF Revive is still looking for (only gumi's server knew where it dropped)
 const huntNote = s => s?.hunt ? ` BF Revive is still looking for where it dropped (bfrevive.net/bounty, ${esc(s.hunt)}).` : "";
-const getHtml = s => revGet(s).length ? `<ul class="get">${revGet(s).map(getLine).join("")}</ul>`
+const getHtml = s => revGet(s).length ? `<ul class="get">${getLines(s)}</ul>`
   : `<p class="dim small">${NOGET}: Revived has no quest drop, clear reward, shop, raid drop, Arena rank reward, achievement, gift, Synthesis or Forge Sphere recipe for it.${huntNote(s)}</p>`;
 const sphereCard = s => `<div class="item" style="margin:0 0 8px;cursor:default;align-items:flex-start"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1">
   <div class="t">${esc(s.name)} <span class="dim small">${s.type ? `${s.type} sphere` : "item"}${s.rarity ? ` · ${s.rarity}${STAR}` : ""}</span>${nogTag(s)}</div>
@@ -3655,6 +3729,7 @@ const srcQuest = (S, m) => { const x = S.m[m] || [`Quest ${m}`, 0], p = S.p[x[1]
 const foldList = (rows, f, n = 5) => `<ul class="qlist drops">${rows.slice(0, n).map(f).join("")}</ul>${
   rows.length > n ? `<details><summary>${rows.length - n} more</summary><ul class="qlist drops">${rows.slice(n).map(f).join("")}</ul></details>` : ""}`;
 const unitLink = id => UMAP[id] ? `<span class="ulink" data-unit="${id}">${esc(UMAP[id].n)}${UMAP[id].r === 8 ? " (Omni)" : ""}</span>` : "another unit";
+const runPct = ([, cap, appear, n]) => appear * (1 - (1 - cap / 100) ** n);  // as runChance, before rounding
 // how to get a unit in Revived right now: summon gates, capture spots, clear rewards, event shops
 function unitSrcHtml(S, id) {
   const s = S?.u?.[id]; if (!s || !(s.g || s.c || s.r || s.s)) return "";
@@ -3663,8 +3738,8 @@ function unitSrcHtml(S, id) {
   if (s.g) out.push(["Summon", foldList(s.g, ([g, p]) => { const st = gateState(S.g[g]), when = st.feat ? st.text.replace(/^Featured (?:this week)?\s*/, "") : st.text === "Always open" ? "" : st.text;
     return `<li class="glink" data-gate="${g}"><b>${esc(S.g[g]?.[0] || `Gate ${g}`)}</b><span class="fxm"><span class="chance">${p}%</span><span class="fxt">per pull</span><span class="fxt">≈${in10(p)}% in 10 pulls</span>${
       st.price ? `<span class="fxt">${st.price}</span>` : ""}${st.feat ? `<span class="boss">This week</span>` : ""}${when ? `<span class="fxt">${when}</span>` : ""}</span></li>`; }, 3)]);
-  if (s.c) out.push(["Capture", `<p class="small dim" style="margin:0 0 4px">The % is your chance to get it each time you play that quest.</p>` + foldList(s.c, ([m, cap, appear, n, boss, as]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="chance" title="${capWhy(cap, n, appear)}">${runChance(cap, n, appear)}%</span><span class="fxt">per run</span>${boss ? `<span class="boss">Boss</span>` : ""}${as ? `<span class="fxt">fights as ${unitLink(as)}</span>` : ""}</span></li>`)]);
-  if (s.r) out.push(["Clear reward", foldList(s.r, ([m, first, n]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm"><span class="fxt">${first === 1 ? "first clear" : "every clear"}</span>${n > 1 ? `<span class="fxt">×${n}</span>` : ""}</span></li>`)]);
+  if (s.c) out.push(["Capture", `<p class="small dim" style="margin:0 0 4px">The % is your chance to get it each time you play that quest.</p>` + questFold([...s.c].sort((a, b) => runPct(b) - runPct(a)).map(([m, cap, appear, n, boss, as]) => [srcQuest(S, m), `<span class="chance" title="${capWhy(cap, n, appear)}">${runChance(cap, n, appear)}%</span><span class="fxt">per run</span>${boss ? `<span class="boss">Boss</span>` : ""}${as ? `<span class="fxt">fights as ${unitLink(as)}</span>` : ""}`]))]);
+  if (s.r) out.push(["Clear reward", questFold(s.r.map(([m, first, n]) => [srcQuest(S, m), `<span class="fxt">${first === 1 ? "first clear" : "every clear"}</span>${n > 1 ? `<span class="fxt">×${n}</span>` : ""}`]))]);
   if (s.s) out.push(["Event shop", foldList(s.s, ([t, price, most, n]) => `<li><b>${esc(S.t[t] || "Event token")} shop</b><span class="fxm"><span class="chance">${price} ${esc(S.t[t] || "tokens")}</span>${
     n > 1 ? `<span class="fxt">for ${n}</span>` : ""}<span class="fxt">buy up to ${most}</span></span></li>`)]);
   return `<div class="src">✓ Revived's live game data (bfrevive.net, ${day(S.built * 1000)})</div><ul class="get">${out.map(([k, h]) => `<li><span class="gtag ${slug(k)}">${k}</span><div>${h}</div></li>`).join("")}</ul>`;
@@ -3673,11 +3748,11 @@ function unitSrcHtml(S, id) {
 // or a capture gives another unit (Kranus, the Argent joins as Berserk Ezra)
 function enemyHtml(S, id) {
   const e = S?.u?.[id]?.e; if (!e) return "";
-  const other = e.filter(r => r[1] > 0).length;
-  return `<p class="small" style="margin:0 0 6px">${UMAP[id]?.n ? esc(UMAP[id].n) : "It"} fights in <b>${e.length}</b> quest${e.length > 1 ? "s" : ""} in Revived${
-    other ? `. Capturing it there gives another unit${other < e.length ? ` (in ${other} of them; in the rest it can't be captured)` : ""}` : ", but it can't be captured there"}.</p>
-    ${foldList(e, ([m, cap, appear, n, boss, got]) => `<li><b>${qpath(srcQuest(S, m))}</b><span class="fxm">${cap > 0 ? `<span class="chance" title="${capWhy(cap, n, appear)}">${runChance(cap, n, appear)}%</span><span class="fxt">per run: joins as ${unitLink(got)}</span>` : `<span class="fxt">no capture</span>`}${
-      !(cap > 0) && appear < 100 ? `<span class="fxt">shows up in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}</span></li>`)}`;
+  const quests = rs => new Set(rs.map(r => srcQuest(S, r[0]))).size, all = quests(e), other = quests(e.filter(r => r[1] > 0));  // the Spire's versions count once
+  return `<p class="small" style="margin:0 0 6px">${UMAP[id]?.n ? esc(UMAP[id].n) : "It"} fights in <b>${all}</b> quest${all > 1 ? "s" : ""} in Revived${
+    other ? `. Capturing it there gives another unit${other < all ? ` (in ${other} of them; in the rest it can't be captured)` : ""}` : ", but it can't be captured there"}.</p>
+    ${questFold(e.map(([m, cap, appear, n, boss, got]) => [srcQuest(S, m), `${cap > 0 ? `<span class="chance" title="${capWhy(cap, n, appear)}">${runChance(cap, n, appear)}%</span><span class="fxt">per run: joins as ${unitLink(got)}</span>` : other ? `<span class="fxt">no capture</span>` : ""}${
+      !(cap > 0) && appear < 100 ? `<span class="fxt">shows up in ${appear}% of runs</span>` : ""}${boss ? `<span class="boss">Boss</span>` : ""}`]))}`;
 }
 // every unit a summon gate can give: the rarest first, then the best chance
 let gateHide = store.get("bf.ghide", false);  // "Hide units I have"
@@ -3829,7 +3904,7 @@ async function showUnit(id) {
   if (prev) $("uprev").onclick = () => location.replace(`#/unit/${prev}`);
   if (next) $("unext").onclick = () => location.replace(`#/unit/${next}`);
   window.scrollTo(0, 0);
-  const [w, D, I] = await data; FX_CUR = (await loadFx()).u[id] || null;
+  const [w, D, I] = await data; FX_CUR = (await loadFx()).u[id] || null; await window.loadSkFx?.(id);
   if (nav !== NAV) return;  // left the page while it loaded
   const d = D[id] || {};
   $("hmeta").innerHTML = [w.maxlv ? `<span class="badge">Max Lv ${w.maxlv}</span>` : "", w.gender ? `<span class="badge">${SEX[w.gender] ? `<img src="/static/sex_${SEX[w.gender][0]}.png" alt="">${SEX[w.gender][1]}` : `<img src="/static/sex_o.png" alt="">${esc(w.gender)}`}</span>` : "",
@@ -3881,7 +3956,7 @@ async function showUnit(id) {
       : spPick?.keys.size ? `<p class="small" style="margin:0 0 8px">Suggested for what it does (${spPick.focus.label}): the <b class="okc">✓</b> ones, <b>${spPick.spent}</b> of its ${SP_BUDGET} SP, prerequisites included. The wiki has no build for it; picked from its SP options, an estimate${w.sp.some(c => c.opts.some(o => LS_OPT.test(o.desc || ""))) ? ". Leader skill options left out: they only work when it leads" : ""}.</p>` : "")
     + (builds.length ? "" : spList(w.sp, spPick?.keys)) : "";
   const quotes = [["Summon", w.summon], ["Fusion", w.fusion], ["Evolution", w.evolution]].filter(q => q[1]);
-  const roles = rolePills(id) + spRolePills(id);  // and the roles its SP can add (green, with the SP it takes)
+  const roles = rolePills(id), spRoles = spRolePills(id);  // and what its SP options add to them, skill by skill
   // alternatives: same element, the same roles on their BB/SBB/UBB/extra skill (yours first)
   const myRoles = Object.keys(TAGS.units[id] || {}).filter(c => roleOf(id, c));
   const similar = myRoles.length < 2 ? [] : UNITS.filter(x => x.id !== id && x.e === u.e && x.r >= Math.min(u.r, 7) && !x.f && !chain.includes(x.id))
@@ -3947,7 +4022,7 @@ async function showUnit(id) {
     ${spr ? `<div class="sec"><h3 class="green">In battle</h3><div class="stage"><img class="spr" id="spr" src="${sImg(id)}" alt=""></div>
       <div class="gifs"><button class="gbtn small" data-gif="1">Save GIF</button><button class="gbtn small dark" data-gif="0">GIF, see-through</button></div></div>` : ""}
     <div class="sec"><h3>Stats</h3>${statTable(u, w)}</div>
-    ${skills.length || roles ? `<div class="sec"><h3 class="blue">Skills</h3>${rvOn ? `<button class="rvbtn" id="rvbtn">${rvLabel}</button>` : ""}${roles ? `<div class="roles">${roles}</div>` : ""}<div id="sklist">${skillList(skills)}</div></div>` : ""}
+    ${skills.length || roles || spRoles ? `<div class="sec"><h3 class="blue">Skills</h3>${rvOn ? `<button class="rvbtn" id="rvbtn">${rvLabel}</button>` : ""}${roles ? `<div class="roles">${roles}</div>` : ""}${spRoles}<div id="sklist">${skillList(skills)}</div></div>` : ""}
     ${spheres || elgOk ? `<div class="sec"><h3 class="purple">Suggested</h3><div class="chipwrap" id="sugsw">${spheres ? `<button class="chip on" data-sw="sph">Spheres</button>` : ""}${elgOk ? `<button class="chip${spheres ? "" : " on"}" data-sw="elg">Elgifs</button>` : ""}</div>
       ${spheres ? `<div id="sugsph">${spheres}</div>` : ""}${elgOk ? `<div id="sugelg"${spheres ? " hidden" : ""}><div class="chipwrap" id="belgtab"><button class="chip on" data-bt="dmg">Damage</button><button class="chip" data-bt="sup">Support</button></div><div id="belglist" class="small dim">Working it out…</div></div>` : ""}</div>` : ""}
     ${sp ? `<div class="sec"><h3>SP Enhancements</h3>${sp}</div>` : ""}
@@ -4432,18 +4507,22 @@ async function showBoss(id) {
       : x.map(([k, v]) => `<span class="bres${v === "100%" ? " all" : ""}">${esc(k[0].toUpperCase() + k.slice(1))} ${esc(v)}</span>`).join(""); };
   const dropChip = ([k, i, amt, pct]) => k === "i" ? `<span class="bdrop" data-item="${i}"><img src="${iImg(i)}" alt="" onerror="this.remove()">${esc(I[i]?.name || `Item ${i}`)}${amt > 1 ? ` ×${amt}` : ""}<em>${pct}%</em></span>`
     : `<span class="bdrop">${k === "z" ? "Zel" : "Karma"} ×${fmt(amt)}<em>${pct}%</em></span>`;
-  const qrow = ([q, st, hp, atk, df, , acts, res, raw = [], cap = []]) => {
+  const qrow = ([q, st, hp, atk, df, , , res, raw = [], cap = []], one) => {
     const drops = []; for (const d of raw) { const o = drops.find(x => x[0] === d[0] && x[1] === d[1] && x[2] === d[2]); if (o) o[3] = +(o[3] + d[3]).toFixed(2); else drops.push([...d]); } const Q = B.q[q] || [], path = (Q[0] || `Quest ${q}`).split(" › "), last = path.pop();
     const meta = [st && Q[3] ? `battle ${st} of ${Q[3]}` : st ? `battle ${st}` : "", Q[1] ? `${Q[1]} energy` : "", Q[4] ? `${fmt(Q[4])} EXP` : "", Q[5] ? `${short(Q[5])} Zel` : "", Q[6] ? `${short(Q[6])} Karma` : ""].filter(Boolean);
     const first = (Q[7] || []).map(([t, nm, amt, tid]) => `<span class="bdrop"${t === "Unit" && UMAP[tid] ? ` data-unit="${tid}"` : I[tid] ? ` data-item="${tid}"` : ""}>${I[tid] ? `<img src="${iImg(tid)}" alt="" onerror="this.remove()">` : ""}${esc(nm)}${amt > 1 ? ` ×${fmt(amt)}` : ""}</span>`);
-    return `<div class="bqc">${Q[2] ? `<img class="qban" src="/thumbs/b/${Q[2]}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div class="bqt">${path.length ? `<span class="dim">${esc(path.join(" › "))} ›</span> ` : ""}<b>${esc(last)}</b></div>
-      ${meta.length ? `<div class="bqm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-      ${A.length > 1 ? `<div class="bst"><div><span>HP</span>${fmt(hp)}</div><div><span>ATK</span>${fmt(atk)}</div><div><span>DEF</span>${fmt(df)}</div></div>` : ""}
-      ${res ? `<div class="brow"><b>Resists</b>${resChips(res)}</div>` : ""}
+    const facts = `${meta.length ? `<p class="dgm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}${first.length ? `<div class="brow"><b>First clear</b>${first.join("")}</div>` : ""}`;
+    return `<div class="place bqr"><div class="dgq"><b>${esc(last)}</b>${facts}</div><div class="dgc">
+      ${A.length > 1 ? `<p class="dgs"><span><em>HP</em> ${fmt(hp)}</span><span><em>ATK</em> ${fmt(atk)}</span><span><em>DEF</em> ${fmt(df)}</span></p>` : ""}
+      ${res && !one ? `<div class="brow"><b>Resists</b>${resChips(res)}</div>` : ""}
       ${drops.length ? `<div class="brow"><b>Chest</b>${drops.map(dropChip).join("")}</div>` : ""}
-      ${cap.length && UMAP[cap[0]] ? `<div class="brow"><b>Capture</b><span class="bdrop" data-unit="${cap[0]}"><img src="${uImg(cap[0])}" alt="" onerror="this.remove()">${esc(UMAP[cap[0]].n)}${cap[1] != null ? `<em>${cap[1]}%</em>` : ""}</span></div>` : ""}
-      ${first.length ? `<div class="brow"><b>First clear</b>${first.join("")}</div>` : ""}</div>`; };
-  const qlist = qs => qs.length <= 3 ? qs.map(qrow).join("") : qs.slice(0, 2).map(qrow).join("") + `<details class="bmore"><summary>${qs.length - 2} more quests</summary>${qs.slice(2).map(qrow).join("")}</details>`;
+      ${cap.length && UMAP[cap[0]] ? `<div class="brow"><b>Capture</b><span class="bdrop" data-unit="${cap[0]}"><img src="${uImg(cap[0])}" alt="" onerror="this.remove()">${esc(UMAP[cap[0]].n)}${cap[1] != null ? `<em>${cap[1]}%</em>` : ""}</span></div>` : ""}</div></div>`; };
+  // its quests dungeon by dungeon, the strongest fight first; what it resists once, when that's the same in all of them
+  const qlist = qs => { const G = byDungeon(qs, x => B.q[x[0]]?.[0] || `Quest ${x[0]}`, 1e9), one = qs.length > 1 && qs[0][7] && qs.every(x => x[7] === qs[0][7]);
+    const box = ([d, L]) => dungeonBox(d, banQuest(d, B.q[L[0][1][0]]?.[2]), [...L.reduce((R, [, x]) => { const h = qrow(x, one); return R.set(h, (R.get(h) || 0) + 1); }, new Map())].map(([h, k]) => k > 1 ? h.replace("</b>", `</b><span class="dgv" title="The game has this quest ${k} times, with the same fight">${k} versions</span>`) : h).join(""));
+    let at = 0, k = 0; while (at < G.length && (k < 2 || qs.length <= 3)) k += G[at++][1].length;
+    const m = qs.length - k;
+    return `<div class="bqs">${one ? `<div class="brow bres1"><b>Resists</b>${resChips(qs[0][7])}</div>` : ""}${G.slice(0, at).map(box).join("")}${m ? `<details class="bmore"><summary>${m} more quest${m > 1 ? "s" : ""}</summary>${G.slice(at).map(box).join("")}</details>` : ""}</div>`; };
   const sets = pats.map(k => [k, A.filter(x => x[5] == k)]), rest = A.filter(x => !P[x[5]]);
   const warn = bossWarn(B, Object.values(P).flat());
   $("page").innerHTML = `<div class="sec bhero"><div class="bhtop">${bossIcon(id, b).replace("<img", '<img class="bhi"')}<div style="min-width:0"><h3 class="purple" style="margin:0">${orb(b[1]).replace("<img", '<img class="sti" style="width:18px;height:18px;vertical-align:-3px"')} ${esc(b[0])}</h3>${
@@ -4539,7 +4618,7 @@ function saveDropSearch() {
 // whole dungeons until there are n places
 function byDungeon(list, pathOf, n) {
   const G = new Map(), out = []; let k = 0;
-  for (const x of list) { const P = pathOf(x).split(/ [›>] /), last = P.pop(), d = P.join(" › ") || last; (G.get(d) || G.set(d, []).get(d)).push([last, x]); }
+  for (const x of list) { const P = pathOf(x).split(/ [›>] /), last = P.pop(); if (P[0] === "New Frontier Gate" && /^Sector\b/.test(P[1])) P.length = 1; const d = P.join(" › ") || last; (G.get(d) || G.set(d, []).get(d)).push([last, x]); }
   for (const g of G) { if (k >= n) break; out.push(g); k += g[1].length; }
   return out;
 }
@@ -7321,7 +7400,7 @@ async function showCompare() {
       ${["Leader Skill", "Extra Skill", "BB", "SBB", "UBB"].map(k => row(k.replace(" Skill", ""), us.map((u, i) => esc(skill(i, k)) || "–"), "tx")).join("")}
       ${W.some(w => w.sp?.length) ? row("SP", W.map(w => w.sp?.length ? w.sp.map(c => `<div class="spcat">${esc(c.cat)}</div>${(c.opts || []).map(o =>  // every SP enhancement it can have
         `<div class="spx"><span class="c">${o.sp || 0}</span>${esc(o.desc)}</div>`).join("")}`).join("") : "–"), "tx") : ""}
-      ${row("Roles", us.map(u => `<div class="roles" style="margin:0">${rolePills(u.id)}${spRolePills(u.id)}</div>`), "tx")}
+      ${row("Roles", us.map(u => `<div class="roles" style="margin:0">${rolePills(u.id)}</div>${spRolePills(u.id)}`), "tx")}
     </div></div>`;
   $("page").querySelectorAll("[data-u]").forEach(b => b.onclick = () => go(`#/unit/${b.dataset.u}`));
   $("page").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { toggleCompare(b.dataset.x); showCompare(); });
@@ -7697,7 +7776,8 @@ async function route() {
   const at = scrollPos[tab] || 0;  // read now: the browser's own (cut off) scroll of Back overwrites it before the next frame
   requestAnimationFrame(() => window.scrollTo(0, at));
 }
-addEventListener("scroll", () => { if (!document.body.classList.contains("sub")) scrollPos[tab] = scrollY; }, { passive: true });
+// not while another page is on its way: its shorter head moves this one a little, and Back would return to that place
+addEventListener("scroll", () => { const t = (location.hash.match(/^#\/(\w+)/) || [])[1]; if (!document.body.classList.contains("sub") && (!t || t === tab)) scrollPos[tab] = scrollY; }, { passive: true });
 // ▲ back to the top of a long list or page: shows while you scroll, then gets out of the way of the text
 let topTimer = 0;
 function onScrollTop() {
@@ -7927,7 +8007,23 @@ window.BFBack = () => {
   const foot = el("footer", "wkfoot", `<p>Data from the game's own files, <a href="https://bfrevive.net" target="_blank" rel="noopener">bfrevive.net</a> and the Brave Frontier Wiki.</p><p>BF Companion is fan-made: not affiliated with gumi or the BF Revive team.</p>`);
   const up = el("button", "wktop"); up.hidden = true; up.title = "Back to top"; up.setAttribute("aria-label", "Back to top"); up.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   addEventListener("scroll", () => { up.hidden = scrollY < 300; }, { passive: true });
-  main.prepend(head); main.before(left); main.after(right, foot); $("cmpbar").after(up);
+  main.prepend(head); main.after(right, foot); $("cmpbar").after(up);
+
+  // the left column follows on a PC (the user, 1 Jan 2027). It's taller than most windows, so it goes along with the page
+  // until its end is in view and stays there; scrolling back brings its start, which stays under the bar. The browser does
+  // both (sticky, from its end or its start): the script only acts when the scrolling turns round, so nothing shakes
+  const col = el("div", "wkcol", `<i></i><div></div>`), [gap, fol] = col.children, wide = matchMedia("(min-width: 1340px)"), BAR = 61; fol.append(left); main.before(col);
+  const sides = () => wide.matches ? main.after(right) : fol.append(right); sides(); wide.addEventListener("change", sides);  // with less room the right column is under the left one
+  let lastY = scrollY, down = null;
+  const follow = again => {
+    const y = scrollY, d = y === lastY ? down ?? true : y > lastY; lastY = y; if (d === down && !again) return;
+    down = d; if (!fol.offsetHeight) return;  // no column: a phone, where the menu opens on its own
+    const H = fol.offsetHeight, room = innerHeight - H - 12, at = fol.getBoundingClientRect().top - col.getBoundingClientRect().top, fits = room >= BAR;
+    gap.style.height = `${fits ? 0 : Math.max(0, Math.min(at, col.offsetHeight - H))}px`;
+    fol.style.top = fits ? `${BAR}px` : d ? `${room}px` : "auto"; fol.style.bottom = fits || d ? "auto" : `${innerHeight - BAR - H}px`;
+  };
+  addEventListener("scroll", () => follow(), { passive: true }); addEventListener("resize", () => follow(true));
+  new ResizeObserver(() => { col.style.height = `${fol.offsetHeight}px`; follow(true); }).observe(fol); new ResizeObserver(() => follow(true)).observe(col);
 
   // what changes with the page: the marks in the menus, the buttons, the categories, what was looked at last
   const around = () => {
@@ -8041,13 +8137,19 @@ window.BFBack = () => {
   };
 
   // ---------------- a unit's skills: name | type, hits, BC, multiplier over what it does ----------------
+  // a BB/SBB/UBB as a list (skfx.json, skill_fx.py): who gets it on the left, then each effect with its icon, strength and turns
+  let SKFX = null, SK_CUR = null; const WHO = ["All enemies", "One enemy", "Random enemies", "All allies", "One ally", "This unit", "Enemies in PvP"];
+  window.loadSkFx = async id => { if (!SKFX) { const x = await load("skfx"); if (x?.u && x?.t) SKFX = x; else delete DB.skfx; } SK_CUR = SKFX?.u[id] && FXI ? { el: UMAP[id]?.e, k: SKFX.u[id] } : null; };
+  const fxList = L => { const G = new Map(); [...L].sort((a, b) => (a[4] !== undefined) - (b[4] !== undefined)).forEach(x => { const k = x[0] + "|" + (x[4] ?? ""); (G.get(k) || G.set(k, []).get(k)).push(x); });
+    const ic = c => c < 0 ? `<img src="/static/orb_${SK_CUR.el}.png" alt="">` : `<i title="${esc(FXI.i[c][1] || FXI.i[c][0])}" style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>`, turns = n => n >= 99 ? "until used" : n ? `${n} turn${n > 1 ? "s" : ""}` : "";
+    return `<div class="qt sfx">${[...G.values()].map(l => `<div class="qd"><div class="qdh"><div><b>${WHO[l[0][0]]}</b>${l[0][4] === undefined ? "" : `<small>${esc(SKFX.t[l[0][4]])}</small>`}</div></div><ul class="qdr">${l.map(([, t, n, i]) => `<li><span class="sfi">${i.map(ic).join("") || "<u></u>"}</span><span class="qn">${hl(SKFX.t[t])}</span>${n ? `<span class="sfd">${turns(n)}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>`; };
   const skRow = (s, at = "") => {
-    const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", UBB: "ubb", SBB: "sbb" }[s.kind] || "", pid = s.partner && unitIdByName(s.partner), mod = fullMod(s);
+    const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", UBB: "ubb", SBB: "sbb", BB: "bb" }[s.kind] || "", fx = SK_CUR?.k[s.kind], pid = s.partner && unitIdByName(s.partner), mod = fullMod(s);
     const facts = [s.type, s.hits, s.kind === "Dual BB" ? "" : s.bc, mod ? `${fmt(mod)}%` : ""], has = facts.some(Boolean);
     const name = `<td class="skn"${has ? ` rowspan="2"` : ""}><span class="tag ${cls}">${s.kind}</span><span class="nm">${esc(s.name)}</span>${s.partner ? `<a class="dbbp" href="${pid ? `#/unit/${pid}` : "#"}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span>with <b>${esc(s.partner)}</b></span></a>` : ""}</td>`;
-    const dur = d => /^9{3,}\s*turns?$/i.test(d.trim()), text = `<td colspan="4" class="skt"><p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${fxChips(FX_CUR?.[s.kind])}${
-      s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, a, r, u]) => `<span class="pill ${rvBetter([l, a, r]) ? "up" : "down"}">${esc(l)} ${a}${u} → ${r}${u}</span>`).join("")}</div>` : ""}${s.item ? `<p><b>Needs:</b> ${esc(s.item)}</p>` : ""}${
-      s.fx?.length ? `<details><summary>Numbers</summary><ul>${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? ` <span class="dim">(${[e.d && esc(dur(e.d) ? /\bko\b/i.test(e.p) ? "until used" : "whole battle" : e.d), e.t && esc(e.t)].filter(Boolean).join(", ")})</span>` : ""}</li>`).join("")}</ul></details>`
+    const dur = d => /^9{3,}\s*turns?$/i.test(d.trim()), text = `<td colspan="4" class="skt"><p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${fx ? fxList(fx) : fxChips(FX_CUR?.[s.kind])}${
+      s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, a, r, u]) => `<span class="pill ${rvBetter([l, a, r]) ? "up" : "down"}">${esc(l)} ${a}${u} → ${r}${u}</span>`).join("")}</div>` : ""}${s.item && !fx?.some(x => /\bwith /.test(SKFX.t[x[4]] || "")) ? `<p><b>Needs:</b> ${esc(s.item)}</p>` : ""}${
+      fx ? "" : s.fx?.length ? `<details><summary>Numbers</summary><ul>${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? ` <span class="dim">(${[e.d && esc(dur(e.d) ? /\bko\b/i.test(e.p) ? "until used" : "whole battle" : e.d), e.t && esc(e.t)].filter(Boolean).join(", ")})</span>` : ""}</li>`).join("")}</ul></details>`
         : s.note ? `<details><summary>Numbers</summary><ul>${String(s.note).split(/\n+/).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</td>`;
     return has ? `<tr class="ska"${at}>${name}${facts.map(v => `<td>${v ? esc(String(v)) : "–"}</td>`).join("")}</tr><tr class="skb"${at}>${text}</tr>` : `<tr class="skb"${at}>${name}${text}</tr>`;
   };
@@ -8100,7 +8202,8 @@ window.BFBack = () => {
     const how = secs["How to get"], ways = how && !/Not (?:given directly|in Revived)/.test(how.textContent) ? [...new Set(qa(".gtag", how).map(x => x.textContent))] : [];
     info.row("Obtain", how ? (ways.join(", ") || (/evolve it/.test(how.textContent) ? "Evolution" : /first clear reward|a reward in/.test(how.textContent) ? "Reward" : "Not in Revived now")) : "");
     if (gate) { gate.className = "ulink"; info.row("Featured", gate); }
-    const roles = secs.Skills && qs(".roles", secs.Skills); if (roles) info.row("Roles", roles);
+    const roles = secs.Skills && qs(".roles:not(.spr)", secs.Skills); if (roles) info.row("Roles", roles);
+    for (const r of secs.Skills?.querySelectorAll(".roles.spr") || []) { const t = r.previousElementSibling; info.row(t.textContent, r); t.remove(); }  // what its SP adds to them
     if (secs.Stats) { const st = el("div"); st.append(...qa("table, p", secs.Stats)); two.B.add("Stats Data", st); secs.Stats.remove(); }
     const B = secs["In battle"]; if (B) {  // the sprite stands on the page itself
       const spr = $("spr"), box = el("div", "wkspr"); const gifs = qs(".gifs", B), [field, clear] = qa(".gbtn", gifs); clear.textContent = "Save GIF"; field.textContent = "GIF on the battlefield"; field.classList.add("dark"); clear.classList.remove("dark"); gifs.prepend(clear); box.append(spr, gifs); B.remove();
