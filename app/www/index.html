@@ -390,8 +390,30 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .gtag.drops, .gtag.capture { background: linear-gradient(#7ad67a, #2a8f3a); } .gtag.summon, .gtag.gift { background: linear-gradient(#ff9ad5, #b0306f); } .gtag.eventshop { background: linear-gradient(#d7a6ff, #7a3fc4); } .gtag.frontier { background: linear-gradient(#7fd3ff, #1f6fb0); } .gtag.dailytasks { background: linear-gradient(#8ff0c0, #1f9a6a); }
 .grates { margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,.25); } .grates div { display: flex; gap: 6px; align-items: baseline; } .grates div span { flex: 1; } .gtag.arena { background: linear-gradient(#ff8a7a, #b8322e); }
 .glink { cursor: pointer; } .glink b::after { content: " ›"; color: var(--gold); }
-.gate { display: flex; align-items: center; gap: 8px; padding: 9px 4px; border-top: 1px solid rgba(255,255,255,.07); cursor: pointer; } .gate b { flex: 1; font-weight: normal; }
-.gate .n { font-size: 11px; color: var(--dim); white-space: nowrap; }
+/* the Quests tab in pictures: banners for events and dungeons, faces for the summon gates */
+.pix { container-type: inline-size; } .pix h4 { margin: 14px 0 7px; font-size: 14px; color: var(--gold); } .pix > h3 + h4 { margin-top: 2px; }
+.evs, .vxs, .gcs, .cwg { display: grid; gap: 8px; } .evs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.vxs { grid-template-columns: minmax(0, 1fr); } .gcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.evc, .vxc, .gate, .gt { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 0 8px 8px; border: 1px solid rgba(255,255,255,.1); border-radius: 9px; background: rgba(0,0,0,.28); color: inherit; text-align: center; text-decoration: none; overflow: hidden; }
+.evc[data-q], .vxc[data-q], .gate, .gt[data-q], .gt[data-gate] { cursor: pointer; } .gate, .gt { padding-top: 7px; }
+.evc p, .vxc p { margin: 0; } .evc b, .vxc b, .gate b, .gt b { font-weight: normal; line-height: 1.2; } .evc .small { color: var(--dim); }
+.ct { align-self: stretch; margin: 0 -8px 2px !important; padding: 4px 8px; background: rgba(255,255,255,.08); font-size: 12px; text-align: center; } .ct em { margin-left: 7px; color: var(--gold); font-style: normal; }
+.evc.on, .vxc.on { border-color: var(--gold); } .on > .ct { background: rgba(255,200,60,.2); }
+.gban { display: block; width: 100%; max-width: 400px; height: auto; aspect-ratio: 480 / 168; object-fit: contain; }
+.gf { display: flex; justify-content: center; gap: 3px; width: 100%; } .gf img { display: block; flex: 0 1 50px; min-width: 0; width: 50px; height: auto; aspect-ratio: 1; object-fit: contain; }
+.gcs .gf img:nth-child(n+4) { display: none; }
+.vxt { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; } .vxt > span:not(.gf) { font-size: 12px; color: var(--dim); }
+.cwk { display: grid; gap: 6px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,.07); } .cwk .d { display: flex; gap: 8px; align-items: baseline; } .cwk .d b { font-weight: normal; color: var(--gold); } .cwk .d span { font-size: 12px; color: var(--dim); }
+.cwg { grid-template-columns: minmax(0, 1fr); } .gshut { margin-top: 12px; } .gshut > summary { margin-bottom: 8px; cursor: pointer; } .cpic { width: 20px; height: 20px; margin: -3px 5px -3px -2px; object-fit: contain; vertical-align: middle; }
+@container (max-width: 519.9px) {
+  .vxc { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 4px 9px; } .vxc .ct { grid-column: 1 / -1; } .vxt:first-of-type:nth-child(2) { grid-column: 1 / -1; }
+  .gt { flex-direction: row; gap: 9px; padding: 5px 8px; text-align: left; } .gt b { flex: 1; min-width: 0; } .gt .gf { flex: none; justify-content: flex-start; width: 187px; } .gt .gf img { flex: none; width: 35px; } .vxt .gf img { flex-basis: 36px; } .gt .gban { width: 180px; }
+}
+@container (min-width: 520px) {
+  .vxs { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); } .gcs { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); } .gcs .gf img:nth-child(n+4) { display: block; }
+  .cwk { grid-template-columns: 104px minmax(0, 1fr); gap: 10px; } .cwk .d { flex-direction: column; gap: 2px; } .cwg { grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); } .gt .gban { max-width: 190px; } .vxt .gf img { flex-basis: 36px; } .gt .gf img { flex-basis: 41px; }
+}
+.gate .n { font-size: 11px; color: var(--dim); }
 .ulink { color: var(--accent); text-decoration: underline; cursor: pointer; }
 .tierlink, .boxlink { float: right; background: none; border: 0; padding: 0 0 0 10px; font: inherit; text-shadow: inherit; } #uedit.on { color: #9ff09f; text-decoration: none; } .gu, .lu, .tier .eu { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .tier { display: flex; gap: 8px; margin: 10px 12px; border: 1px solid var(--gold3); border-radius: 10px; background: rgba(11,10,20,.6); overflow: hidden; }
@@ -419,8 +441,7 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .chance { font-size: 10.5px; padding: 0 7px; border-radius: 999px; line-height: 17px; background: linear-gradient(#7ad67a, #2a8f3a); font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); }
 .rot { font-size: 10px; padding: 0 6px; border-radius: 999px; line-height: 16px; margin-left: 4px; white-space: nowrap; vertical-align: 1px; cursor: help; background: linear-gradient(#7fd3ff, #2a6fb8); color: #fff; font-family: Rodin, Arial, sans-serif; font-weight: normal; text-shadow: var(--ol); }
 .rot.wk { background: linear-gradient(#8fe27a, #2f8a36); }  /* on now: this week's featured event, a Vortex dungeon open today */
-.gate .when { display: block; font-size: 11px; color: var(--dim); margin-top: 1px; } .gate.shut b { opacity: .6; }
-.wkday { display: flex; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(255,255,255,.07); font-size: 13px; } .wkday .d { flex: none; width: 92px; color: var(--dim); } .wkday.today .d { color: var(--gold); }
+.gate .when { font-size: 11px; color: var(--gold); } .gate.shut .when { color: var(--dim); }
 .wkq { cursor: pointer; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 2px; }
 /* on a computer, the explanation shows while the pointer is on the tag */
 @media (hover: hover) and (pointer: fine) { .rot { position: relative; } .rot:hover::after { content: attr(data-tip); position: absolute; left: 0; top: calc(100% + 4px); z-index: 20; width: 260px; white-space: normal; padding: 6px 8px; border-radius: 6px; border: 1px solid #7fd3ff; background: #0d1830; color: #e8f4ff; font-size: 12px; line-height: 1.35; text-shadow: none; font-family: Arial, sans-serif; } }
@@ -686,7 +707,7 @@ body.boxedit .totop { bottom: calc(var(--navh) + 78px); } body.boxedit .toast { 
 .hero .art.zoom { cursor: zoom-in; }
 @media (hover: hover) {
   .gu > img:first-child { transition: transform .12s; } .gu:hover > img:first-child { transform: translateY(-2px); }
-  .lu:hover, .item:hover { border-color: var(--gold); } .gate:hover { background: rgba(255,255,255,.05); }
+  .lu:hover, .item:hover { border-color: var(--gold); } .gate:hover, .gt:hover, .evc[data-q]:hover, .vxc[data-q]:hover { border-color: var(--gold); }
   .gbtn:hover:not(:disabled), .chip:hover, .jump button:hover { filter: brightness(1.15); }
 }
 /* on a PC screen (1000 px and wider) the app is laid out like a web app: the header runs across the top, the game's
@@ -961,7 +982,6 @@ details > summary { font-weight: 600; font-family: var(--sans); }
 .gtag.dailytasks { background: linear-gradient(#12834b, #1b855b); color: #fff; }
 .grates { background: rgba(40,80,140,0.025); }
 .gtag.arena { background: linear-gradient(#e51c00, #b8322e); color: #fff; }
-.gate { border-top: 1px solid rgba(0,20,60,0.08); }
 #uedit.on { color: #137713; }
 .tier { background: rgba(40,80,140,0.06); }
 .tier .tl { font: 600 24px var(--sans); color: #202122; }
@@ -976,7 +996,6 @@ details > summary { font-weight: 600; font-family: var(--sans); }
 .chance { background: linear-gradient(#298429, #278335); font-weight: 600; font-family: var(--sans); color: #fff; }
 .rot { background: linear-gradient(#0078b7, #2a6fb8); font-weight: 600; font-family: var(--sans); }
 .rot.wk { background: linear-gradient(#31831d, #2c8233); color: #fff; }
-.wkday { border-top: 1px solid rgba(0,20,60,0.08); }
 @media (hover: hover) and (pointer: fine) {
 .rot:hover::after { background: #f8f9fa; color: #202122; }
 }
@@ -1093,7 +1112,6 @@ details > summary { font-weight: 600; font-family: var(--sans); }
 .lsl { color: #137713; }
 .lsl b { font-weight: 600; font-family: var(--sans); }
 @media (hover: hover) {
-.gate:hover { background: rgba(40,80,140,0.03); }
 }
 @media (min-width: 1000px) {
 .tpanes > .tmore { box-shadow: none; }
@@ -1679,20 +1697,18 @@ html.wk #v-drops > .sec:first-child > img { display: none; }
 html.wk #v-drops .qwrap { max-width: 360px; margin: 0 auto; }
 html.wk #dq { height: 36px; padding-left: 30px; background: #fff no-repeat 8px center / 15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2372777d' stroke-width='2.6'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m12.6 12.6 6 6'/%3E%3C/svg%3E"); }
 html.wk #dres .chip.on { background: #f8f9fa; }
-html.wk .gate { gap: 10px; padding: 6px 9px; border: 1px solid #aaa; border-top: 0; background: #fff; font-size: 12.92px; }
-html.wk h3 + .gate { border-top: 1px solid #aaa; }
-html.wk .gate:nth-of-type(odd) { background: #f3f3f3; }
-html.wk .gate b { color: #36c; font-weight: 400; }
-html.wk .gate:hover b { text-decoration: underline; }
-html.wk .gate .when { color: #54595d; font-size: 12.3px; }
-html.wk .gate .n { font-size: 12.55px; color: #54595d; }
-html.wk .gate.shut b { opacity: 1; color: #54595d; }
-html.wk .wkday { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 0; padding: 0; border: 1px solid #aaa; border-top: 0; background: #fff; font-size: 12.55px; }
-html.wk p + .wkday, html.wk h3 + .wkday { border-top: 1px solid #aaa; }
-html.wk .wkday .d { width: auto; padding: 5px 7px; border-right: 2px solid #626262; background: #e7e7e7; color: #000; font-weight: 700; text-align: right; }
-html.wk .wkday > span:last-child { padding: 5px 9px; }
-html.wk .wkday.today .d { background: #ffd441; color: #000; }
-html.wk .wkday + p { margin-top: 6px; }
+html.wk .pix h4 { margin: 18px 0 8px; font: 400 18.8px/24px var(--serif, "Linux Libertine", Georgia, Times, serif); color: #000; }
+html.wk .evs, html.wk .vxs, html.wk .gcs, html.wk .cwg { gap: 8px; }
+html.wk .evc, html.wk .vxc, html.wk .gate, html.wk .gt { gap: 5px; border: 1px solid #a2a9b1; border-radius: 0; background: #fff; color: #202122; font-size: 12.92px; line-height: 18px; }
+html.wk .ct { padding: 4px 8px; border-bottom: 1px solid #a2a9b1; background: #e7e7e7; color: #000; font-size: 12.55px; font-weight: 700; }
+html.wk .ct em { color: #54595d; font-weight: 400; } html.wk .evc.on, html.wk .vxc.on { border-color: #a2a9b1; } html.wk .on > .ct { background: #ffd441; } html.wk .on > .ct em { color: #000; }
+html.wk .evc b, html.wk .vxc b, html.wk .gate b, html.wk .gt b { color: #36c; font-weight: 700; line-height: 18px; } html.wk .evc b { font-size: 15px; } html.wk .gt b { font-weight: 400; }
+html.wk .evc[data-q]:hover b, html.wk .vxc[data-q]:hover b, html.wk .gate:hover b, html.wk .gt:hover b { text-decoration: underline; } html.wk a.gate:hover, html.wk a.gt:hover { text-decoration: none; background: #fff; }
+html.wk .evc .small, html.wk .vxt > span:not(.gf), html.wk .gate .when, html.wk .gate .n { color: #54595d; font-size: 12.3px; line-height: 17px; }
+html.wk .cwk { gap: 0; padding: 0; border: 1px solid #aaa; border-top: 0; background: #fff; } html.wk h3 + .cwk { border-top: 1px solid #aaa; }
+html.wk .cwk .d { padding: 6px 8px; background: #e7e7e7; color: #000; font-size: 12.55px; } html.wk .cwk .d b { color: #000; font-weight: 700; } html.wk .cwk .d span { color: #54595d; }
+html.wk .cwg { padding: 8px; } html.wk .cwk + p { margin-top: 6px; } html.wk .gshut > summary { color: #36c; font-size: 13.5px; }
+@container (min-width: 520px) { html.wk .cwk { grid-template-columns: 112px minmax(0, 1fr); } html.wk .cwk .d { align-items: flex-end; border-right: 2px solid #626262; text-align: right; } }
 html.wk .need { gap: 0; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); padding: 1px 0 0 1px; }
 html.wk .ni { margin: -1px 0 0 -1px; border: 1px solid #aaa; border-radius: 0; background: #fff; font-size: 12.55px; }
 html.wk .ni b, html.wk .ni small { color: #000; font: 700 12.55px/18px var(--sans); text-shadow: none; }
@@ -1901,7 +1917,6 @@ html.wk .get > li { grid-template-columns: 92px minmax(0, 1fr); }
 html.wk .tier .tl { width: 46px; }
 html.wk .tier .eu { width: 72px; }
 html.wk .tier .eu img { width: 62px; height: 62px; }
-html.wk .wkday { grid-template-columns: 104px minmax(0, 1fr); }
 html.wk .grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
 html.wk .gu > img:first-child { width: 72px; height: 72px; }
 html.wk .gu .cpyw { height: 72px; }
@@ -3677,37 +3692,75 @@ async function showGate(g) {
   draw();
   window.scrollTo(0, 0);
 }
-const gatesHtml = S => { const n = {}; for (const s of Object.values(S.u || {})) for (const [g] of s.g || []) n[g] = (n[g] || 0) + 1;
-  // this week's featured gates first, then the ones always open, then the rotating ones by the day they're back
-  const gates = Object.entries(S.g || {}).filter(([g]) => n[g]).map(([g, G]) => [g, G, gateState(G)])
-    .sort((a, b) => b[2].feat - a[2].feat || b[2].open - a[2].open || (a[1][5] || 9e12) - (b[1][5] || 9e12));
-  return gates.length ? `<div class="sec"><h3 class="purple">Summon gates</h3>${gates.map(([g, [t], st]) => `<div class="gate${st.open ? "" : " shut"}" data-gate="${g}"><b>${esc(t)}<span class="when">${
-    [st.price, st.text].filter(Boolean).join(" · ")}</span></b>${st.feat ? `<span class="boss">This week</span>` : ""}<span class="n">${n[g]} units ›</span></div>`).join("")}</div>` : ""; };
+// the Quests tab shows pictures (the user, 1 Jan 2027: "all text is hard"): an event's or dungeon's own banner from the game,
+// found by its name alone, and for a summon gate the faces of the units that tell it apart
+const banNamed = n => BAN[n] || BAN[Object.keys(BAN).filter(k => k.endsWith(" › " + n)).sort((a, b) => a.length - b.length)[0]] || "";
+const banPic = n => { const b = banNamed(n), small = `/thumbs/b/${b}.webp`;
+  return b ? `<img class="gban" src="${HD ? `/thumbs/bhd/${b}.webp` : small}" alt="" onerror="${HD ? `this.onerror=()=>this.remove();this.src='${small}'` : "this.remove()"}">` : ""; };
+const faces = us => us.length ? `<span class="gf">${us.map(u => `<img src="${uImg(u.id)}" alt="" title="${esc(u.n)}" loading="lazy" onerror="this.remove()">`).join("")}</span>` : "";
+// a gate's units [unit, % per pull, how many gates have it]; its faces: first those in three gates or fewer, then the rarest
+function gateUnits(S, g) {
+  if (!S.by) { S.by = {}; for (const [id, x] of Object.entries(S.u || {})) if (UMAP[id]) for (const [k, p] of x.g || []) (S.by[k] ||= []).push([UMAP[id], p, x.g.length]); }
+  return S.by[g] || [];
+}
+function gateFaces(S, g, n = 5) {
+  const seen = new Set();
+  return [...gateUnits(S, g)].sort((a, b) => (a[2] > 3) - (b[2] > 3) || b[0].r - a[0].r || b[1] - a[1] || a[2] - b[2] || a[0].n.localeCompare(b[0].n))
+    .filter(([u]) => !seen.has(u.n) && seen.add(u.n)).slice(0, n).map(x => x[0]);
+}
+const gateName = n => n.replace(/^Collab Summon: /, "");
+const gateCard = (S, g) => { const G = S.g[g], st = gateState(G), n = gateUnits(S, g).length;
+  return `<a class="gate${st.open ? "" : " shut"}" data-gate="${g}" href="#/gate/${g}"><b>${esc(gateName(G[0]))}</b>${faces(gateFaces(S, g))}<span class="n">${[st.price, `${n} unit${n === 1 ? "" : "s"}`].filter(Boolean).join(" · ")}</span>${st.open && !st.feat ? "" : `<span class="when">${st.text.replace(/^Featured until/, "Until")}</span>`}</a>`; };
+// this week's featured gates, the ones always open, then the rotating ones by the day they're back
+const gateSets = S => { const all = Object.entries(S.g || {}).filter(([g]) => gateUnits(S, g).length).map(([g, G]) => [g, gateState(G), G[5] || 9e12]).sort((a, b) => a[2] - b[2]);
+  return { feat: all.filter(x => x[1].feat).map(x => x[0]), open: all.filter(x => x[1].open && !x[1].feat).map(x => x[0]), shut: all.filter(x => !x[1].open).map(x => x[0]) }; };
+const cards = (S, gs) => `<div class="gcs">${gs.map(g => gateCard(S, g)).join("")}</div>`;
+const gatesHtml = S => { const { feat, open, shut } = gateSets(S), top = feat.length && !weekNow();  // the featured ones are in This week in Revived
+  return feat.length + open.length + shut.length ? `<div class="sec pix" id="gatesec"><h3 class="purple">Summon gates</h3>${top ? `<h4>Featured this week</h4>${cards(S, feat)}` : ""}${
+    open.length ? `<h4>Always open</h4>${cards(S, open)}` : ""}${shut.length ? `<details class="gshut"><summary>Not open now: ${shut.length} gates</summary>${cards(S, shut)}</details>` : ""}</div>` : ""; };
+const inTime = (t, now = nowS()) => { const h = Math.max(1, Math.ceil((t - now) / 3600)), d = Math.ceil(h / 24);
+  return h <= 24 ? `${h} hour${h === 1 ? "" : "s"}` : d < 14 ? `${d} days` : `${Math.round(d / 7)} weeks`; };
 // the week in Revived, on the Quests tab: its featured event and the next, the Vortex dungeons by day (week.json)
 let DRP = null, WK_PATHS = null;  // the drop finder's data once it's loaded, and every path its search looks through
-function weekHtml() {
+// what a Vortex dungeon is for, in the words of its banner in the game
+const VX_FOR = { "Gathering of Souls": "Karma", "Souls Training Ground": "EXP and Karma", "Faerie Paradise": "Evolution units", "Garden of God": "Totems for evolution", "Cave of Greed": "Treasure chests, some are traps",
+  "Golden Slumberland": "Zel", "Remains of Eternity": "Hordes of monsters to catch" };
+// where units can be captured: [quest path in small letters, path, unit id, [chance per run, its text]]
+const whereOf = S => { if (!S.where) { S.where = []; for (const [id, s] of Object.entries(S.u || {})) for (const [m, cap, appear, n] of s.c || []) if (UMAP[id]) { const p = srcQuest(S, m);
+  S.where.push([p.toLowerCase(), p, id, [appear * (1 - (1 - cap / 100) ** n), runChance(cap, n, appear)]]); } } return S.where; };
+function caughtIn(S, place, n = 5) {  // the units that join you in a dungeon: the rarest first, then the easiest to get
+  const best = new Map(), low = place.toLowerCase();
+  for (const [l, , id, [c]] of whereOf(S)) if (l.includes(low) && !(best.get(id) >= c)) best.set(id, c);
+  return [...best].sort((a, b) => UMAP[b[0]].r - UMAP[a[0]].r || b[1] - a[1]).slice(0, n).map(([id]) => UMAP[id]);
+}
+function weekHtml(S) {
   const W = weekNow(); if (!W) return "";
-  // a name is a search link when the Quests search finds it: a place with drops, or one where a unit can be captured
-  if (!WK_PATHS && DRP?.paths && USRC?.u) WK_PATHS = [...DRP.paths, ...Object.values(USRC.u).flatMap(s => (s.c || []).map(([m]) => srcQuest(USRC, m)))].map(x => x.toLowerCase());
-  const known = n => (WK_PATHS || []).some(x => x.includes(n.toLowerCase())), q = n => known(n) ? `<span class="wkq" data-q="${esc(n)}">${esc(n)}</span>` : esc(n);
-  const days = W.vortex.map((l, d) => l.length ? `<div class="wkday${d === W.today ? " today" : ""}"><span class="d">${DAYS[d]}${d === W.today ? " · today" : ""}</span><span>${l.map(q).join(", ")}</span></div>` : "").join("");
-  return `<div class="sec" id="wksec"><h3 class="green">This week in Revived</h3>${
-    W.event ? `<p class="small" style="margin:0"><b>Featured event: ${q(W.event)}</b> until ${dayFmt(W.ends)}. Its missions pay event tokens and its Bazaar is open.${W.next ? ` Next week: ${q(W.next)}.` : ""}</p>`
+  // a name is a search link when the Quests search finds it: a place with drops or captures, or a quest area with a banner
+  if (!WK_PATHS && DRP?.paths && S.u) WK_PATHS = [...DRP.paths, ...whereOf(S).map(x => x[1])].map(x => x.toLowerCase());
+  const known = n => !!banNamed(n) || (WK_PATHS || []).some(x => x.includes(n.toLowerCase())), to = n => known(n) ? ` data-q="${esc(n)}" role="link" tabindex="0"` : "", name = n => `<b${known(n) ? ` class="wkq"` : ""}>${esc(n)}</b>`;
+  const ev = (n, top, when, text, on) => `<div class="evc${on ? " on" : ""}"${to(n)}><p class="ct">${top}<em>${when}</em></p>${banPic(n)}${name(n)}<p class="small">${text}</p></div>`;
+  const vx = (n, d) => { const now = d === W.today, t = nowS(), at = WK.monday ? WK.monday + Math.floor((t - WK.monday) / 86400 - W.today + d + (d < W.today ? 7 : 0)) * 86400 : 0;  // the start of its day, now or next
+    return `<div class="vxc${now ? " on" : ""}"${to(n)}><p class="ct">${d < 0 ? "Every day" : `${DAYS[d]}${now ? `<em>open now${at ? `, ${inTime(at + 86400)} left` : ""}</em>` : at ? `<em>opens in ${inTime(at)}</em>` : ""}`}</p>${banPic(n)}<div class="vxt">${name(n)}${VX_FOR[n] ? `<span>${VX_FOR[n]}</span>` : ""}${faces(caughtIn(S, n))}</div></div>`; };
+  const days = W.vortex.map((l, d) => [l, d]).filter(x => x[0].length).sort((a, b) => (a[1] - W.today + 7) % 7 - (b[1] - W.today + 7) % 7).map(([l, d]) => [d === W.today, l.map(n => vx(n, d)).join("")]);
+  const { feat } = gateSets(S), monday = new Date((WK.monday || 0) * 1000).toLocaleDateString("en-GB", { weekday: "long" });
+  return `<div class="sec pix" id="wksec"><h3 class="green">This week in Revived</h3>${
+    W.event ? `<div class="evs">${ev(W.event, "Featured event", `${inTime(W.ends)} left`, `Until ${dayFmt(W.ends)}. Its missions pay event tokens and its Bazaar is open.`, true)}${W.next ? ev(W.next, "Next week", `in ${inTime(W.ends)}`, `From ${dayFmt(W.ends)}.`) : ""}</div>`
       : `<p class="small dim" style="margin:0">${W.stale ? "This week's featured event isn't in this version's data: update the app, or check the game." : "No featured event this week."}</p>`}
-    ${W.daily.length ? `<div class="wkday" style="margin-top:8px"><span class="d">Every day</span><span>${W.daily.map(q).join(", ")}</span></div>` : ""}${days}
-    <p class="small dim" style="margin:6px 0 0">Vortex dungeons, from Revived's game server.${W.dayStart ? ` A day in the game starts at ${W.dayStart} your time.` : ""} Featured summon gates are below.</p></div>`;
+    ${feat.length ? `<h4 id="featgates">Featured summon gates</h4>${cards(S, feat)}` : ""}
+    ${W.daily.length || days.length ? `<h4>Vortex dungeons</h4><div class="vxs">${days.filter(x => x[0]).map(x => x[1]).join("")}${W.daily.map(n => vx(n, -1)).join("")}${days.filter(x => !x[0]).map(x => x[1]).join("")}</div>` : ""}
+    <p class="small dim" style="margin:6px 0 0">From Revived's game server.${W.dayStart ? ` A day in the game starts at ${W.dayStart} your time${monday === "Monday" ? "" : `: its Monday begins on ${monday}`}.` : ""} The faces under a dungeon are units you can catch there.</p></div>`;
 }
 
 // the weeks ahead, on the Quests tab: each rotating gate's next featured week (usrc.json "g"), next week's event too
 function comingHtml(S) {
   const now = nowS(), W = weekNow(), by = new Map(), at = t => by.get(t) || by.set(t, []).get(t);
-  for (const [g, G] of Object.entries(S.g || {})) { const [t, f = 0, , , , next = 0] = G; if (f & 2 && next > now) at(next).push([g, t]); }
+  for (const [g, G] of Object.entries(S.g || {})) { const [, f = 0, , , , next = 0] = G; if (f & 2 && next > now && gateUnits(S, g).length) at(next).push(g); }
   const ev = W && W.next && W.ends > now ? W.ends : 0; if (ev) at(ev);
   const weeks = [...by].sort((a, b) => a[0] - b[0]).slice(0, 8);
   if (!weeks.length) return "";
-  const short = n => n.replace(/^Collab Summon: /, "");
-  return `<div class="sec" id="comingsec"><h3 class="purple">Coming up</h3>${weeks.map(([t, gs]) => `<div class="wkday"><span class="d">${dayFmt(t)}</span><span>${
-    t === ev ? `<b>Event: ${esc(W.next)}</b>${gs.length ? "<br>" : ""}` : ""}${gs.map(([g, n]) => `<span class="wkq" data-gate="${g}">${esc(short(n))}</span>`).join(", ")}</span></div>`).join("")}
+  return `<div class="sec pix" id="comingsec"><h3 class="purple">Coming up</h3>${weeks.map(([t, gs]) => `<div class="cwk"><div class="d"><b>${dayFmt(t)}</b><span>in ${inTime(t)}</span></div><div class="cwg">${
+    t === ev ? `<div class="gt cwe"${banNamed(W.next) ? ` data-q="${esc(W.next)}" role="link" tabindex="0"` : ""}><b>Event: ${esc(W.next)}</b>${banPic(W.next)}</div>` : ""}${
+    gs.map(g => `<a class="gt" data-gate="${g}" href="#/gate/${g}"><b>${esc(gateName(S.g[g][0]))}</b>${faces(gateFaces(S, g))}</a>`).join("")}</div></div>`).join("")}
     <p class="small dim" style="margin:6px 0 0">The week each rotating summon gate is featured next, from Revived's game server. Tap a gate for its units. The game can still change it.</p></div>`;
 }
 // an evolution material's unit id: the data gives an id ("10130") or a name ("Fire Mecha God")
@@ -4451,10 +4504,10 @@ async function showItem(id) {
 const DROP_EXAMPLES = ["Blue Claw", "Kagan Desert", "Excelsior Lead", "Holy Blade", "Mistral"];
 let dropRecent = store.get("bf.dq", []);
 function dropChips() {
-  const chips = (title, list) => list.length ? `<div class="sec"><h3 class="blue">${title}</h3><div class="chipwrap">${list.map(t => `<button class="chip on" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>` : "";
-  $("dres").innerHTML = chips("Recent searches", dropRecent) + chips("Try", DROP_EXAMPLES.filter(t => !dropRecent.includes(t))) + weekHtml() + comingHtml(USRC || {}) + gatesHtml(USRC || {});
-  $("dres").querySelectorAll("[data-gate]").forEach(b => b.onclick = () => go(`#/gate/${b.dataset.gate}`));
-  $("dres").querySelectorAll("[data-q]").forEach(b => b.onclick = () => { $("dq").value = b.dataset.q; renderDrops(); saveDropSearch(); });
+  const S = USRC || {}, pic = t => { const i = DRP?.ids?.[t], u = i ? 0 : UNITS.find(x => x.n === t); return i || u ? `<img class="cpic" src="${i ? iImg(i) : uImg(u.id)}" alt="" onerror="this.remove()">` : ""; };
+  const chips = (title, list) => list.length ? `<div class="sec"><h3 class="blue">${title}</h3><div class="chipwrap">${list.map(t => `<button class="chip on" data-q="${esc(t)}">${pic(t)}${esc(t)}</button>`).join("")}</div></div>` : "";
+  $("dres").innerHTML = chips("Recent searches", dropRecent) + chips("Try", DROP_EXAMPLES.filter(t => !dropRecent.includes(t))) + weekHtml(S) + comingHtml(S) + gatesHtml(S);
+  $("dres").querySelectorAll("[data-q]").forEach(b => { b.onclick = () => { $("dq").value = b.dataset.q; renderDrops(); saveDropSearch(); }; if (b.tabIndex === 0 && b.tagName !== "BUTTON") b.onkeydown = e => { if (e.key === "Enter") b.click(); }; });
 }
 function saveDropSearch() {
   const q = $("dq").value.trim();
@@ -4477,10 +4530,8 @@ async function renderDrops() {
   const items = Object.values(I).filter(s => s.name.toLowerCase().includes(q)).sort((a, b) => (b.ok || 0) - (a.ok || 0) || a.name.localeCompare(b.name)).slice(0, 12);
   const units = UNITS.filter(u => S.u?.[u.id] && u.n.toLowerCase().includes(q)).sort(SORTS.rarity).slice(0, 12);
   // units you can capture in the quests that match: "Kagan Desert" lists who joins there
-  if (!S.where) { S.where = []; for (const [id, s] of Object.entries(S.u || {})) for (const [m, cap, appear, n] of s.c || []) if (UMAP[id]) { const p = srcQuest(S, m);
-    S.where.push([p.toLowerCase(), p, id, [appear * (1 - (1 - cap / 100) ** n), runChance(cap, n, appear)]]); } }  // [chance per run, its text]
   const caught = new Map();
-  for (const [low, p, id, ch] of S.where) if (low.includes(q)) { const at = caught.get(p) || caught.set(p, new Map()).get(p); if (!(at.get(id)?.[0] >= ch[0])) at.set(id, ch); }
+  for (const [low, p, id, ch] of whereOf(S)) if (low.includes(q)) { const at = caught.get(p) || caught.set(p, new Map()).get(p); if (!(at.get(id)?.[0] >= ch[0])) at.set(id, ch); }
   const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).slice(0, 30), qh = questsHtml(BQ, I, q);
   $("dres").innerHTML = (units.length ? `<div class="sec"><h3 class="blue">Units</h3><div class="recent">${units.map(u => unitMini(u.id)).join("")}</div><p class="small dim" style="margin:4px 0 0">Open a unit for its summon gates, capture spots and rewards.</p></div>` : "")
     + (items.length ? `<div class="sec"><h3 class="purple">Items</h3>${items.map(s => `<div class="item" style="margin:0 0 8px" onclick="go('#/item/${s.id}')"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${esc(s.name)}${nogTag(s)}</div><div class="s">${esc(s.desc)}</div></div></div>`).join("")}</div>` : "")
@@ -8071,7 +8122,7 @@ window.BFBack = () => {
   }
   setInterval(tick, 30000); document.addEventListener("visibilitychange", tick);
   function fillHome() {
-    const now = nowS(), W = weekNow(), ban = W?.event && banOf(`Seasons Past (2019–2021) › ${W.event}`) || "", put = (s, h) => { const d = qs(s, home); d.innerHTML = h; return d; }, thumb = d => `/thumbs/${d}/${ban}.webp`;
+    const now = nowS(), W = weekNow(), ban = W?.event && banNamed(W.event), put = (s, h) => { const d = qs(s, home); d.innerHTML = h; return d; }, thumb = d => `/thumbs/${d}/${ban}.webp`;
     put(".wkevp", W?.event ? `<a href="#/drops">${ban ? `<img src="${thumb(HD ? "bhd" : "b")}" alt="${esc(W.event)}"${HD ? ` onerror="this.onerror=null;this.src='${thumb("b")}'"` : ""}>` : `<b>${esc(W.event)}</b>`}</a>` : `<p class="dim">${W ? W.stale ? "This week's featured event isn't known here yet: check the game." : "No featured event this week." : ""}</p>`);
     const a = qs(".wkevp a", home); if (a) a.onclick = e => { e.preventDefault(); saQuest(W.event); };
     put(".wkevt", W?.event ? `<p>Featured event: <b>${esc(W.event)}</b></p><p>Until: <b>${when(W.ends)}</b></p>${W.next ? `<p>Next: <b>${esc(W.next)}</b></p>` : ""}` : "");
@@ -8090,10 +8141,10 @@ window.BFBack = () => {
     load("changelog").catch(() => []).then(C => { const n = Array.isArray(C) && C.find(x => x.notes?.length); if (!n) return; const [h, ...r] = n.notes, head1 = r.length && h.length < 60 && !/[.!]$/.test(h);
       folds(put(".wklog", folding(`${esc(n.version)}${n.date ? `, ${day(n.date)}` : ""}`, `<tr><td colspan="2">${head1 ? `<b>${esc(h)}</b>` : ""}<ul>${(head1 ? r : n.notes).map(x => `<li>${esc(x)}</li>`).join("")}</ul></td></tr>`))); });
     load("usrc").then(S => {  // the gates of this week and of the next ones, each with the units that are hardest to find elsewhere
-      if (!S?.g) return; const by = {}; for (const [id, s] of Object.entries(S.u || {})) if (UMAP[id]) for (const [g, p] of s.g || []) (by[g] ||= []).push([UMAP[id], p, s.g.length]);
-      const G = Object.entries(S.g).map(([g, v]) => ({ g, name: v[0], st: gateState(v, now), until: v[4] || 0, next: v[5] || 0, n: by[g]?.length || 0 })).filter(x => x.n);
-      const card = (x, top) => { const L = by[x.g].sort((a, b) => b[0].r - a[0].r || b[1] - a[1] || a[2] - b[2] || a[0].n.localeCompare(b[0].n)).slice(0, 5);
-        return `<div class="wkgc"><p>${top}</p><a href="#/gate/${x.g}"><b>${esc(x.name.replace(/^Collab Summon: /, ""))}</b></a><p class="dim">${x.n} units${x.st.price ? `, ${x.st.price}` : ""}</p><div>${L.map(([u]) => `<a href="#/unit/${u.id}"><img src="${uImg(u.id)}" alt="" loading="lazy">${esc(u.n)}</a>`).join("")}</div></div>`; };
+      if (!S?.g) return;
+      const G = Object.entries(S.g).map(([g, v]) => ({ g, name: v[0], st: gateState(v, now), until: v[4] || 0, next: v[5] || 0, n: gateUnits(S, g).length })).filter(x => x.n);
+      const card = (x, top) => { const L = gateFaces(S, x.g);
+        return `<div class="wkgc"><p>${top}</p><a href="#/gate/${x.g}"><b>${esc(x.name.replace(/^Collab Summon: /, ""))}</b></a><p class="dim">${x.n} units${x.st.price ? `, ${x.st.price}` : ""}</p><div>${L.map(u => `<a href="#/unit/${u.id}"><img src="${uImg(u.id)}" alt="" loading="lazy">${esc(u.n)}</a>`).join("")}</div></div>`; };
       const cur = G.filter(x => x.st.feat).sort((a, b) => (b.until || 0) - (a.until || 0)), soon = G.filter(x => !x.st.feat && x.next > now && x.next < now + 3 * WEEK_S).sort((a, b) => a.next - b.next), box = h => el("div", "wkgcs", h);
       const T = [cur.length && ["Featured Summons", box(cur.map(x => card(x, x.until ? `Until: <b>${dayFmt(x.until)}</b>` : "<b>This week</b>")).join(""))], soon.length && ["Coming Up", box(soon.map(x => card(x, `From: <b>${dayFmt(x.next)}</b>`)).join(""))]].filter(Boolean);
       const d = qs(".wkgt", home); d.replaceChildren(...(T.length ? [tabber("bf.wkhomet", T)] : []));
@@ -8103,7 +8154,7 @@ window.BFBack = () => {
   window.showHome = () => {
     tab = "home"; homeView(); setTitle("Main Page", false); fillHome(); around(); const at = scrollPos.home || 0; requestAnimationFrame(() => window.scrollTo(0, at));
   };
-  Object.assign(DO, { box: () => { go("#/units"); setBoxEdit(true); }, help: () => searchHelp(), gates: () => drops1(() => qa("#dres .sec > h3").find(h => h.textContent === "Summon gates")) });
+  Object.assign(DO, { box: () => { go("#/units"); setBoxEdit(true); }, help: () => searchHelp(), gates: () => drops1(() => $("featgates") || $("gatesec")) });
   if (pageOf() === "home") { homeView(); $("title").textContent = "Main Page"; }  // its banner and buttons show before the data is in
 
   let was = ""; const deco = () => { const k = location.hash + body.className; if (k !== was) { was = k; around(); } const p = pageOf(); if (p === "unit") unitPage(); else if (p === "item") itemPage(); else if (p === "boss" || p === "arm") foePage();
