@@ -357,6 +357,7 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .spb { margin: 0 0 10px; padding: 7px 9px; border-radius: 7px; background: rgba(0,0,0,.35); border-left: 3px solid #6fd17a; } .spb details { margin-top: 4px; } .spb summary { cursor: pointer; color: var(--accent); font-size: 12px; }
 .spo { display: flex; gap: 8px; align-items: flex-start; padding: 3px 0; } .spo.pick { background: rgba(111,209,122,.09); border-radius: 6px; padding: 3px 4px; margin: 0 -4px; }
 button.spo { width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; } .spo.no { opacity: .55; } .spb.pick { border-left-color: var(--accent); background: rgba(111,209,122,.12); }
+.sptabs { flex-wrap: wrap; } .tabs2.sptabs button { flex: 0 0 auto; max-width: 100%; height: auto; min-height: 36px; padding: 0 6px; line-height: 1.25; } .spkey { margin-top: 3px; } .spo.plus { background: rgba(255,210,90,.1); border-radius: 6px; padding: 3px 4px; margin: 0 -4px; } .spadd { color: var(--gold); } .splist.on .spo:not(.pick, .plus) { opacity: .62; }
 .spplus { margin-top: 6px; padding-top: 4px; border-top: 1px dashed rgba(255,255,255,.14); }
 .spbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); } .spbar > span { flex: 1; min-width: 110px; }
 .ssp { display: flex; gap: 6px; margin-top: 6px; } .ssp .sphc { flex: 1; min-width: 0; border-color: #6fd17a; } .ssp .sphc.over { border-color: #e8a33d; } .ssp .tomni { flex: none; max-width: 46%; }
@@ -1159,7 +1160,7 @@ html.wk .gbtn:hover:not(:disabled):not(.on), html.wk .chip:hover:not(.on), html.
 html.wk .lu:hover, html.wk .item:hover, html.wk .gate:hover { filter: none; }
 }
 html.wk .lu:active, html.wk .item:active, html.wk .gate:active, html.wk .ni:active, html.wk .tpick:active, html.wk .gbtn:active:not(:disabled), html.wk .chip:active, html.wk .bcard:active, html.wk .bfbanner:active { filter: none; transform: none; }
-html.wk .top { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 0 4px; padding: 0 6px 5px; border: 0; background: #fff; box-shadow: none; z-index: 30; }
+html.wk .top { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) repeat(4, auto); align-items: center; gap: 0 4px; padding: 0 6px 5px; border: 0; background: #fff; box-shadow: none; z-index: 30; }
 html.wk .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #b32424; }
 html.wk .top { position: relative; }
 html.wk .wkbrand { padding: 0 6px; font: 400 20.4px/1 var(--serif); font-variant: small-caps; color: #000; white-space: nowrap; }
@@ -1168,6 +1169,7 @@ html.wk .wkhb { display: inline-flex; align-items: center; gap: 3px; height: 50p
 html.wk .wkhb svg { width: 25px; height: 25px; fill: #8f8f8f; overflow: visible; }
 html.wk .wkhb::after { content: ""; border: 4.5px solid transparent; border-top: 5px solid #a0a0a0; border-bottom: 0; }
 html.wk .wkhb span { display: none; }
+html.wk .wkb-night::after, html.wk .wkb-old::after { display: none; }
 html.wk .wksq { position: relative; grid-column: 1 / -1; grid-row: 2; margin-bottom: 6px; }
 html.wk .wksq input { width: 100%; height: 30px; padding: 4px 34px 4px 27px; border-color: #c8ccd1; font-size: 13.6px; }
 html.wk .wksq::after { content: ""; position: absolute; right: 9px; top: 7px; width: 17px; height: 17px; pointer-events: none; background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2354595d' stroke-width='2.6'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m12.6 12.6 6 6'/%3E%3C/svg%3E"); }
@@ -1606,6 +1608,18 @@ html.wk .spo > div { padding: 4px 8px; }
 html.wk .spb .spo { border: 1px solid #aaa; border-top: 0; max-width: 760px; }
 html.wk .spb .spo:first-of-type, html.wk .spb .bcl + .dim + .spo { border-top: 1px solid #aaa; }
 html.wk .spplus { border: 0; }
+html.wk .sptabs { gap: 0; margin: 0 0 8px; border-bottom: 1px solid #a2a9b1; }
+html.wk .sptabs button, html.wk .sptabs button.on { min-height: 32px; margin: 0 1.4px -1px 0; padding: 5px 10px; border: 1px solid #000; border-radius: 0; background: #f3f3f3; color: #222; font: 700 13.6px/20.4px var(--sans); text-align: center; white-space: normal; }
+html.wk .sptabs button.on { border-bottom: 2px solid #36c; background: #fff; color: #36c; }
+html.wk .splist { container-type: inline-size; }
+html.wk .splist .sp, html.wk .splist .sp:first-of-type { max-width: none; margin: 0; }
+html.wk .splist .sp + .sp { border-top: 0; }
+@container (min-width: 620px) { html.wk .splist .spo > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 16px; align-items: center; } }
+html.wk .splist.on .spo:not(.pick, .plus) { opacity: 1; }
+html.wk .splist.on .spo:not(.pick, .plus) > div { color: #54595d; }
+html.wk .spo.plus { background: #fff3cf; }
+html.wk .spadd { color: #7a4b00; }
+html.wk #spbody .spb { margin: 0 0 12px; }
 html.wk .okc { color: #146c3a; }
 html.wk .noc { color: #b32424; }
 html.wk .lore { white-space: pre-line; }
@@ -1818,7 +1832,7 @@ html.wk :is(#splist, #ellist) .item + .item { border-top: 1px solid #aaa; }
 @media (min-width: 850px) {
 html.wk { --toph: 48px !important; }
 html.wk body { display: grid; grid-template: "m" 1fr "f" auto / minmax(0, 1fr); min-height: 100vh; padding: 61px var(--pad) 0; }
-html.wk .top { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 48px; grid-template-columns: auto auto minmax(0, 1fr) auto auto; padding: 0 var(--pad) 5px; }
+html.wk .top { position: fixed; left: 0; right: 0; top: 0; z-index: 60; height: 48px; grid-template-columns: auto auto minmax(0, 1fr) repeat(4, auto); padding: 0 var(--pad) 5px; }
 html.wk .wksq { grid-column: 3; grid-row: 1; margin: 0 12px; }
 html.wk .wksq input { height: 29px; }
 html.wk .wkhb { gap: 5px; height: 42px; padding: 0 6px; }
@@ -1846,14 +1860,14 @@ html.wk #v-units .bar2 { position: sticky; top: calc(var(--toph) - 118px); z-ind
 @media (min-width: 1100px) {
 html.wk { --pad: max(14px, calc((100vw - 1551px) / 2)); }
 html.wk body { grid-template: "l m" auto "r m" 1fr "f f" auto / 177px minmax(0, 1fr); column-gap: 13px; }
-html.wk .top { grid-template-columns: 177px minmax(0, 1fr) auto; gap: 0 13px; }
+html.wk .top { grid-template-columns: 177px minmax(0, 1fr) auto auto auto; gap: 0 6px; }
 html.wk .top::after { background: linear-gradient(90deg, #b32424 0 calc(var(--pad) + 183px), #2a4b8d 0); }
 html.wk .wkb-menu, html.wk .wkb-tools { display: none; }
 html.wk .wkbrand { padding: 0; }
 html.wk .wksq { grid-column: 2; margin: 0; }
 html.wk .wkdrop { right: var(--pad); }
 html.wk .wkcover { opacity: 0 !important; background: none; }
-html.wk .wkb-me { min-width: 130px; justify-content: flex-end; }
+html.wk .wksq { margin-right: 8px; }
 html.wk .wkl, html.wk .wkr { display: block; }
 html.wk .wkl { grid-area: l; }
 html.wk .wkr { grid-area: r; }
@@ -1863,9 +1877,8 @@ html.wk .wkr h3 { padding-left: 6.5px; }
 }
 @media (min-width: 1340px) {
 html.wk body { grid-template: "l m r" 1fr "f f f" auto / 177px minmax(0, 1fr) 204px; }
-html.wk .top { grid-template-columns: 177px minmax(0, 1fr) 204px; }
 html.wk .top::after { background: linear-gradient(90deg, #b32424 0 calc(var(--pad) + 183px), #2a4b8d 0 calc(100% - var(--pad) - 210px), #14866d 0); }
-html.wk .wkb-me { width: 204px; }
+
 }
 @media (max-width: 849px) {
 html.wk body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
@@ -1935,9 +1948,37 @@ html.wk .wklist .wki img { width: 40px; height: 40px; }
 html.wk .wkitems .c1, html.wk .wkelg .c1, html.wk .wkgold .c1 { width: 46px; }
 html.wk .wkitems .ci2, html.wk .wkelg .ci2 { width: 88px; }
 }
+/* the night: only what the turned colours can't do by themselves */
+html.wk.night body::before { background: linear-gradient(rgba(0,0,0,.74), rgba(0,0,0,.82)), #10131a url(/static/wiki_bg.jpg) center / cover; }
+html.wk.night .wksq::after { filter: brightness(1.8); }
+html.wk.night .wkfold a { color: #d5e2ff; }
 </style>
 <script>window.wkOn = !window.BFApp; try { if (localStorage.getItem("bf.look") === '"old"') wkOn = false; } catch (e) {}
-if (wkOn) { document.documentElement.classList.add("wk"); document.querySelector("meta[name=theme-color]").content = "#ffffff"; } else document.getElementById("wk").remove();</script>
+if (wkOn) document.documentElement.classList.add("wk"); else document.getElementById("wk").remove();
+// night mode (bf.night): the day's own rules with every colour turned, by what it colours (paper dark, letters light, lines
+// in between), so a style changed by day is right at night too; the few rules only for the night are at the end of #wk
+function wkNightCss(css) {
+  const num = x => +x.toFixed(3), out = (h, s, l, a) => `hsl(${Math.round(h)} ${Math.round(s * 100)}% ${num(l * 100)}%${a < 1 ? ` / ${num(a)}` : ""})`;
+  const turn = (c, kind) => {
+    let v, a = 1; if (c[0] === "#") { let x = c.slice(1); if (x.length < 6) x = [...x].map(y => y + y).join(""); v = [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16) / 255); if (x.length > 6) a = parseInt(x.substr(6, 2), 16) / 255; }
+    else { const n = c.match(/[\d.]+/g).map(Number); v = n.slice(0, 3).map(y => y / 255); a = n[3] ?? 1; }
+    const M = Math.max(...v), m = Math.min(...v), d = M - m, l = (M + m) / 2, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0, grey = d < .09;
+    const h = !d ? 215 : 60 * (M === v[0] ? ((v[1] - v[2]) / d + 6) % 6 : M === v[1] ? (v[2] - v[0]) / d + 2 : (v[0] - v[1]) / d + 4);
+    if (kind === "shadow") return l > .6 ? out(215, .1, .2, a) : c;
+    if (a < 1 && l < .45) return d < .02 ? c : out(215, .5, .82, Math.min(1, a * 1.3));  // a light veil in place of a dark one; plain black stays
+    if (kind === "bg") return l <= (h > 35 && h < 190 ? .45 : .56) ? c : grey ? out(215, .1, .115 + (1 - l) * .7, a) : out(h, .3 + (1 - l) * .9, .15 + (1 - l) * .3, a);
+    if (kind === "line") return l > .56 ? (grey ? out(215, .08, .2 + (1 - l) * .55, a) : out(h, Math.min(s, .6), .4, a)) : grey ? out(215, .06, .46, a) : out(h, Math.min(s, .7), .6, a);
+    return l >= .6 ? c : grey ? out(215, .12, .92 - l * .62, a) : l < .16 ? out(h, .6, .88, a) : out(h, Math.min(s, .72), h > 35 && h < 190 ? .64 : .75, a);
+  };
+  const kindOf = p => /shadow|filter/.test(p) ? "shadow" : /^(background|--(bg|card2?|th)$)/.test(p) ? "bg" : /^(border|outline|column-rule|--(line|gold[23])$)/.test(p) ? "line" : "text";
+  return css.replace(/([{;]\s*)([\w-]+)(\s*:\s*)([^;{}]+)/g, (all, a, p, b, v) => p.startsWith("--pic") ? all : p === "color-scheme" ? a + p + b + "dark" : a + p + b + v.replace(/url\([^)]*\)|#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g, c => c[0] === "u" ? c : turn(c, kindOf(p))));
+}
+if (wkOn) {
+  const W = document.getElementById("wk"), day = W.textContent; let dark;
+  window.wkNight = on => { W.textContent = on ? dark ??= wkNightCss(day) : day; document.documentElement.classList.toggle("night", on); document.querySelector("meta[name=theme-color]").content = on ? "#1a1d21" : "#ffffff"; };
+  let on = false; try { on = localStorage.getItem("bf.night") === "true"; } catch (e) {}
+  wkNight(on);
+}</script>
 </head>
 <body>
 <div id="splash"><img src="/static/title.jpg" alt=""><div class="sl">Loading…</div></div>
@@ -3483,14 +3524,14 @@ const SP_BUDGET = 100;
 // (same SP cost first); a line that matches nothing well enough ticks nothing
 const spUsed = (sp, keys) => (keys || []).reduce((a, k) => { const [c, o] = k.split(":").map(Number); return a + (sp?.[c]?.opts?.[o]?.sp || 0); }, 0);
 const SP_STOP = new Set(["boost", "boosts", "to", "of", "the", "and", "a", "for", "by", "effect", "own", "s"]);
-function buildKeys(b, sp) {
+function buildKeys(b, sp, left) {  // left: gets the lines that match none
   const words = t => new Set((t || "").toLowerCase().replace(/[^a-z0-9%]+/g, " ").split(" ").filter(x => x && !SP_STOP.has(x)));
   const opts = sp.flatMap((c, ci) => c.opts.map((o, oi) => ({ key: `${ci}:${oi}`, cost: o.sp, w: words(o.desc) }))), keys = new Set();
   for (const [cost, text] of b.picks) {
     const p = words(text);
     const sim = o => { const both = [...p].filter(x => o.w.has(x)).length; return both / Math.max(1, Math.min(p.size, o.w.size)) + (o.cost === cost ? 0.25 : 0); };
     const best = opts.filter(o => !keys.has(o.key)).sort((a, b) => sim(b) - sim(a))[0];
-    if (best && sim(best) >= 0.75) keys.add(best.key);
+    if (best && sim(best) >= 0.75) keys.add(best.key); else left?.push([cost, text]);
   }
   return keys;
 }
@@ -3513,6 +3554,28 @@ function buildPlus(b, sp) {
   }
   return out;
 }
+// the unit page's SP enhancements: the options by kind, the ones of a build ticked; plus: {key: the Omni+ level its notes add it at}
+const spList = (sp, keys, plus = {}) => `<div class="splist${keys?.size ? " on" : ""}">${sp.map((c, ci) => `<div class="sp"><div class="cat">${esc(c.cat)}</div>${c.opts.map((o, oi) => {
+  const k = `${ci}:${oi}`, on = keys?.has(k), add = !on && plus[k];
+  return `<div class="spo${on ? " pick" : add ? " plus" : ""}"><span class="c">${o.sp} SP</span><div><div class="sot">${on ? `<b class="okc">✓</b> ` : add ? `<b class="spadd">＋ ${esc(add)}</b> ` : ""}${esc(o.desc)}</div>${o.note ? `<div class="dim small">${esc(o.note)}</div>` : ""}</div></div>`; }).join("")}</div>`).join("")}</div>`;
+// the players' builds from the wiki, one at a time: a tab each (more than one), and the build's options ticked in the list
+let SPB = null;  // {sp, builds} of the unit page on screen, for its tabs
+const spTabs = builds => { if (builds.length < 2) return ""; const seen = {};
+  return `<div class="tabs2 sptabs" role="tablist" aria-label="Suggested builds">${builds.map((b, k) => { const n = b.name || "Build", c = seen[n] = (seen[n] || 0) + 1;
+    return `<button role="tab" aria-selected="${!k}" class="${k ? "" : "on"}" data-spb="${k}">${esc(n)}${c > 1 ? ` (${c})` : ""}</button>`; }).join("")}</div>`; };
+function spBuild({ sp, builds }, k) {
+  const b = builds[k], left = [], keys = buildKeys(b, sp, left), plus = {};
+  for (const y of buildPlus(b, sp)) if (!y.alt) for (const x of y.keys) plus[x] ??= `${OMNI_PLUS[y.lv][0]}${y.n < y.keys.length ? `, ${y.n} of these ${y.keys.length}` : ""}`;
+  const adds = Object.keys(plus).some(x => !keys.has(x));
+  return `<div class="spb"><div class="bcl"><b>Suggested build</b>${b.name ? ` · ${esc(b.name)}` : ""} · <b>${b.sp} SP</b></div>
+    <div class="dim small">${b.by ? `by ${esc(b.by)}` : "From players"}${b.date ? `, ${esc(b.date.replace(/\s*(<!--|-->)[^]*$/, ""))}` : ""}, on the Brave Frontier Wiki</div>
+    <div class="small spkey"><b class="okc">✓</b> in this build${adds ? ` · <b class="spadd">＋</b> added at a higher Omni+, from its notes` : ""}</div>
+    ${left.length ? `<div class="spplus"><div class="dim small">Also in this build, as its player wrote it:</div>${left.map(([c, t]) => `<div class="spo"><span class="c">${c} SP</span><div>${esc(t)}</div></div>`).join("")}</div>` : ""}
+    ${b.notes ? `<details><summary>Notes</summary><div class="lore small">${esc(b.notes.replace(/\s*(<!--|-->)[^]*$/, ""))}</div></details>` : ""}</div>${spList(sp, keys, plus)}`;
+}
+document.addEventListener("click", e => { const t = e.target.closest?.("[data-spb]"); if (!t || !SPB) return;
+  t.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === t); x.setAttribute("aria-selected", x === t); });
+  $("spbody").innerHTML = spBuild(SPB, +t.dataset.spb); });
 // a build at Omni+ level lv within cap SP: its own picks, then what its notes add up to that level, in order, each with
 // the option it needs first, while they fit (by: key -> spOptions' option)
 function buildAt(b, sp, base, lv, cap, by) {
@@ -3739,16 +3802,10 @@ async function showUnit(id) {
     const m = evoMat(n); return m ? unitMini(m) : `<span class="pill">${esc(n)}</span>`; }).join("");
   // SP enhancements: the players' builds from the wiki (the first one's options ticked in the list), else an estimate
   const builds = w.builds || [], spPick = !w.sp?.length ? null : builds.length ? { keys: buildKeys(builds[0], w.sp) } : TAGS.units[id] ? spPicks(id, w.sp) : null;
-  const sp = w.sp?.length ? (builds.length ? builds.map((b, k) => `<div class="spb"><div class="bcl"><b>Suggested build</b>${b.name ? ` · ${esc(b.name)}` : ""} · <b>${b.sp} SP</b>${
-        k === 0 && spPick.keys.size ? ` <span class="dim">(ticked below)</span>` : ""}</div>
-      <div class="dim small" style="margin:1px 0 4px">${b.by ? `by ${esc(b.by)}` : "From players"}${b.date ? `, ${esc(b.date)}` : ""}, on the Brave Frontier Wiki</div>
-      ${b.picks.map(([c, t]) => `<div class="spo"><span class="c">${c} SP</span><div>${esc(t)}</div></div>`).join("")}
-      ${buildPlus(b, w.sp).filter(y => !y.alt).map(y => `<div class="spplus"><div class="dim small">At ${esc(OMNI_PLUS[y.lv][0])}${y.n < y.keys.length ? ` (${y.n === 1 ? "one" : "two"} of these)` : ""}, from its notes:</div>${y.keys.map(kk => {
-        const [ci, oi] = kk.split(":").map(Number), o = w.sp[ci]?.opts?.[oi]; return o ? `<div class="spo"><span class="c">${o.sp} SP</span><div>${esc(o.desc)}</div></div>` : ""; }).join("")}</div>`).join("")}
-      ${b.notes ? `<details><summary>Notes</summary><div class="lore small">${esc(b.notes)}</div></details>` : ""}</div>`).join("")
+  if (builds.length && w.sp?.length) SPB = { sp: w.sp, builds };
+  const sp = w.sp?.length ? (builds.length ? spTabs(builds) + `<div id="spbody">${spBuild(SPB, 0)}</div>`
       : spPick?.keys.size ? `<p class="small" style="margin:0 0 8px">Suggested for what it does (${spPick.focus.label}): the <b class="okc">✓</b> ones, <b>${spPick.spent}</b> of its ${SP_BUDGET} SP, prerequisites included. The wiki has no build for it; picked from its SP options, an estimate${w.sp.some(c => c.opts.some(o => LS_OPT.test(o.desc || ""))) ? ". Leader skill options left out: they only work when it leads" : ""}.</p>` : "")
-    + w.sp.map((c, ci) => `<div class="sp"><div class="cat">${esc(c.cat)}</div>${c.opts.map((o, oi) => { const on = spPick?.keys.has(`${ci}:${oi}`);
-      return `<div class="spo${on ? " pick" : ""}"><span class="c">${o.sp} SP</span><div>${on ? `<b class="okc">✓</b> ` : ""}${esc(o.desc)}${o.note ? `<div class="dim small">${esc(o.note)}</div>` : ""}</div></div>`; }).join("")}</div>`).join("") : "";
+    + (builds.length ? "" : spList(w.sp, spPick?.keys)) : "";
   const quotes = [["Summon", w.summon], ["Fusion", w.fusion], ["Evolution", w.evolution]].filter(q => q[1]);
   const roles = rolePills(id) + spRolePills(id);  // and the roles its SP can add (green, with the SP it takes)
   // alternatives: same element, the same roles on their BB/SBB/UBB/extra skill (yours first)
@@ -7736,6 +7793,11 @@ window.BFBack = () => {
   const q = el("div", "wksq", `<input id="wkqi" type="search" placeholder="Search BF Companion" autocomplete="off" aria-label="Search units, items and bosses"><div class="wkres" id="wkres"></div>`);
   const bMenu = hb("menu", "Menu", [0, 7.900, 15.800].map(y => `<rect y="${y}" width="20" height="4.200" rx="1.200"/>`).join("")), bTools = hb("tools", "Tools", `<path d="M8.300 1h3.400l.5 2.500 1.600.7 2.100-1.400 2.400 2.400-1.500 2.100.7 1.600 2.500.5v3.400l-2.500.5-.7 1.600 1.400 2.100-2.400 2.400-2.100-1.500-1.600.7-.4 2.400H8.300l-.5-2.500-1.600-.7-2.100 1.500-2.400-2.400 1.500-2.100-.7-1.600L0 12.700V9.300l2.500-.5.700-1.600-1.400-2.100 2.400-2.400 2.100 1.500 1.600-.7zM10 7a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/>`),
     bMe = hb("me", "My box", `<circle cx="10" cy="4.900" r="4.900"/><path d="M.4 15.600c0-3.600 1.900-6.300 4.500-6.600 1.300 2.700 8.900 2.700 10.200 0 2.600.3 4.500 3 4.500 6.600 0 2.900-1.500 4.400-4.100 4.400h-11C1.900 20 .4 18.500.4 15.600z"/>`, "My box");
+  const bNight = hb("night", "", `<path d="M17.500 12.300A7.600 7.600 0 0 1 7.700 2.500a7.800 7.800 0 1 0 9.800 9.800z"/>`, " "), bOld = hb("old", "Switch to the old look", `<path d="M10 1.500a8.500 8.500 0 1 0 0 17c1.600 0 2-1.100 1.400-2.200-.7-1.200.1-2.500 1.500-2.500h1.800a3.800 3.800 0 0 0 3.800-3.800c0-4.700-3.800-8.500-8.500-8.500zM5.200 11.300a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800zm2.300-4a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800zm5 0a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800z"/>`, "Old look");
+  const SUN = `<circle cx="10" cy="10" r="4.300"/><path d="M10 .8v2.400M10 16.800v2.400M.8 10h2.400M16.800 10h2.400M3.500 3.500l1.700 1.700M14.800 14.800l1.700 1.700M16.500 3.500l-1.700 1.700M5.200 14.800l-1.700 1.700" stroke="#8f8f8f" stroke-width="1.900" stroke-linecap="round"/>`, MOON = bNight.firstChild.innerHTML;
+  const nightIs = () => document.documentElement.classList.contains("night");
+  const drawNight = () => { const on = nightIs(), t = on ? "Switch to day mode" : "Switch to night mode"; bNight.firstChild.innerHTML = on ? SUN : MOON; qs("span", bNight).textContent = on ? "Day" : "Night"; bNight.title = t; bNight.setAttribute("aria-label", t); bNight.setAttribute("aria-pressed", on); };
+  bNight.onclick = () => { wkNight(!nightIs()); store.set("bf.night", nightIs()); drawNight(); }; bOld.onclick = null; bOld.dataset.look = "old"; drawNight();
   const MORE = [["about", "What's new"], [ISSUES, "Report a mistake"], [APK, "Android app"], ["https://bfrevive.net", "Brave Frontier Revived"], ["look:old", "Old look"]];
   const drops = [["tools", MORE], ["me", [["#/favs", "Favorites and box"], ["#/pulls", "My pulls"], ["#/team", "Team builder"], ["#/compare", "Compare units"]]]].map(([k, l]) => { const d = el("div", `wkcard wkdrop wkd-${k}`, list(l)); return d; });
   const cover = el("div", "wkcover"); cover.onclick = () => panel();
@@ -7743,7 +7805,7 @@ window.BFBack = () => {
     if (!k || body.dataset.wk === k) delete body.dataset.wk; else body.dataset.wk = k;
     [bMenu, bTools, bMe].forEach(b => b.setAttribute("aria-expanded", body.dataset.wk === b.dataset.k));
   }
-  panel(); top.prepend(bMenu, brand, q, bTools, bMe, ...drops); body.append(cover);
+  panel(); top.prepend(bMenu, brand, q, bNight, bOld, bTools, bMe, ...drops); body.append(cover);
   addEventListener("keydown", e => { if (e.key === "Escape" && body.dataset.wk) panel(); }); addEventListener("hashchange", () => panel());
 
   // ---------------- the menus at the sides: a heading opens or closes its list (kept) ----------------
