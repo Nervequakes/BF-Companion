@@ -316,6 +316,7 @@ html:not(.wk) .sfx .qn { flex: 1; } html:not(.wk) .sfd { flex: none; color: var(
 html:not(.wk) .bor { padding: 4px 10px 0; color: var(--dim); font-size: 11.5px; } html:not(.wk) .btk { padding: 6px 12px; } html:not(.wk) .btk summary { color: var(--gold); cursor: pointer; } html:not(.wk) .btk p { margin: 3px 0; color: var(--dim); }
 @container (min-width: 420px) { html:not(.wk) .bre .sfx .qd { display: grid; grid-template-columns: 138px minmax(0, 1fr); } html:not(.wk) .bre .qdh { padding: 6px 4px 4px 10px; } }
 @container (max-width: 640px) { html:not(.wk) .bro { grid-template-columns: minmax(0, 1fr); } html:not(.wk) .brn { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.07); } html:not(.wk) .brn ul { display: flex; flex-wrap: wrap; } html:not(.wk) .brn li + li::before { content: "·"; margin: 0 5px; } }
+@container (min-width: 331px) { html:not(.wk) .sfi:has(> :nth-child(4):last-child) { max-width: 46px; } }  /* four icons: two by two */
 @container (max-width: 330px) { html:not(.wk) .sfx .qdr > li:has(.sfi > :nth-child(4)) { flex-wrap: wrap; row-gap: 3px; } html:not(.wk) .sfi:has(> :nth-child(4)) { flex: 0 0 100%; max-width: none; } }
 .item .eget { margin-top: 6px; font-size: 12px; color: var(--dim); } .item .eget > div { margin: 3px 0; } .item .eget b { color: #ece6d6; font-weight: normal; }
 .item .craft { margin-left: 6px; font-size: 9.5px; padding: 0 6px; border-radius: 999px; background: linear-gradient(#5aa8ff, #1e5fe0); text-shadow: var(--ol); vertical-align: 2px; }
@@ -356,6 +357,7 @@ html:not(.wk) .bor { padding: 4px 10px 0; color: var(--dim); font-size: 11.5px; 
 .dbbtab { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 10px; border: 1px solid rgba(255,215,106,.3); background: rgba(0,0,0,.25); color: var(--dim); cursor: pointer; text-align: left; font: inherit; }
 .dbbtab img { width: 34px; height: 34px; border-radius: 7px; display: block; } .dbbtab span { display: flex; flex-direction: column; line-height: 1.2; }
 .dbbtab b { font-size: 13px; font-weight: normal; color: var(--text); } .dbbtab small { font-size: 11px; }
+.dbsyn { margin: 10px 0 4px; } .dbsyn p { margin: 4px 0; } .dbsh { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; } .dbsh b { color: #ffd76a; font-weight: normal; } .dbsh span { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; } .dbsh img { width: 18px; height: 18px; } .dbsw { font-size: 12.5px; }
 .dbbtab.on { border-color: #ffd76a; background: linear-gradient(rgba(255,215,106,.22), rgba(201,138,22,.18)); color: #ffe9b0; } .dbbtab.on b { color: #ffd76a; }
 .tag.ubb { border-image-source: url(/static/tag_k.png); } .tag.sbb { border-image-source: url(/static/tag_c.png); }
 .sk .nm { font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); color: var(--accent); font-size: 14px; }
@@ -498,6 +500,10 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 @container (min-width: 520px) { .qd { display: grid; grid-template-columns: minmax(180px, 40%) minmax(0, 1fr); } .qdr { align-self: center; } }
 @container (min-width: 660px) { .qdr > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .qdr .chance { min-width: 42px; text-align: right; } }
 @container (min-width: 560px) { .dg > .place { grid-template-columns: 250px minmax(0, 1fr); } .dg > .place.dglist { grid-template-columns: minmax(130px, 27%) minmax(0, 1fr); } .dgm, .dgf { flex: 0 0 100%; } .dg > .place.dglist b { padding-top: 3px; } }
+.dg > .place:has(.rspots) { align-items: start; } .rics { display: flex; flex-wrap: wrap; gap: 3px; flex: 0 0 100%; } .rics a, .rics img { display: block; width: 26px; height: 26px; } .rics img, .rspots td img { object-fit: contain; }
+.rspots { flex: 0 0 100%; min-width: 0; margin: 0; } .rspots .tbl { width: 100%; margin: 4px 0 2px; font-size: 12px; } .rspots .tbl th, .rspots .tbl td { text-align: left !important; vertical-align: top; font-weight: normal; } .rspots .tbl tr > :nth-child(2) { text-align: center !important; } .rspots td:last-child { padding: 3px 6px; }
+.rspots td a { display: inline-flex; align-items: center; gap: 4px; margin: 1px 12px 1px 0; color: inherit; text-decoration: none; } .rspots td a b { font-weight: normal; color: #9ff09f; margin: 0; } .rspots td img { width: 20px; height: 20px; }
+.rcs { margin: 6px 0; } .rics .hit { outline: 2px solid var(--gold); border-radius: 4px; } .rspots td .hit { outline: 1px solid var(--gold); outline-offset: 1px; border-radius: 3px; }
 .place { padding: 10px 0; border-top: 1px dashed var(--gold3); } .place b { display: block; margin-bottom: 6px; font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); font-size: 13px; }
 .ichip { display: inline-flex; align-items: center; gap: 5px; margin: 0 6px 6px 0; padding: 3px 10px 3px 4px; border-radius: 999px; border: 2px solid var(--gold2); background: linear-gradient(#0a1020, #121a36); font-size: 12.5px; text-shadow: var(--ol); }
 .ichip img { width: 24px; height: 24px; object-fit: contain; }
@@ -988,7 +994,7 @@ input, select { background: linear-gradient(#f8f9fa, #f8f9fa); box-shadow: none;
 .dbbp b { color: #7c5e0e; }
 .dbbtab { background: rgba(40,80,140,0.025); }
 .dbbtab.on { color: #7c5d0e; }
-.dbbtab.on b { color: #7c5e0e; }
+.dbbtab.on b, .dbsh b { color: #7c5e0e; }
 .sk .nm { font-weight: 600; font-family: var(--sans); }
 .sk p { color: #202122; }
 .fxc { color: #1354ae; background: rgba(40,80,140,0.036); border: 1px solid rgba(0,20,60,0.08); }
@@ -1239,6 +1245,9 @@ html.wk .wkres img { width: 32px; height: 32px; object-fit: contain; }
 html.wk .wkres small { margin-left: auto; color: #54595d; white-space: nowrap; }
 html.wk .wkres a.on, html.wk .wkres a:hover { background: #eaecf0; text-decoration: none; }
 html.wk .wkres p { margin: 0; padding: 8px 12px; color: #54595d; }
+html.wk .wkres .wkrh { display: block; padding: 7px 11px 3px; color: #54595d; font-size: 11.5px; line-height: 15px; } html.wk .wkres .wkrh:not(:first-child) { margin-top: 3px; border-top: 1px solid #eaecf0; }
+html.wk .wkres a[data-go] img { width: 26px; height: 26px; margin: 2px 3px; } html.wk .wkres a span { min-width: 0; overflow-wrap: anywhere; }
+html.wk .wkres .wkrt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } html.wk .wkrt button { padding: 3px 9px; border: 1px solid #a2a9b1; border-radius: 2px; background: #f8f9fa; color: #36c; font: inherit; font-size: 12.5px; cursor: pointer; } html.wk .wkrt button:hover { background: #eaecf0; }
 html.wk .wkcol, html.wk .wkcol > * { display: contents; }
 html.wk .wkl, html.wk .wkr { display: none; font-size: 12.92px; line-height: 14.5px; }
 html.wk .wkcard { position: relative; margin: 0 0 13px; padding: 19.4px 19.4px 1px; background: rgba(252,252,252,.9); border: 1px solid #eaecf0; border-bottom-width: 2px; border-radius: 8px; }
@@ -1651,6 +1660,7 @@ html.wk .sfi u { background: radial-gradient(circle, #a2a9b1 0 2.5px, transparen
 html.wk .sfx .qdh small { display: block; margin-top: 1px; color: #54595d; font-size: 11.5px; font-weight: 400; line-height: 1.35; }
 html.wk .sfx .qn { flex: 1; } html.wk .sfd { flex: none; color: #54595d; white-space: nowrap; }
 @container (min-width: 520px) { html.wk .sfx .qd { grid-template-columns: 124px minmax(0, 1fr); } }
+@container (min-width: 331px) { html.wk .sfi:has(> :nth-child(4):last-child) { max-width: 46px; } }  /* four icons: two by two */
 @container (max-width: 330px) { html.wk .sfx .qdr > li:has(.sfi > :nth-child(4)) { flex-wrap: wrap; row-gap: 3px; padding-top: 4px; padding-bottom: 4px; } html.wk .sfi:has(> :nth-child(4)) { flex: 0 0 100%; max-width: none; } }
 @container (max-width: 215px) { html.wk .sfx .qdr > li:has(.sfi > :nth-child(3)) { flex-wrap: wrap; row-gap: 3px; padding-top: 4px; padding-bottom: 4px; } html.wk .sfi:has(> :nth-child(3)) { flex: 0 0 100%; max-width: none; } }
 html.wk .wksk .nm { display: block; color: #36c; font: 400 12.55px/18px var(--sans); text-shadow: none; }
@@ -1666,7 +1676,7 @@ html.wk .dbbtabs { gap: 4px; padding: 6px 0 2px; }
 html.wk .dbbtab, html.wk .dbbtab.on { padding: 3px 8px 3px 3px; border: 1px solid #a2a9b1; border-radius: 2px; background: #f8f9fa; color: #222; }
 html.wk .dbbtab.on { background: #d3d3d3; }
 html.wk .dbbtab b, html.wk .dbbtab.on b { color: #222; font: 700 12.55px/16px var(--sans); }
-html.wk .dbbtab img { border-radius: 0; }
+html.wk .dbbtab img { border-radius: 0; } html.wk .dbsh b, html.wk .wkt .dbsh b { color: inherit; font-weight: 700; } html.wk .dbsyn p.small { font-size: 11.5px; }
 html.wk .nb { color: #000; }
 html.wk .elgh { margin: 12px 0 5px; font: 400 18px/24px var(--serif); color: #000; }
 html.wk .elgc .epill { padding: 0 5px; border: 1px solid #808080; border-radius: 0; background: #90ee90; color: #000; font: 400 12px/17px var(--sans); }
@@ -1720,6 +1730,7 @@ html.wk .bwarn .gbtn { width: auto; margin: 0; }
 html.wk .bwarn span, html.wk .bwarn > div:not(.small) { margin: 0; padding: 1px 5px; border: 1px solid #808080; border-radius: 0; background: #ffc9c9; color: #000; font: 400 12px/17px var(--sans); text-shadow: none; }
 html.wk .dg { margin: 0 0 12px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .dgh { padding: 7px 9px; border-bottom: 1px solid #a2a9b1; background: #e7e7e7; color: #000; } html.wk .dgh small { color: #54595d; font-size: 12px; } html.wk .dgh b { color: #000; font-size: 14.5px; font-weight: 700; }
 html.wk .dg > .place { padding: 8px 9px; border-top: 1px solid #c8ccd1; } html.wk .dgh + .place { border-top: 0 !important; } html.wk .dgq b { color: #000; font-size: 13.3px; } html.wk .dgm, html.wk .dgf { color: #54595d; font-size: 12.55px; line-height: 18px; } html.wk .dgf em { color: #54595d; } html.wk .dgf > span { color: #000; } html.wk .dgf a { color: #36c; }
+html.wk .rspots td a { color: #36c; } html.wk .rspots td a b { color: #54595d; } html.wk .rspots td a:hover span { text-decoration: underline; }
 html.wk .dgb { padding: 2px 8px 2px 2px; border: 1px solid #a2a9b1; border-radius: 0; background: #f8f9fa; color: #36c; font-size: 12.55px; } html.wk .dgb:hover span { text-decoration: underline; } html.wk .dgb em { color: #54595d; font-size: 12px; }
 html.wk .qt { margin: 4px 0 6px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .qd + .qd { border-top: 1px solid #aaa; } html.wk .qdh { padding: 5px 8px; background: #f0f1f3; } html.wk .qdh small { color: #54595d; font-size: 11.5px; } html.wk .qdh b { color: #000; font-size: 13px; font-weight: 700; }
 html.wk .get:has(.qt) { width: 100%; } html.wk .dgv { color: #54595d; font-size: 12px; } html.wk .bqs .dgh small { font-size: 13px; }
@@ -1773,9 +1784,10 @@ html.wk .bkind { font: 700 12.55px/18px var(--sans); text-shadow: none; }
 html.wk .bthh { color: #000; text-shadow: none; }
 html.wk .balt { color: #000; }
 html.wk .bmv .bno { opacity: 1; }
-html.wk #v-drops > .sec:first-child { text-align: center; }
+html.wk :is(#v-drops, #v-raids) > .sec:first-child { text-align: center; }
+html.wk #rchips { margin: 10px 0 14px; }
 html.wk #v-drops > .sec:first-child > img { display: none; }
-html.wk #v-drops .qwrap { max-width: 360px; margin: 0 auto; }
+html.wk :is(#v-drops, #v-raids) .qwrap { max-width: 360px; margin: 0 auto; }
 html.wk #dq { height: 36px; padding-left: 30px; background: #fff no-repeat 8px center / 15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2372777d' stroke-width='2.6'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m12.6 12.6 6 6'/%3E%3C/svg%3E"); }
 html.wk #dres .chip.on { background: #f8f9fa; }
 html.wk .pix h4 { margin: 18px 0 8px; font: 400 18.8px/24px var(--serif, "Linux Libertine", Georgia, Times, serif); color: #000; }
@@ -2051,6 +2063,7 @@ html.wk .wkitems .ci2, html.wk .wkelg .ci2 { width: 88px; }
 /* the night: only what the turned colours can't do by themselves */
 html.wk.night body::before { background: linear-gradient(rgba(0,0,0,.74), rgba(0,0,0,.82)), #10131a url(/static/bf_bg.jpg) center / cover; }
 html.wk.night .wksq::after { filter: brightness(1.8); }
+html.wk .wksq:has(.qwrap.has)::after { display: none; }  /* the × stands there while something is typed */
 html.wk.night .wkfold a { color: #d5e2ff; }
 </style>
 <script>window.wkOn = !window.BFApp; try { if (localStorage.getItem("bf.look") === '"old"') wkOn = false; } catch (e) {}
@@ -2119,9 +2132,14 @@ if (wkOn) {
   </section>
   <section class="view" id="v-drops">
     <div class="sec" style="text-align:center"><img src="/static/home_win_quest.png" alt="" style="height:96px;filter:drop-shadow(0 4px 6px #000)">
-      <p class="dim small" style="margin:6px 0 10px">Type an item or unit to see where to get it, or a quest, area or raid to see what drops and who joins there.</p>
+      <p class="dim small" style="margin:6px 0 10px">Type an item or unit to see where to get it, or a quest, area, raid or Raid Class to see what you get there.</p>
       <input id="dq" type="search" placeholder="Blue Claw, Kagan Desert, RC7…" style="width:100%" autocomplete="off"></div>
     <div id="dres"></div>
+  </section>
+  <section class="view" id="v-raids">
+    <div class="sec" style="text-align:center"><p class="dim small" style="margin:6px 0 10px">Choose your Raid Class, or type a raid, boss, map or item.</p>
+      <input id="rq" type="search" placeholder="Fiend of Fire, Reduhark, War Demon's Gem…" style="width:100%" autocomplete="off"></div>
+    <div class="chipwrap rcs" id="rchips"></div><div id="rres"></div>
   </section>
   <section class="view" id="v-gates"></section>
   <section class="view" id="v-bosses">
@@ -2792,7 +2810,7 @@ function gateState(G, now = nowS()) {
 const weekGate = id => (USRC?.u?.[id]?.g || []).find(([g]) => gateState(USRC.g[g]).feat);
 // Reward / shop also counts a game mode's reward (details.json "modes": Frontier, Hunter Rank, Grand Quest, achievement)
 let UDET = null;
-const hasSrc = id => { const s = USRC?.u?.[id] || {}; return [...uState.get].some(k => k === "w" ? weekGate(id) : k === "rs" ? s.r || s.s || UDET?.[id]?.modes : s[k]); };
+const hasSrc = id => { const s = USRC?.u?.[id] || {}; return [...uState.get].some(k => k === "w" ? weekGate(id) : k === "rs" ? s.r || s.s || s.q || UDET?.[id]?.modes : s[k]); };
 
 function unitBadges(u) {
   return `${u.r === 8 ? `<span class="badge star">${OMNI}OMNI</span>` : `<span class="badge star">${u.r}${starFor(u)}</span>`}${u.e ? `<span class="badge">${orb(u.e)}${u.e}</span>` : ""}${u.c ? `<span class="badge cost">COST ${u.c}</span>` : ""}`;
@@ -3413,7 +3431,7 @@ function rvSkills(w, d, ch) {  // the skills as Revived has them, in the wiki's 
 const rvMark = (desc, add) => String(desc || "").split(/(,\s+(?![^()]*\))|\s+&\s+)/)
   .map((p, i) => i % 2 ? esc(p) : [...rvKinds(p)].some(k => add.includes(k)) ? `<span class="rvnew">${hl(p)}</span>` : hl(p)).join("");
 // a Dual BB partner's unit id from its name (its highest rarity)
-const unitIdByName = n => UNITS.filter(u => u.n === n).sort((a, b) => b.r - a.r)[0]?.id;
+const unitIdByName = n => (UNITS.filter(u => u.n === n).sort((a, b) => b.r - a.r)[0] || / \(Omni\)$/.test(n || "") && UNITS.find(u => u.r === 8 && u.n === n.slice(0, -7)))?.id;  // "Touka (Omni)": the Omni of that name
 // the skill list, a unit's Dual BBs behind buttons when it has more than one (partner picture + bond name)
 function skillList(list) {
   const dbb = list.filter(s => s.kind === "Dual BB");
@@ -3432,16 +3450,23 @@ document.addEventListener("click", e => { const b = e.target.closest(".dbbtab");
 // unit BB/SBB/UBB and boss moves; Leader and Extra Skills have none in the game. Each icon with its name; tap/hover for what it does
 let FXI = null, FX_CUR = null;
 // a failed read gives {} (see load): show no icons this time and read again next time, never fail the page
-const loadFx = async () => { if (FXI) return FXI; const x = await load("fxicons"); if (x?.u && x?.s) return FXI = x; delete DB.fxicons; return { i: [], u: {}, s: {} }; };
+const loadFx = async () => { if (FXI) return FXI; const x = await load("fxicons"); if (x?.u && x?.s) { for (const c of x.i) c[0] = c[0].replace(/([a-z])([A-Z])|([A-Z])([A-Z][a-z])/g, "$1$3 $2$4"); return FXI = x; } delete DB.fxicons; return { i: [], u: {}, s: {} }; };
+// each skill as a list of its effects (skfx.json, skill_fx.py): whom it reaches, strength, turns and icons; drawn by fxList
+let SKFX = null, SK_CUR = null; const WHO = ["All enemies", "One enemy", "Random enemies", "All allies", "One ally", "This unit", "Enemies in PvP"];
+const loadSkFx = async id => { if (!SKFX) { const x = await load("skfx"); if (x?.u && x?.t) SKFX = x; else delete DB.skfx; } SK_CUR = SKFX?.u[id] && FXI ? { el: UMAP[id]?.e, k: SKFX.u[id] } : null; };
+// a Dual BB there: its effects (x), and the Elemental Synergy the two units' elements give it (y), which its text doesn't tell
+const bondOf = s => { const D = s.kind === "Dual BB" && SK_CUR?.k.dbb, n = String(s.partner || "").replace(/ \(Omni\)$/, ""), p = D && Object.keys(D).find(i => UMAP[i]?.n === n); return p ? { ...SKFX.b[D[p]], els: [SK_CUR.el, UMAP[p].e] } : null; };
+const skList = l => fxList(l, { t: SKFX.t, el: SK_CUR.el, who: WHO });
+const bondSyn = b => `<div class="dbsyn"><p class="dbsh"><b>Elemental Synergy: ${b.s}</b><span>${[...new Set(b.els)].map(orb).join("")}${[...new Set(b.els)].join(" + ")}</span></p>${b.w ? `<p class="dbsw">${b.w}.</p>` : ""}${skList(b.y)}<p class="small dim">Numbers at Bond Level 10, where it ${b.c[1] ? `costs ${b.c[1]} Synergy Shards` : "costs no Synergy Shards"} (${b.c[0]} at level 1).</p></div>`;
 const fxChips = cells => cells?.length && FXI ? `<div class="fxic">${cells.map(c => { const [l, d] = FXI.i[c] || ["", ""];
   return `<span class="fxc" title="${esc(d ? `${l}: ${d}` : l)}"><i style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>${esc(l)}</span>`; }).join("")}</div>` : "";
 function skillBlock(s) {
   const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", "UBB": "ubb", "SBB": "sbb", "BB": "" }[s.kind] ?? "";
   const pills = [s.bc && s.kind !== "Dual BB" ? `${s.bc} BC` : "", s.hits ? `${s.hits} hits` : "", s.type].filter(Boolean);
-  const pid = s.partner && unitIdByName(s.partner);
+  const pid = s.partner && unitIdByName(s.partner), bond = bondOf(s);
   return `<div class="sk"><div class="kn"><span class="tag ${cls}">${s.kind}</span><span class="nm">${esc(s.name)}</span></div>
     ${s.partner ? `<a class="dbbp" href="${pid ? `#/unit/${pid}` : "#"}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span>with <b>${esc(s.partner)}</b></span></a>` : ""}
-    ${fxChips(FX_CUR?.[s.kind])}<p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${pills.length ? `<div class="pills">${pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div>` : ""}
+    ${fxChips(bond ? [...new Set(bond.x.flatMap(r => r[3]))].filter(c => c >= 0) : FX_CUR?.[s.kind])}<p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${bond ? bondSyn(bond) : ""}${pills.length ? `<div class="pills">${pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div>` : ""}
     ${s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, g, r, u]) => `<span class="pill ${rvBetter([l, g, r]) ? "up" : "down"}">${esc(l)} ${g}${u} → ${r}${u}</span>`).join("")}</div>` : ""}
     ${s.item ? `<div class="note" style="border-color:#b382ff">Needs: ${esc(s.item)}</div>` : ""}
     ${s.fx?.length ? `<details><summary>Numbers</summary><ul class="fx">${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? `<span class="fxm">${e.d ? `<span class="fxd">${esc(/^9{3,}\s*turns?$/i.test(e.d.trim()) ? (/\bko\b/i.test(e.p) ? "until used" : "whole battle") : e.d)}</span>` : ""}${e.t ? `<span class="fxt">${esc(e.t)}</span>` : ""}</span>` : ""}</li>`).join("")}</ul></details>`
@@ -3529,8 +3554,63 @@ const mostOf = (s, depth = 0) => {
 const craftShort = g => (g.mats || []).map(m => [m, mostOf(m)]).filter(([m, n]) => n < m.count);
 const shortNote = short => short.length ? `<div class="note short">Not enough to craft it in Revived: ${short.map(([m, n]) =>
   `it needs ${m.count} ${esc(m.name)}, and the ways listed give only ${n} (once each)`).join("; ")}.</div>` : "";
+// raids (raids.json, raid_harvest.py): R.m rows [name, class, map, element, Zel, Karma, Brave Medals, minutes, players, target,
+// [bosses], 1 = raises your class, [[spot, picks, [[item, % per pick, least, most], …]], …]]; R.by: item -> raid -> its spots
+let RAIDS = null;
+const loadRaids = async () => { if (RAIDS) return RAIDS; const R = await load("raids"); if (!R?.m) { delete DB.raids; return null; }
+  R.by = {}; R.m.forEach((m, k) => m[12].forEach(([spot, , L]) => L.forEach(([i, p, a, b]) => { const M = R.by[i] ||= new Map(); (M.get(k) || M.set(k, []).get(k)).push([spot, p, a, b]); })));
+  return RAIDS = R; };
+const raidQty = (a, b) => b > 1 ? ` ×${a === b ? a : `${a}–${b}`}` : "";
+// a tap on a raid or a Raid Class: the website's Raids page with it, in the app the Quests tab
+let rClass = store.get("bf.rclass", 7), rQ = "";  // the Raids page: the Raid Class it shows, and what's typed there
+function raidGo(q) {
+  const wk = window.wkOn || location.hash === "#/raids", t = wk ? "raids" : "drops", c = /^rc([1-7])$/i.exec(q);
+  if (!wk) { $("dq").value = q; saveDropSearch(); } else if (c) { rClass = +c[1]; rQ = ""; store.set("bf.rclass", rClass); } else rQ = q;
+  tabsDrawn.delete(t); scrollPos[t] = 0;
+  if (location.hash === `#/${t}`) { tabsDrawn.add(t); wk ? renderRaids() : renderDrops(); window.scrollTo(0, 0); } else go(`#/${t}`);
+}
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-rq]"); if (!b || e.ctrlKey || e.metaKey) return; e.preventDefault(); raidGo(b.dataset.rq); });
+async function renderRaids() {
+  const box = $("rres"); $("rq").value = rQ; $("rq").closest(".qwrap")?.classList.toggle("has", !!rQ);
+  $("rchips").innerHTML = ""; for (const c of [1, 2, 3, 4, 5, 6, 7]) { const b = chip(`Raid Class ${c}`, !rQ.trim() && c === rClass); b.onclick = () => raidGo(`RC${c}`); $("rchips").append(b); }
+  const [R, I] = await Promise.all([loadRaids(), load("items")]); if (box !== $("rres")) return;
+  box.innerHTML = raidsHtml(R, I, rQ.trim().toLowerCase(), true) || `<div class="empty"><b>No raid found</b>${R ? "Try another name, or choose a Raid Class." : "This version's data doesn't have them."}</div>`;
+}
+$("rq").oninput = () => { rQ = $("rq").value; renderRaids(); };
+// every raid whose map gives an item: the best chance first, the rest by Raid Class
+function raidWays(id) {
+  const rows = [...RAIDS.by[id]].map(([k, S]) => [RAIDS.m[k], S, Math.max(...S.map(x => x[1]))]).sort((a, b) => b[2] - a[2] || a[0][1] - b[0][1] || a[0][0].localeCompare(b[0][0]));
+  const row = ([m, S]) => { const P = new Map(); for (const [spot, p, a, b] of S.sort((x, y) => y[1] - x[1])) { const k = `<span class="chance">${p}%</span><span class="fxt">`, q = raidQty(a, b); (P.get(k + q) || P.set(k + q, [k, q, []]).get(k + q))[2].push(spot); }
+    return `<li><span class="qn"><a href="#/drops" data-rq="${esc(m[0])}">${esc(m[0])}</a></span><div>${[...P.values()].map(([k, q, L]) => `<span class="fxm">${k}${q ? `<b>${q.trim()}</b> ` : ""}${esc(L.join(", "))}</span></span>`).join("")}</div></li>`; };
+  const table = L => { const G = new Map(); for (const r of L) (G.get(r[0][1]) || G.set(r[0][1], []).get(r[0][1])).push(r);
+    return `<div class="qt">${[...G].sort((a, b) => a[0] - b[0]).map(([c, L]) => `<div class="qd"><div class="qdh"><div><small>Raids</small><b>Raid Class ${c}</b></div></div><ul class="qdr">${L.map(row).join("")}</ul></div>`).join("")}</div>`; };
+  const n = rows.length > 8 ? 6 : 8, rest = rows.slice(n);
+  return `<div class="src">Pick it up at these spots on the raid's map. The % is for each pick; best chance first.</div>${table(rows.slice(0, n))}${rest.length ? `<details><summary>${rest.length} more raids</summary>${table(rest)}</details>` : ""}`;
+}
+// the raids a Quests search finds: by name, "rc7", map, boss or element, class by class
+function raidsHtml(R, I, q, page) {  // page: the Raids page, which also finds the raids that give an item
+  if (!R) return "";
+  const words = q.replace(/\braid class ([1-7])\b/g, "rc$1").split(/\s+/).filter(Boolean), nm = id => I[id]?.name || `Item ${id}`, hit = i => page && q.length > 2 && nm(i).toLowerCase().includes(q) ? " class=\"hit\"" : "";
+  const all = R.m.filter(m => { m.s ||= [m[0], `raids rc${m[1]} raid class ${m[1]}`, m[2], m[3], m[9], ...m[10]].join(" ").toLowerCase();
+    return page && !q ? m[1] === rClass : words.every(w => m.s.includes(w)) || page && m[12].some(([, , L]) => L.some(([i]) => hit(i))); });
+  if (!all.length) return "";
+  const pic = (t, id) => `<img src="${t === "u" ? uImg(id) : iImg(id)}" alt="" loading="lazy" onerror="this.remove()">`, short = n => n >= 1e4 ? hpShort(n) : fmt(n), open = all.length <= 3;
+  const chip = (id, more) => `<span class="ichip" onclick="go('#/item/${id}')">${pic("i", id)}${esc(nm(id))}${more}</span>`;
+  const row = m => {
+    const best = new Map(); for (const [, , L] of m[12]) for (const [i, p] of L) best.set(i, Math.max(best.get(i) || 0, p));
+    const meta = [m[2], m[4] ? `${short(m[4])} Zel` : "", m[5] ? `${short(m[5])} Karma` : "", m[6] ? `${m[6]} Brave Medal${m[6] > 1 ? "s" : ""}` : "", m[7] !== 30 ? `${m[7]} minutes` : "", m[8] === 1 ? "1 player" : m[8] !== 4 ? `up to ${m[8]} players` : ""].filter(Boolean);
+    return dungeonRow(m[0], `<p class="dgm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</p><p class="dgf"><em>${m[10].length > 1 ? "Bosses" : m[10].length ? "Boss" : "Target"}</em><span>${esc(m[10].join(", ") || m[9])}</span></p>${m[11] ? `<p class="dgf"><em>Raises your Raid Class to ${m[1] + 1}</em></p>` : ""}`,
+      !best.size ? `<span class="small dim">Nothing to pick up on its map</span>` : `${open ? "" : `<div class="rics">${[...best].sort((a, b) => b[1] - a[1]).map(([i, p]) => `<a href="#/item/${i}"${hit(i)} title="${esc(nm(i))} ${p}%">${pic("i", i)}</a>`).join("")}</div>`}<details class="rspots"${open ? " open" : ""}><summary>${best.size} item${best.size > 1 ? "s" : ""}, spot by spot</summary><table class="tbl"><tr><th>Spot on the map</th><th>Picks</th><th>Chance for each pick</th></tr>${
+        m[12].map(([s, n, L]) => `<tr><td>${esc(s)}</td><td>${n}</td><td>${L.map(([i, p, a, b]) => `<a href="#/item/${i}"${hit(i)}>${pic("i", i)}<span>${esc(nm(i))}${raidQty(a, b)}</span> <b>${p}%</b></a>`).join("")}</td></tr>`).join("")}</table></details>`); };
+  const G = byDungeon(all, m => `Raid Class ${m[1]} › ${m[0]}`, page ? q ? 40 : 1e9 : 25), shown = G.reduce((k, g) => k + g[1].length, 0);
+  const gift = c => R.rc[c] && words.every(w => `raids rc${c} raid class ${c}`.includes(w)) ? dungeonRow(`For reaching Raid Class ${c}`, "", R.rc[c].map(([t, id, n]) => t === "g" ? `<span class="ichip" style="padding-left:10px;cursor:default">${n} Gem${n > 1 ? "s" : ""}</span>`
+    : t === "u" ? `<span class="ichip" onclick="go('#/unit/${id}')">${pic("u", id)}${esc(UMAP[id]?.n || `Unit ${id}`)}${n > 1 ? `<small>×${n}</small>` : ""}</span>` : chip(id, n > 1 ? `<small>×${n}</small>` : "")).join("")) : "";
+  return `<div class="sec">${page ? "" : `<h3 class="green">Raids</h3>`}<div class="src">From the game's raid tables: what you can pick up on each raid's map. A raid takes up to 30 minutes and 4 players unless it says otherwise.</div>${!page && all.length > 30 ? classChips() : ""}${
+    G.map(([d, L]) => dungeonBox(d, "", L.map(([, m]) => row(m)).join("") + gift(d.slice(11)))).join("")}${shown < all.length ? `<div class="src dgmore">Showing ${shown} of ${all.length} raids: choose a Raid Class above, or type a raid's name.</div>` : ""}</div>`;
+}
+const classChips = () => `<div class="chipwrap rcs">${[1, 2, 3, 4, 5, 6, 7].map(c => `<button class="chip on" data-rq="RC${c}">Raid Class ${c}</button>`).join("")}</div>`;
 const getLine = g => { const short = g.mats ? craftShort(g) : [];
-  return `<li><span class="gtag ${slug(g.kind)}">${esc(g.kind)}</span><div>${g.drops ? dropsHtml(g) : g.clears ? questFold(g.clears) : g.texts ? `<ul class="qlist drops">${g.texts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(g.text)}${shortNote(short)}${
+  return `<li><span class="gtag ${slug(g.kind)}">${esc(g.kind)}</span><div>${g.drops ? dropsHtml(g) : g.clears ? questFold(g.clears) : g.texts ? `<ul class="qlist drops">${g.texts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(g.text)}${g.raid ? raidWays(g.raid) : ""}${shortNote(short)}${
   g.mats ? `<ul class="mlist">${g.mats.map(m => { const s = short.find(([x]) => x === m);
     return `<li><b>${m.count}× ${esc(m.name)}</b>${s ? `<span class="nog">only ${s[1]} to get</span>` : ""}${revGet(m).length ? `<ul class="get">${getLines(m)}</ul>` : ""}</li>`; }).join("")}</ul>` : ""}${g.alt ? `<div class="small dim" style="margin-top:4px">Or forge it from: ${g.alt.map(esc).join("; ")}</div>` : ""}</div></li>`; };
 // the ways of one kind under one label: first clears as quests, shops and Grand Quest rewards as lines
@@ -3538,6 +3618,7 @@ const getLines = s => { const out = [], at = {};
   for (const g of revGet(s)) { const c = g.kind === "Clear reward" && /^(First|Every) clear of (.+?)((?: ×[\d,]+)?)$/.exec(g.text);
     if (c) { if (!at.clear) out.push(at.clear = { kind: g.kind, clears: [] }); at.clear.clears.push([c[2], `<span class="fxt">${c[1].toLowerCase()} clear${esc(c[3])}</span>`]); }
     else if (g.drops || g.mats) out.push(g);
+    else if (g.h && RAIDS?.by[g.h]) { const o = at.Raid || (out.push(at.Raid = { kind: "Raid", text: "", texts: [] }), at.Raid); o.texts ||= [o.text]; o.raid = g.h; }  // every raid and spot, as a table
     else if (at[g.kind]) { const o = at[g.kind]; (o.texts ||= [o.text]).push(g.text); }
     else out.push(at[g.kind] = { ...g }); }
   return out.map(getLine).join(""); };
@@ -3771,7 +3852,7 @@ const unitLink = id => UMAP[id] ? `<span class="ulink" data-unit="${id}">${esc(U
 const runPct = ([, cap, appear, n]) => appear * (1 - (1 - cap / 100) ** n);  // as runChance, before rounding
 // how to get a unit in Revived right now: summon gates, capture spots, clear rewards, event shops
 function unitSrcHtml(S, id) {
-  const s = S?.u?.[id]; if (!s || !(s.g || s.c || s.r || s.s)) return "";
+  const s = S?.u?.[id]; if (!s || !(s.g || s.c || s.r || s.s || s.q)) return "";
   const out = [];
   // each gate with its price and when it's open: "This week · until Mon 9 Nov", or "Back Mon 23 Nov" for a rotating one
   if (s.g) out.push(["Summon", foldList(s.g, ([g, p]) => { const st = gateState(S.g[g]), when = st.feat ? st.text.replace(/^Featured (?:this week)?\s*/, "") : st.text === "Always open" ? "" : st.text;
@@ -3781,6 +3862,7 @@ function unitSrcHtml(S, id) {
   if (s.r) out.push(["Clear reward", questFold(s.r.map(([m, first, n]) => [srcQuest(S, m), `<span class="fxt">${first === 1 ? "first clear" : "every clear"}</span>${n > 1 ? `<span class="fxt">×${n}</span>` : ""}`]))]);
   if (s.s) out.push(["Event shop", foldList(s.s, ([t, price, most, n]) => `<li><b>${esc(S.t[t] || "Event token")} shop</b><span class="fxm"><span class="chance">${price} ${esc(S.t[t] || "tokens")}</span>${
     n > 1 ? `<span class="fxt">for ${n}</span>` : ""}<span class="fxt">buy up to ${most}</span></span></li>`)]);
+  if (s.q) out.push(["Raid", s.q.map(([c, n]) => `<div>Reward for reaching <a href="#/drops" data-rq="RC${c}">Raid Class ${c}</a>${n > 1 ? ` ×${n}` : ""}</div>`).join("")]);
   return `<div class="src">✓ Revived's live game data (bfrevive.net, ${day(S.built * 1000)})</div><ul class="get">${out.map(([k, h]) => `<li><span class="gtag ${slug(k)}">${k}</span><div>${h}</div></li>`).join("")}</ul>`;
 }
 // the other quests a unit fights in as an enemy (bfrevive.net's "Fights as an enemy"): it can't be captured there,
@@ -3943,7 +4025,7 @@ async function showUnit(id) {
   if (prev) $("uprev").onclick = () => location.replace(`#/unit/${prev}`);
   if (next) $("unext").onclick = () => location.replace(`#/unit/${next}`);
   window.scrollTo(0, 0);
-  const [w, D, I] = await data; FX_CUR = (await loadFx()).u[id] || null; await window.loadSkFx?.(id);
+  const [w, D, I] = await data; FX_CUR = (await loadFx()).u[id] || null; await loadSkFx(id);
   if (nav !== NAV) return;  // left the page while it loaded
   const d = D[id] || {};
   $("hmeta").innerHTML = [w.maxlv ? `<span class="badge">Max Lv ${w.maxlv}</span>` : "", w.gender ? `<span class="badge">${SEX[w.gender] ? `<img src="/static/sex_${SEX[w.gender][0]}.png" alt="">${SEX[w.gender][1]}` : `<img src="/static/sex_o.png" alt="">${esc(w.gender)}`}</span>` : "",
@@ -4625,7 +4707,7 @@ function drawPlan(id, qty, I, R) {
 }
 
 async function showItem(id) {
-  const nav = NAV, [I, R] = await Promise.all([load("items"), load("recipes")]), s = I[id];
+  const nav = NAV, [I, R] = await Promise.all([load("items"), load("recipes"), loadRaids()]), s = I[id];
   if (nav !== NAV) return;  // left the page while it loaded
   if (!s) return showMissing();
   setTitle(s.name, true); $("share").hidden = true; remember("i", id);
@@ -4661,7 +4743,7 @@ let dropRecent = store.get("bf.dq", []);
 function dropChips() {
   const S = USRC || {}, pic = t => { const i = DRP?.ids?.[t], u = i ? 0 : UNITS.find(x => x.n === t); return i || u ? `<img class="cpic" src="${i ? iImg(i) : uImg(u.id)}" alt="" onerror="this.remove()">` : ""; };
   const chips = (title, list) => list.length ? `<div class="sec"><h3 class="blue">${title}</h3><div class="chipwrap">${list.map(t => `<button class="chip on" data-q="${esc(t)}">${pic(t)}${esc(t)}</button>`).join("")}</div></div>` : "";
-  $("dres").innerHTML = chips("Recent searches", dropRecent) + chips("Try", DROP_EXAMPLES.filter(t => !dropRecent.includes(t))) + weekHtml(S) + (window.wkOn ? "" : comingHtml(S) + gatesHtml(S));  // the website has a page for the gates
+  $("dres").innerHTML = chips("Recent searches", dropRecent) + chips("Try", DROP_EXAMPLES.filter(t => !dropRecent.includes(t))) + (window.wkOn ? "" : `<div class="sec"><h3 class="green">Raids</h3><p class="small dim" style="margin:0 0 6px">The raids of each Raid Class: their bosses, and what every spot on the map gives.</p>${classChips()}</div>`) + weekHtml(S) + (window.wkOn ? "" : comingHtml(S) + gatesHtml(S));  // the website has a page for the gates
   $("dres").querySelectorAll("[data-q]").forEach(b => { b.onclick = () => { $("dq").value = b.dataset.q; renderDrops(); saveDropSearch(); }; if (b.tabIndex === 0 && b.tagName !== "BUTTON") b.onkeydown = e => { if (e.key === "Enter") b.click(); }; });
 }
 function saveDropSearch() {
@@ -4693,7 +4775,7 @@ const dungeonRow = (name, facts, chips) => `<div class="place${facts ? "" : " dg
 async function renderDrops() {
   const q = $("dq").value.trim().toLowerCase();
   if (q.length < 2) { DRP = await load("drops"); USRC = await load("usrc"); if (!$("dq").value.trim()) dropChips(); return; }
-  const [Dr, I, S, BQ] = await Promise.all([load("drops"), load("items"), load("usrc"), loadBoss()]), places = new Map(), revived = new Set();
+  const [Dr, I, S, BQ, RA] = await Promise.all([load("drops"), load("items"), load("usrc"), loadBoss(), loadRaids()]), places = new Map(), revived = new Set();
   if ($("dq").value.trim().toLowerCase() !== q) return;  // a newer search is on its way
   // rows: [item name, place (number into Dr.paths), 1 = Revived's own data, best chance % or null]
   for (const [name, at, onMap, chance] of Dr.index) {
@@ -4708,17 +4790,17 @@ async function renderDrops() {
   // units you can capture in the quests that match: "Kagan Desert" lists who joins there
   const caught = new Map();
   for (const [low, p, id, ch] of whereOf(S)) if (low.includes(q)) { const at = caught.get(p) || caught.set(p, new Map()).get(p); if (!(at.get(id)?.[0] >= ch[0])) at.set(id, ch); }
-  const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])), qh = questsHtml(BQ, I, q), order = questOrder(BQ);
+  const capPlaces = [...caught].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])), qh = questsHtml(BQ, I, q), rh = raidsHtml(RA, I, q), order = questOrder(BQ);
   const boxes = (list, n, chips) => { const G = byDungeon(list, x => x[0], n); return G.map(([d, L]) => dungeonBox(d, banOf(d), L.sort((a, b) => order(d, a, b)).map(([name, x]) => dungeonRow(name, "", chips(x[1]))).join(""))).join("") + moreNote(G, list.length, "places"); };
   $("dres").innerHTML = (units.length ? `<div class="sec"><h3 class="blue">Units</h3><div class="recent">${units.map(u => unitMini(u.id)).join("")}</div><p class="small dim" style="margin:4px 0 0">Open a unit for its summon gates, capture spots and rewards.</p></div>` : "")
     + (items.length ? `<div class="sec"><h3 class="purple">Items</h3>${items.map(s => `<div class="item" style="margin:0 0 8px" onclick="go('#/item/${s.id}')"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${esc(s.name)}${nogTag(s)}</div><div class="s">${esc(s.desc)}</div></div></div>`).join("")}</div>` : "")
-    + qh
+    + rh + qh
     + (ranked.length ? `<div class="sec"><h3 class="green">Drops in</h3><div class="src">✓ Revived's own drop table (bfrevive.net)</div>${boxes(ranked, 60, ns =>
         [...ns].sort((a, b) => (b[1] || 0) - (a[1] || 0) || a[0].localeCompare(b[0])).map(([n, c]) => { const i = Dr.ids[n];
         return `<span class="ichip" ${i ? `onclick="go('#/item/${i}')"` : ""}>${i ? `<img src="${iImg(i)}" alt="" onerror="this.remove()">` : ""}${esc(n)}${c ? `<small>${c}%</small>` : ""}</span>`; }).join(""))}</div>` : "")
     + (capPlaces.length ? `<div class="sec"><h3 class="green">Capture here</h3><div class="src">Your chance to get each unit in one run</div>${boxes(capPlaces, 30, us =>
         [...us].sort((a, b) => b[1][0] - a[1][0] || UMAP[b[0]].r - UMAP[a[0]].r).map(([id, c]) => `<span class="ichip" onclick="go('#/unit/${id}')"><img src="${uImg(id)}" alt="" onerror="this.remove()">${esc(UMAP[id].n)}<small>${c[1]}%</small></span>`).join(""))}</div>` : "")
-    + (!items.length && !ranked.length && !units.length && !capPlaces.length && !qh ? `<div class="empty"><b>Nothing found</b>Try another name.</div>` : "");
+    + (!items.length && !ranked.length && !units.length && !capPlaces.length && !qh && !rh ? `<div class="empty"><b>Nothing found</b>Try another name.</div>` : "");
 }
 
 // the quests that match a Quests search, from the boss data (Revived's server, 26 Dec 2026): energy, battles, EXP, Zel,
@@ -7463,7 +7545,7 @@ async function showCompare() {
 }
 
 // ---------------- navigation ----------------
-const TABS = { units: "Units", elgifs: "Elgifs", spheres: "Items", drops: "Quests", gates: "Summon gates", bosses: "Bosses (beta)", sa: "Summoner Arc (beta)", team: "Team", favs: "Favorites & box" };  // as the game's buttons say
+const TABS = { units: "Units", elgifs: "Elgifs", spheres: "Items", drops: "Quests", raids: "Raids", gates: "Summon gates", bosses: "Bosses (beta)", sa: "Summoner Arc (beta)", team: "Team", favs: "Favorites & box" };  // as the game's buttons say
 let tab = "units", tabsDrawn = new Set();
 function setTitle(t, sub) {
   $("title").textContent = t; document.body.classList.toggle("sub", !!sub);
@@ -7827,7 +7909,7 @@ async function route() {
   if (tab === "favs") renderFavs();
   else if (tab === "team") renderTeam();
   else if (tab === "spheres" && tabsDrawn.has(tab)) refreshItemMarks();
-  else if (!tabsDrawn.has(tab)) { tabsDrawn.add(tab); if (tab === "units") renderUnits(); if (tab === "spheres") renderSpheres(); if (tab === "drops") renderDrops(); if (tab === "gates") renderGates(); if (tab === "elgifs") renderElgifs(); if (tab === "bosses") renderBosses(); if (tab === "sa") renderSA(); }
+  else if (!tabsDrawn.has(tab)) { tabsDrawn.add(tab); if (tab === "units") renderUnits(); if (tab === "spheres") renderSpheres(); if (tab === "drops") renderDrops(); if (tab === "raids") renderRaids(); if (tab === "gates") renderGates(); if (tab === "elgifs") renderElgifs(); if (tab === "bosses") renderBosses(); if (tab === "sa") renderSA(); }
   const at = scrollPos[tab] || 0;  // read now: the browser's own (cut off) scroll of Back overwrites it before the next frame
   requestAnimationFrame(() => window.scrollTo(0, at));
 }
@@ -7996,9 +8078,9 @@ window.BFBack = () => {
     on("#urole .chip", (c, k) => uState.roles.has(roles[k])); on("#uget .chip:not([data-rv])", (c, k) => uState.get.has(GETS[k][0]));
     on("#uget [data-rv]", c => c.dataset.rv === uState.rv); on("#umine", () => uState.mine); on("#umiss", () => uState.miss);
   };
-  const unitsWith = ({ el: e, rar, role } = {}) => {
-    Object.assign(uState, { els: new Set(e ? [e] : ELS), rar: new Set(rar === "all" ? [] : rar ? [rar] : ["omni", "7", "6"]), roles: new Set(role ? [role] : []), get: new Set(), q: "", mine: false, miss: false, rv: "" });
-    $("uq").value = ""; $("uq").closest(".qwrap")?.classList.remove("has"); syncChips(); renderUnits(); if (pageOf() !== "units" || idOf()) go("#/units"); window.scrollTo(0, 0);
+  const unitsWith = ({ el: e, rar, role, get, rv = "", q = "" } = {}) => {
+    Object.assign(uState, { els: new Set(e ? [e] : ELS), rar: new Set(rar === "all" ? [] : rar ? [rar] : ["omni", "7", "6"]), roles: new Set(role ? [role] : []), get: new Set(get ? [get] : []), q, mine: false, miss: false, rv });
+    $("uq").value = q; $("uq").closest(".qwrap")?.classList.toggle("has", !!q); syncChips(); renderUnits(); if (pageOf() !== "units" || idOf()) go("#/units"); window.scrollTo(0, 0);
   };
   const DO = { about: () => showAbout(), random: () => { const L = UNITS.filter(u => u.r >= 7 && !u.f); go(`#/unit/${L[Math.floor(Math.random() * L.length)].id}`); },
     week: () => drops1(() => $("wksec")) };
@@ -8015,7 +8097,7 @@ window.BFBack = () => {
   // ---------------- header: the name, the search, and the menus that open from it ----------------
   const hb = (k, label, d, name = "") => { const b = el("button", `wkhb wkb-${k}`, svg(d) + (name && `<span>${name}</span>`)); b.dataset.k = k; b.setAttribute("aria-label", label); b.title = label; b.onclick = () => panel(k); return b; };
   const brand = el("a", "wkbrand", "BF Companion"); brand.href = "#/home";
-  const q = el("div", "wksq", `<input id="wkqi" type="search" placeholder="Search BF Companion" autocomplete="off" aria-label="Search units, items, bosses and summon gates"><div class="wkres" id="wkres"></div>`);
+  const q = el("div", "wksq", `<input id="wkqi" type="search" placeholder="Search BF Companion" autocomplete="off" aria-label="Search pages, filters, units, items, bosses and summon gates"><div class="wkres" id="wkres"></div>`);
   const bMenu = hb("menu", "Menu", [0, 7.900, 15.800].map(y => `<rect y="${y}" width="20" height="4.200" rx="1.200"/>`).join("")), bTools = hb("tools", "Tools", `<path d="M8.300 1h3.400l.5 2.500 1.600.7 2.100-1.400 2.400 2.400-1.500 2.100.7 1.600 2.500.5v3.400l-2.500.5-.7 1.600 1.400 2.100-2.400 2.400-2.100-1.500-1.600.7-.4 2.400H8.300l-.5-2.500-1.600-.7-2.100 1.500-2.400-2.400 1.500-2.100-.7-1.600L0 12.700V9.300l2.500-.5.700-1.600-1.400-2.100 2.400-2.400 2.100 1.500 1.600-.7zM10 7a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/>`),
     bMe = hb("me", "My box", `<circle cx="10" cy="4.900" r="4.900"/><path d="M.4 15.600c0-3.600 1.900-6.300 4.500-6.600 1.300 2.700 8.900 2.700 10.200 0 2.600.3 4.500 3 4.500 6.600 0 2.900-1.500 4.400-4.100 4.400h-11C1.900 20 .4 18.500.4 15.600z"/>`, "My box");
   const bNight = hb("night", "", `<path d="M17.500 12.300A7.600 7.600 0 0 1 7.700 2.500a7.800 7.800 0 1 0 9.800 9.800z"/>`, " "), bOld = hb("old", "Switch to the old look", `<path d="M10 1.500a8.500 8.500 0 1 0 0 17c1.600 0 2-1.100 1.400-2.200-.7-1.200.1-2.500 1.500-2.500h1.800a3.800 3.800 0 0 0 3.800-3.800c0-4.700-3.800-8.500-8.500-8.500zM5.200 11.300a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800zm2.300-4a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800zm5 0a1.400 1.400 0 1 1 0-2.800 1.400 1.400 0 0 1 0 2.800z"/>`, "Old look");
@@ -8036,7 +8118,7 @@ window.BFBack = () => {
   // ---------------- the menus at the sides: a heading opens or closes its list (kept) ----------------
   const GROUPS = [["Navigation", [["#/home", "Main page"], ["#/units", "Units"], ["about", "What's new"], ["random", "Random unit"], ["week", "This week in Revived"]]],
     ["Units", [["#/units", "Unit list"], ["#/tiers", "Tier list"], ["#/compare", "Compare units"], ["#/favs", "Favorites and box"], ["#/pulls", "My pulls"]]],
-    ["Equipment", [["#/spheres", "Spheres and items"], ["#/elgifs", "Elgifs"]]], ["Gameplay", [["#/drops", "Quests and drops"], ["#/gates", "Summon gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]]],
+    ["Equipment", [["#/spheres", "Spheres and items"], ["#/elgifs", "Elgifs"]]], ["Gameplay", [["#/drops", "Quests and drops"], ["#/raids", "Raids"], ["#/gates", "Summon gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]]],
     ["Teams", [["#/team", "Team builder"], builds]], ["Units by Element", ELS.map(e => [`el:${e}`, e, `/static/orb_${e}.png`])]];
   left.innerHTML = `<a class="wklogo" href="#/home"><img src="/static/logo.png" alt="Brave Frontier"></a><div class="wkcard"><span class="wkx"><a role="button" tabindex="0"></a></span>${
     GROUPS.map(([t, l]) => `<h3 role="button" tabindex="0">${t}</h3>${list(l)}`).join("")}</div><div class="wkcard" id="wkrec" hidden><h3>Recently Viewed</h3><ul></ul></div>`;
@@ -8055,9 +8137,9 @@ window.BFBack = () => {
   tools.append(back, share, $("uedit"), mode, news); const rel = el("div", "btnrow wkrel"); head.append($("title"), tabs, rel);
   tabs.firstChild.firstChild.onclick = e => { e.preventDefault(); window.scrollTo(0, 0); };
   load("version").then(V => { if (V.version) $("wkver").textContent = ` ${V.version}${V.built ? `, updated ${day(V.built)}` : ""}`; });
-  const U = [["#/units", "Unit list"], ["#/tiers", "Tier list"], ["#/compare", "Compare units"]], I = [["#/spheres", "Spheres and items"], ["#/elgifs", "Elgifs"]], Q = [["#/drops", "Quests and drops"], ["#/gates", "Summon gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]],
+  const U = [["#/units", "Unit list"], ["#/tiers", "Tier list"], ["#/compare", "Compare units"]], I = [["#/spheres", "Spheres and items"], ["#/elgifs", "Elgifs"]], Q = [["#/drops", "Quests and drops"], ["#/raids", "Raids"], ["#/gates", "Summon gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]],
     T = [["#/team", "Team builder"], builds].filter(Boolean), F = [["#/favs", "Favorites and box"], ["#/pulls", "My pulls"], ["#/compare", "Compare units"]];
-  const REL = { units: U, tiers: U, compare: U, spheres: I, elgifs: I, drops: Q, gates: Q, bosses: Q, sa: Q, team: T, builds: T, favs: F, pulls: F };
+  const REL = { units: U, tiers: U, compare: U, spheres: I, elgifs: I, drops: Q, raids: Q, gates: Q, bosses: Q, sa: Q, team: T, builds: T, favs: F, pulls: F };
 
   const foot = el("footer", "wkfoot", `<p>Data from the game's own files, <a href="https://bfrevive.net" target="_blank" rel="noopener">bfrevive.net</a> and the Brave Frontier Wiki.</p><p>BF Companion is fan-made: not affiliated with gumi or the BF Revive team.</p>`);
   const up = el("button", "wktop"); up.hidden = true; up.title = "Back to top"; up.setAttribute("aria-label", "Back to top"); up.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -8097,33 +8179,110 @@ window.BFBack = () => {
   };
   mode.addEventListener("click", () => around()); addEventListener("hashchange", () => around());
 
-  // ---------------- the header's search: units, items and bosses by name ----------------
-  const inp = $("wkqi"), res = $("wkres"); let idx = null, sel = -1, run = 0;
-  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  // ---------------- the header's search ----------------
+  // First the pages and filters that what's typed names ("raid item": Spheres and items with Raid on; the user, 1 Jan 2027),
+  // then units, items, bosses and gates by name, then the other places with it: skills, sphere effects, Elgifs, quests
+  const openTab = (t, draw) => { tabsDrawn.add(t); scrollPos[t] = 0; searchX(); if (pageOf() !== t || idOf()) go(`#/${t}`); draw(); window.scrollTo(0, 0); };
+  const itemsWith = ({ type = "All", src = "", el: e = "", q = "" } = {}) => { sType = type; sSrc = src; sEl = e; sRev = sFav = false;
+    [["bf.stype", type], ["bf.ssrc", src], ["bf.sel", e], ["bf.srev", false]].forEach(x => store.set(...x)); $("stype").replaceChildren(); $("sel").replaceChildren(); $("sq").value = q; openTab("spheres", renderSpheres); };
+  const elgifsWith = (k, q = "") => { eType = k; store.set("bf.etype", k); $("echips").replaceChildren(); $("eq").value = q; openTab("elgifs", renderElgifs); };
+  const bossesWith = (k, q = "") => { bType = k; store.set("bf.btype", k); $("bchips").replaceChildren(); $("bq").value = q; openTab("bosses", renderBosses); };
+  const saWith = k => { saSec = k; store.set("bf.sasec", k); $("saqin").value = ""; openTab("sa", renderSA); };
+  const inp = $("wkqi"), res = $("wkres"); let idx = null, goto = null, sel = -1, run = 0, acts = [], late = 0;
+  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), wordsOf = s => plain(s).split(/[^a-z0-9★*%]+/).filter(Boolean);
+  const nUnits = ({ el: e, rar, role, get, rv, q = "" } = {}) => { const R = rar === "all" || q ? [] : rar ? [rar] : ["omni", "7", "6"], is = RARITY.filter(r => R.includes(r[0]));
+    return UNITS.filter(u => (!e || !u.e || u.e === e) && (!R.length || is.some(r => r[2](u))) && (!role || roleOf(u.id, role, true)) && (!rv || (TAGS.rv?.[u.id] || "").includes(rv))
+      && (!get || (get === "w" ? weekGate(u.id) : USRC?.u?.[u.id]?.[get])) && searchHit(u, q)).length; };
+  const rarName = r => r === "omni" ? "Omni" : r ? `${r}★` : "";
+  const unitGo = (o, kw = "") => ({ t: [o.el, rarName(o.rar), o.role && TAGS.labels[o.role], "units"].filter(Boolean).join(" "), kw: `unit ${o.rar === "omni" ? "" : o.rar ? "star" : ""} ${kw}`, at: "Units", n: () => nUnits(o), img: o.el ? `/static/orb_${o.el}.png` : "/static/nav_unit.png", go: () => unitsWith(o) });
+  const WAYS = { Craft: ["Spheres and items to craft", "craftable crafting recipe now"], Shop: ["Shop items", "shops token exchange buy"], Raid: ["Raid items", "raids harvest materials rc"], Frontier: ["Frontier items", "hunter gate rift spire fh fg"],
+    "Clear reward": ["Quest reward items", "quests clear first"], Drops: ["Items that drop in quests", "drops chest farm"] };
+  // the pages and filters it can open: t its name, kw more words that find it, at which page, n how many are there
+  const pagesIdx = (IT, R, B, E, S) => {
+    const L = Object.values(IT).filter(i => i.name), A = Array.isArray(E) ? E : [], B0 = Object.values(B.b || {}), I = (o, t, kw, has, img = "/static/nav_item.png") => ({ t, kw: `sphere item ${kw}`, at: "Spheres and items", n: () => L.filter(has).length, img, go: () => itemsWith(o) });
+    const P = (t, to, kw, img) => ({ t, kw, at: "Page", img: `/static/nav_${img}.png`, go: () => typeof to === "string" ? go(to) : to() });
+    const way = new Map(A.map(e => [e, new Set(elgifWays(e, S).map(w => w[0]))]));
+    return [
+      P("Units", () => unitsWith({ rar: "all" }), "unit list characters", "unit"), I({}, "Spheres and items", "equipment materials list", () => true), P("Elgifs", () => elgifsWith("All"), "elgif list", "elgif"), P("Bosses", () => bossesWith("All"), "boss list fights moves ai", "boss"),
+      P("Quests and drops", () => drops1(() => null), "quest drop farm where map", "quest"), P("Summon gates", "#/gates", "gate banner pull rates summoning", "unit"), P("This week in Revived", DO.week, "event events calendar today rotation", "quest"),
+      P("Tier list", "#/tiers", "best units ranking tiers", "unit"), P("Team builder", "#/team", "squad party auto fill damage coverage", "team"), ...(buildsShown() ? [P("Community builds", "#/builds", "squads shared posts", "team")] : []),
+      P("Compare units", "#/compare", "versus vs", "unit"), P("Favorites and box", "#/favs", "my box favourite owned", "unit"), P("My pulls", "#/pulls", "pull summoned", "unit"), P("What's new", DO.about, "update changes version changelog", "quest"), P("Random unit", DO.random, "surprise", "unit"),
+      ...[["arms", "Summoner Arms", "weapons"], ["quests", "Summoner Arc quests", "story"], ["abilities", "Summoner abilities", "ability tree"], ["elements", "Summoner element levels", ""], ["levels", "Summoner levels", "exp"]].map(([k, t, kw]) => ({ t, kw: `sa arc ${kw}`, at: "Summoner Arc", img: "/static/nav_sa.png", go: () => saWith(k) })),
+      ...SGET.map(([k, l]) => { const [t, kw] = WAYS[k] || [`${l} items`, ""]; return I({ src: k }, t, kw, s => fromSrc(s, k)); }),
+      P("Raids", "#/raids", "raid class rc mission boss map harvest spot", "quest"),  // after "Raid items", so "raid" opens the items first
+      ...[1, 2, 3, 4, 5, 6, 7].map(c => ({ t: `Raid Class ${c} raids`, kw: `rc${c} rc mission`, at: "Raids", n: () => (RAIDS?.m || []).filter(m => m[1] === c).length, img: "/static/nav_quest.png", go: () => raidGo(`RC${c}`), need: /^(?:rc\d?|class|[1-7])$/ })),
+      ...ELS.map(e => unitGo({ el: e })), ...["omni", "7", "6", "5"].map(r => unitGo({ rar: r })), ...Object.keys(TAGS.labels).map(c => unitGo({ role: c })),
+      ...[...new Set(L.filter(s => s.type).map(s => s.type))].sort().map(t => I({ type: t }, /sphere$/i.test(t) ? `${t}s` : `${t} spheres`, "type", s => s.type === t)),
+      ...ELS.map(e => I({ type: "Spheres", el: e }, `${e} spheres`, "element", s => s.type && new RegExp(`\\b${e}\\b`, "i").test(s.desc || ""), `/static/orb_${e}.png`)),
+      ...[["w", "Units in this week's gates", "summon week event"], ["g", "Units you can summon", "gate gates"], ["c", "Units you can capture", "drop drops"]].map(([k, t, kw]) => ({ ...unitGo({ get: k, rar: "all" }), t, kw })), { ...unitGo({ get: "rs", rar: "all" }), t: "Units from rewards and shops", kw: "reward shop exchange", n: null },
+      ...[["b", "Units buffed in Revived", "buff stronger"], ["n", "Units nerfed in Revived", "nerf weaker"]].map(([k, t, kw]) => ({ ...unitGo({ rv: k, rar: "all" }), t, kw })),
+      ...ELS.map(e => ({ t: `${e} bosses`, kw: "boss", at: "Bosses", n: () => B0.filter(b => b[1] === e).length, img: `/static/orb_${e}.png`, go: () => bossesWith(e) })), { t: "Notable bosses", kw: "boss big hard strongest trial raid", at: "Bosses", n: () => B0.filter(b => b[2]).length, img: "/static/nav_boss.png", go: () => bossesWith("Big") },
+      ...ESRC.map(k => ({ t: `${k} Elgifs`, kw: "elgif", at: "Elgifs", n: () => A.filter(e => way.get(e).has(k)).length, img: "/static/nav_elgif.png", go: () => elgifsWith(k) })).filter(x => x.n()),
+    ].map(x => ({ ...x, tw: wordsOf(x.t), kw: wordsOf(x.kw) }));
+  };
   const build = async () => {
     if (idx) return idx;
-    const [IT, B, S] = await Promise.all([load("items"), load("bosses"), load("usrc")]);
-    return idx = [...UNITS.filter(u => !u.f).map(u => [plain(u.n), u.n, `#/unit/${u.id}`, uImg(u.id), u.r === 8 ? "Omni unit" : `${u.r}★ unit`, u.r]),
-      ...Object.values(IT).filter(i => i.name).map(i => [plain(i.name), i.name, `#/item/${i.id}`, iImg(i.id), i.type ? "Sphere" : "Item", 0]),
-      ...Object.entries(B.b || {}).map(([id, b]) => [plain(b[0]), b[0], `#/boss/${id}`, uImg(b[4] || id), "Boss", 0]),
-      ...Object.entries(S?.g || {}).map(([g, v]) => [gateName(v[0]), g, gateFaces(S, g, 1)[0]]).filter(x => x[2]).map(([n, g, u]) => [plain(n), n, `#/gate/${g}`, uImg(u.id), "Summon gate", 0])];
+    const [IT, B, S, R, E] = await Promise.all([load("items"), loadBoss(), load("usrc"), load("recipes"), load("elgifs"), loadElgx(), loadRaids()]); if (S?.u) USRC = S;
+    goto = pagesIdx(IT, R || {}, B || {}, E, S);
+    return idx = [...UNITS.filter(u => !u.f).map(u => [plain(u.n), u.n, `#/unit/${u.id}`, uImg(u.id), u.r === 8 ? "Omni unit" : `${u.r}★ unit`, u.r, `${u.e || ""} unit units ${u.r === 8 ? "omni" : u.r}`.toLowerCase().split(" ")]),
+      ...Object.values(IT).filter(i => i.name).map(i => [plain(i.name), i.name, `#/item/${i.id}`, iImg(i.id), i.type ? "Sphere" : "Item", 0, i.type ? ["sphere"] : ["item"]]),
+      ...Object.entries(B?.b || {}).map(([id, b]) => [plain(b[0]), b[0], `#/boss/${id}`, uImg(b[4] || id), "Boss", 0, ["boss", (b[1] || "").toLowerCase()]]),
+      ...(RAIDS?.m || []).map(m => [plain(m[0]), m[0], "#/raids", "/static/nav_quest.png", `Raid, class ${m[1]}`, 0, ["raid", "raids", `rc${m[1]}`], m[0]]),
+      ...Object.entries(S?.g || {}).map(([g, v]) => [gateName(v[0]), g, gateFaces(S, g, 1)[0]]).filter(x => x[2]).map(([n, g, u]) => [plain(n), n, `#/gate/${g}`, uImg(u.id), "Summon gate", 0, ["gate", "summon"]])];
   };
+  const SMALL = new Set(["from", "in", "of", "the", "with", "for", "and", "that", "to", "star", "stars"]), one = w => w.length > 3 ? w.replace(/sses$/, "ss").replace(/([^s])s$/, "$1") : w;  // "items" finds "item"
+  // the pages and filters whose words start with every word typed; the closest first
+  const pagesFor = ws => {
+    const hit = x => { let k = 0; for (const w of ws) { const a = one(w), t = x.tw.some(y => one(y) === a) ? 0 : x.tw.some(y => y.startsWith(a)) ? 1 : x.kw.some(y => one(y) === a) ? 2 : x.kw.some(y => a.length > 2 && y.startsWith(a)) ? 3 : 9; if (t === 9) return 9; k = Math.max(k, t); } return k; };
+    const out = goto.filter(x => !x.need || ws.some(w => x.need.test(w))).map(x => [hit(x), x]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+    // an element, a rarity and a role together: "fire omni units", "7 light mitigators"
+    const o = {}, rest = []; for (const w of ws) { const e = ELS.find(x => x.toLowerCase() === w), r = (w.match(/^(omni|[567])(?:s|★|\*)?$/) || [])[1]; if (e && !o.el) o.el = e; else if (r && !o.rar) o.rar = r; else if (one(w) !== "unit") rest.push(w); }
+    if (rest.length) { const c = canonQ(rest.join(" ")); o.role = Object.keys(TAGS.labels).find(k => TAGS.labels[k].toLowerCase() === c); }
+    if (!rest.length || o.role) { const x = Object.keys(o).length && unitGo(o); if (x && !out.some(y => y.t === x.t)) out.unshift(x); }
+    return out.slice(0, 6);
+  };
+  const PLACE = [["spheres", /^(?:spheres?|items?)$/], ["units", /^units?$/], ["bosses", /^boss(?:es)?$/], ["elgifs", /^elgifs?$/], ["drops", /^(?:quests?|drops?)$/]];
+  // where else the words are: a unit's skills and roles, a sphere's effect, Elgifs, bosses, quests ("atk cap spheres": only spheres)
+  const places = async ws => {
+    const in_ = PLACE.filter(([, re]) => ws.some(w => re.test(w))).map(x => x[0]), q = ws.filter(w => !PLACE.some(([, re]) => re.test(w))).join(" "), at = k => !in_.length || in_.includes(k); if (q.length < 2) return [];
+    const [IT, B, E, S] = await Promise.all([load("items"), loadBoss(), load("elgifs"), load("usrc"), q.length > 2 && skillText()]), L = Object.values(IT).filter(s => s.name), qw = q.split(" "), all = s => qw.every(w => s.includes(w));
+    const has = (k, t, img, n, f) => at(k) && n ? { t, at: k === "drops" ? `${num(n)} quest${n > 1 ? "s" : ""}` : num(n), img: `/static/nav_${img}.png`, go: f } : null, sph = at("spheres") ? L.filter(s => s.type && itemHit(s, q)).length : 0, nm = at("spheres") ? L.filter(s => s.name.toLowerCase().includes(q)).length : 0;
+    return [has("units", `Units with “${q}”`, "unit", at("units") && nUnits({ q }), () => unitsWith({ q })), sph ? has("spheres", `Spheres with “${q}”`, "item", sph, () => itemsWith({ type: "Spheres", q })) : has("spheres", `Spheres and items named “${q}”`, "item", nm, () => itemsWith({ q })),
+      has("elgifs", `Elgifs with “${q}”`, "elgif", (Array.isArray(E) ? E : []).filter(e => `${e.name} ${e.desc} ${elgifWays(e, S).flat().join(" ")}`.toLowerCase().includes(q)).length, () => elgifsWith("All", q)),
+      has("bosses", `Bosses with “${q}”`, "boss", B ? Object.values(B.find).filter(all).length : 0, () => bossesWith("All", q)), has("drops", `Quests with “${q}”`, "quest", B ? Object.values(B.q).filter(Q => all(Q[0].toLowerCase())).length : 0, () => saQuest(q))].filter(Boolean);
+  };
+  const num = n => n.toLocaleString("en-US"), goRow = x => { const n = typeof x.n === "function" ? x.n() : x.n; return `<a href="#" data-go="${acts.push(x.go) - 1}"><img src="${x.img}" alt=""><span>${esc(x.t)}</span><small>${x.at}${n ? ` · ${num(n)}` : ""}</small></a>`; };
+  const box = (t, html) => html ? `<b class="wkrh">${t}</b>${html}` : "";
+  const TRY = ["raid items", "fire omni units", "crit damage spheres", "arena elgifs", "dark bosses", "tier list"];
   const find = async () => {
-    const t = plain(inp.value.trim()), me = ++run; sel = -1; if (!t) { res.innerHTML = ""; return; }
+    const t = plain(inp.value.trim()).replace(/\s+/g, " "), me = ++run; sel = -1; clearTimeout(late);
+    if (!t) { res.innerHTML = `<p class="wkrt"><span>Try:</span>${TRY.map(x => `<button type="button" data-q="${x}">${x}</button>`).join("")}</p>`; return; }
     const L = await build(); if (me !== run) return;
-    const rank = x => x[0] === t ? 0 : x[0].startsWith(t) ? 1 : x[0].includes(" " + t) ? 2 : 3;
-    res.innerHTML = L.filter(x => x[0].includes(t)).sort((a, b) => rank(a) - rank(b) || b[5] - a[5] || a[1].length - b[1].length).slice(0, 14)
-      .map(x => `<a href="${x[2]}"><img src="${x[3]}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(x[1])}</span><small>${x[4]}</small></a>`).join("") || `<p>Nothing found with that name.</p>`;
+    const ws = wordsOf(t).filter((w, i, a) => a.length === 1 || !SMALL.has(w)), pages = t.length > 1 && ws.length ? pagesFor(ws) : []; acts = [];
+    const rank = x => x[0] === t ? 0 : x[0].startsWith(t) ? 1 : x[0].includes(" " + t) ? 2 : x[0].includes(t) ? 3 : 4;
+    const names = L.filter(x => x[0].includes(t) || ws.length > 1 && ws.some(w => x[0].includes(w)) && ws.every(w => x[0].includes(w) || x[6].includes(one(w)))).sort((a, b) => rank(a) - rank(b) || b[5] - a[5] || a[1].length - b[1].length);
+    const row = x => `<a href="${x[2]}"${x[7] ? ` data-rq="${esc(x[7])}"` : ""}><img src="${x[3]}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(x[1])}</span><small>${x[4]}</small></a>`, top = names.filter(x => x[0] === t), more = names.slice(top.length, 10);
+    const html = (top.length ? top.slice(0, 4).map(row).join("") : "") + box("Pages and filters", pages.map(goRow).join("")) + box("By name", more.map(row).join(""));
+    res.innerHTML = html || `<p>Searching…</p>`;
+    late = setTimeout(async () => {  // a moment after the last letter: these look through every text
+      const l = (await places(ws)).filter(y => !pages.some(x => x.at === "Units" && x.n && y.t.startsWith("Units") && num(x.n()) === y.at)); if (me !== run) return;  // not the same units twice
+      if (l.length) { const s = box("Look further", l.map(goRow).join("")); if (html) res.insertAdjacentHTML("beforeend", s); else res.innerHTML = s; return; }
+      if (html) return;
+      const close = closeNames(t, L, x => x[1], x => x[5]).slice(0, 6); res.innerHTML = close.length ? box("Did you mean", close.map(row).join("")) : `<p>Nothing found. Try fewer words, or a name.</p>`;
+    }, 200);
   };
-  const close = () => { run++; res.innerHTML = ""; };
-  inp.addEventListener("focus", () => { build(); if (inp.value) find(); }); inp.addEventListener("input", find);
+  const close = () => { run++; clearTimeout(late); res.innerHTML = ""; };
+  inp.addEventListener("focus", () => { build(); find(); }); inp.addEventListener("input", find);
   inp.addEventListener("keydown", e => {
     const as = qa("a", res);
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(0, Math.min(as.length - 1, sel + (e.key === "ArrowDown" ? 1 : -1))); as.forEach((a, i) => a.classList.toggle("on", i === sel)); as[sel]?.scrollIntoView({ block: "nearest" }); }
-    else if (e.key === "Enter") { const a = as[Math.max(0, sel)]; if (a) { location.hash = a.getAttribute("href"); inp.value = ""; close(); } }
+    else if (e.key === "Enter") { as[Math.max(0, sel)]?.click(); inp.blur(); }
     else if (e.key === "Escape") close();
   });
-  res.addEventListener("click", e => { if (e.target.closest("a")) { inp.value = ""; close(); } });
+  res.addEventListener("click", e => {
+    const b = e.target.closest("[data-q]"), a = e.target.closest("a"); if (b) { e.stopPropagation(); inp.value = b.dataset.q; inp.focus(); find(); return; }
+    if (!a) return; const f = acts[a.dataset.go]; inp.value = ""; close(); if (f) { e.preventDefault(); f(); }
+  });
   document.addEventListener("click", e => { if (!q.contains(e.target)) close(); });
 
   // ---------------- the Units page's filters: buttons that open their row of small buttons ----------------
@@ -8193,13 +8352,11 @@ window.BFBack = () => {
 
   // ---------------- a unit's skills: name | type, hits, BC, multiplier over what it does ----------------
   // a BB/SBB/UBB as a list (skfx.json, skill_fx.py): who gets it on the left, then each effect with its icon, strength and turns
-  let SKFX = null, SK_CUR = null; const WHO = ["All enemies", "One enemy", "Random enemies", "All allies", "One ally", "This unit", "Enemies in PvP"];
-  window.loadSkFx = async id => { if (!SKFX) { const x = await load("skfx"); if (x?.u && x?.t) SKFX = x; else delete DB.skfx; } SK_CUR = SKFX?.u[id] && FXI ? { el: UMAP[id]?.e, k: SKFX.u[id] } : null; };
   const skRow = (s, at = "") => {
-    const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", UBB: "ubb", SBB: "sbb", BB: "bb" }[s.kind] || "", fx = SK_CUR?.k[s.kind], pid = s.partner && unitIdByName(s.partner), mod = fullMod(s);
+    const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", UBB: "ubb", SBB: "sbb", BB: "bb" }[s.kind] || "", bond = bondOf(s), fx = bond ? bond.x : SK_CUR?.k[s.kind], pid = s.partner && unitIdByName(s.partner), mod = fullMod(s);
     const facts = [s.type, s.hits, s.kind === "Dual BB" ? "" : s.bc, mod ? `${fmt(mod)}%` : ""], has = facts.some(Boolean);
     const name = `<td class="skn"${has ? ` rowspan="2"` : ""}><span class="tag ${cls}">${s.kind}</span><span class="nm">${esc(s.name)}</span>${s.partner ? `<a class="dbbp" href="${pid ? `#/unit/${pid}` : "#"}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span>with <b>${esc(s.partner)}</b></span></a>` : ""}</td>`;
-    const dur = d => /^9{3,}\s*turns?$/i.test(d.trim()), text = `<td colspan="4" class="skt"><p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${fx ? fxList(fx, { t: SKFX.t, el: SK_CUR.el, who: WHO }) : fxChips(FX_CUR?.[s.kind])}${
+    const dur = d => /^9{3,}\s*turns?$/i.test(d.trim()), text = `<td colspan="4" class="skt"><p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${fx ? skList(fx) : fxChips(FX_CUR?.[s.kind])}${bond ? bondSyn(bond) : ""}${
       s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, a, r, u]) => `<span class="pill ${rvBetter([l, a, r]) ? "up" : "down"}">${esc(l)} ${a}${u} → ${r}${u}</span>`).join("")}</div>` : ""}${s.item && !fx?.some(x => /\bwith /.test(SKFX.t[x[4]] || "")) ? `<p><b>Needs:</b> ${esc(s.item)}</p>` : ""}${
       fx ? "" : s.fx?.length ? `<details><summary>Numbers</summary><ul>${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? ` <span class="dim">(${[e.d && esc(dur(e.d) ? /\bko\b/i.test(e.p) ? "until used" : "whole battle" : e.d), e.t && esc(e.t)].filter(Boolean).join(", ")})</span>` : ""}</li>`).join("")}</ul></details>`
         : s.note ? `<details><summary>Numbers</summary><ul>${String(s.note).split(/\n+/).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</td>`;
@@ -8329,7 +8486,7 @@ window.BFBack = () => {
     put(".wkmp-nav", `<h2>Navigation</h2><div>${[navSec("Getting Started", list([["box", "Mark the units you have"], ["#/team", "Fill a team from your units"], ["#/tiers", "See the strongest units"], ["#/drops", "Find where an item drops"], ["help", "What can I search?"]])),
         navSec("Units", btns([["#/units", "Unit List"], ["#/tiers", "Tier List"], ["#/compare", "Compare Units"], ["#/favs", "Favorites and Box"], ["#/pulls", "My Pulls"], ["random", "Random Unit"]])),
         navSec("Units by Element", btns(ELS.map(e => [`el:${e}`, e, `/static/orb_${e}.png`]))), navSec("Units by Rarity", btns([["rar:omni", "Omni", "/static/omni.png"], ...["7", "6", "5"].map(r => [`rar:${r}`, `${r}★`]), ["rar:low", "4★ and Lower"]]))].join("")}</div><div>${[
-        navSec("Units by Role", btns(roles)), navSec("Equipment", btns([["#/spheres", "Spheres and Items"], ["#/elgifs", "Elgifs"]])), navSec("Gameplay", btns([["#/drops", "Quests and Drops"], ["#/gates", "Summon Gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]])), navSec("Teams", btns([["#/team", "Team Builder"], builds && [builds[0], "Community Builds"]]))].join("")}</div>`);
+        navSec("Units by Role", btns(roles)), navSec("Equipment", btns([["#/spheres", "Spheres and Items"], ["#/elgifs", "Elgifs"]])), navSec("Gameplay", btns([["#/drops", "Quests and Drops"], ["#/raids", "Raids"], ["#/gates", "Summon Gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"]])), navSec("Teams", btns([["#/team", "Team Builder"], builds && [builds[0], "Community Builds"]]))].join("")}</div>`);
     // how many units of each element and rarity; a number opens them
     const R = [["omni", "Omni", u => u.r === 8], ...[7, 6, 5].map(r => [String(r), `${r}★`, u => u.r === r]), ["low", "4★ and lower", u => u.r < 5], ["all", "All", () => true]], num = n => n.toLocaleString("en");
     put(".wkstat", `<h3>Statistics for All Units</h3><div class="scroller wrap"><table class="wkt"><thead><tr><th>Element</th>${R.map(r => `<th>${r[1]}</th>`).join("")}</tr></thead><tbody>${ELS.map(e => { const l = UNITS.filter(u => u.e === e); return `<tr><th scope="row">${orbOf(e)}</th>${R.map(([k, , f]) => `<td><a href="#/units" data-do="el:${e},rar:${k}">${num(l.filter(f).length)}</a></td>`).join("")}</tr>`; }).join("")}<tr><th scope="row">All</th>${R.map(([k, , f]) => `<td><a href="#/units" data-do="rar:${k}"><b>${num(UNITS.filter(u => ELS.includes(u.e) && f(u)).length)}</b></a></td>`).join("")}</tr></tbody></table></div>`);
