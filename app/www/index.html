@@ -1157,7 +1157,7 @@ html.wk { --bg: #72777d; --card: #fff; --card2: #f8f9fa; --line: #c8ccd1; --text
   --toph: 0px !important; --navh: 0px !important; --railw: 0px !important; --pad: 14px; --th: #ffd441; }
 html.wk { color-scheme: light; background: #72777d; }
 html.wk body { font: 13.6px/20.4px var(--sans); color: #000; background: none; font-variant-numeric: normal; }
-html.wk body::before { background: #72777d url(/static/wiki_bg.jpg) center / cover; }
+html.wk body::before { background: #72777d url(/static/bf_bg.jpg) center / cover; }
 html.wk #splash, html.wk .nav, html.wk #totop, html.wk .top .crest, html.wk .top #favtab { display: none !important; }
 html.wk #page > *, html.wk .view.on { animation: none; }
 html.wk a, html.wk .ulink, html.wk .wkq { color: #36c; text-decoration: none; cursor: pointer; }
@@ -2012,7 +2012,7 @@ html.wk .wkitems .c1, html.wk .wkelg .c1, html.wk .wkgold .c1 { width: 46px; }
 html.wk .wkitems .ci2, html.wk .wkelg .ci2 { width: 88px; }
 }
 /* the night: only what the turned colours can't do by themselves */
-html.wk.night body::before { background: linear-gradient(rgba(0,0,0,.74), rgba(0,0,0,.82)), #10131a url(/static/wiki_bg.jpg) center / cover; }
+html.wk.night body::before { background: linear-gradient(rgba(0,0,0,.74), rgba(0,0,0,.82)), #10131a url(/static/bf_bg.jpg) center / cover; }
 html.wk.night .wksq::after { filter: brightness(1.8); }
 html.wk.night .wkfold a { color: #d5e2ff; }
 </style>
@@ -2155,7 +2155,9 @@ $("toast").onclick = () => { clearTimeout(toast.t); $("toast").classList.remove(
 const fmt = n => n.toLocaleString("en");
 const day = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 // skill and sphere text with its numbers picked out: "<b>150%</b> boost to Atk for <b>3</b> turns"
-const hl = t => esc(t).replace(/\d+(?:[.,]\d+)?(?:\s*[~-]\s*\d+(?:[.,]\d+)?)?%?/g, m => `<b class="nb">${m}</b>`);
+// ABP and CBP written out: the points you win in the Arena and the Colosseum
+const pts = t => t.replace(/\bABP\+ (\d+%) CBP\+/g, "ABP and $1 CBP").replace(/(^|[^(\w])ABP\b/g, "$1Arena points (ABP)").replace(/(^|[^(\w])CBP\b/g, "$1Colosseum points (CBP)");
+const hl = t => pts(esc(t)).replace(/\d+(?:[.,]\d+)?(?:\s*[~-]\s*\d+(?:[.,]\d+)?)?%?/g, m => `<b class="nb">${m}</b>`);
 // the chance to get a unit at least once in 10 pulls of p% each
 // the chance of at least one in n tries at p% each (10 pulls; or every copy of a unit in a quest, each rolling its own capture)
 const inN = (p, n) => { const v = 100 * (1 - (1 - p / 100) ** n); return v >= 99.95 ? ">99.9" : v < .1 ? "<0.1" : v < 10 ? v.toFixed(1) : Math.round(v); };
@@ -3658,7 +3660,7 @@ function buildPlus(b, sp) {
 // the unit page's SP enhancements: the options by kind, the ones of a build ticked; plus: {key: the Omni+ level its notes add it at}
 const spList = (sp, keys, plus = {}) => `<div class="splist${keys?.size ? " on" : ""}">${sp.map((c, ci) => `<div class="sp"><div class="cat">${esc(c.cat)}</div>${c.opts.map((o, oi) => {
   const k = `${ci}:${oi}`, on = keys?.has(k), add = !on && plus[k];
-  return `<div class="spo${on ? " pick" : add ? " plus" : ""}"><span class="c">${o.sp} SP</span><div><div class="sot">${on ? `<b class="okc">✓</b> ` : add ? `<b class="spadd">＋ ${esc(add)}</b> ` : ""}${esc(o.desc)}</div>${o.note ? `<div class="dim small">${esc(o.note)}</div>` : ""}</div></div>`; }).join("")}</div>`).join("")}</div>`;
+  return `<div class="spo${on ? " pick" : add ? " plus" : ""}"><span class="c">${o.sp} SP</span><div><div class="sot">${on ? `<b class="okc">✓</b> ` : add ? `<b class="spadd">＋ ${esc(add)}</b> ` : ""}${pts(esc(o.desc))}</div>${o.note ? `<div class="dim small">${esc(o.note)}</div>` : ""}</div></div>`; }).join("")}</div>`).join("")}</div>`;
 // the players' builds from the wiki, one at a time: a tab each (more than one), and the build's options ticked in the list
 let SPB = null;  // {sp, builds} of the unit page on screen, for its tabs
 const spTabs = builds => { if (builds.length < 2) return ""; const seen = {};
@@ -4290,7 +4292,7 @@ const XTAG = { "Summon promotion": "summon", "Guardians of Lore": "capture", "Fo
 const elgifGetHtml = (e, S) => elgifGets(e) ? `<div class="eget">${(e.g || []).map(([m, first]) => `<div><span class="gtag clearreward">Clear reward</span> ${first ? "first clear of" : "every clear of"} <b>${qpath(srcQuest(S, m))}</b></div>`).join("")}${
         (e.p || []).map(([mode, at, how]) => `<div><span class="gtag ${mode === "Grand Quest" ? "grandquestreward" : "frontier"}">${esc(mode)}</span> <b>${esc(at)}</b>${how ? `: ${esc(how)}` : ""}</div>`).join("")}${
         (e.a || []).map(([t, goal]) => `<div><span class="gtag achievement">Achievement</span> <b>${esc(t)}</b>${goal && goal !== t ? `: ${esc(goal)}` : ""}</div>`).join("")}${
-        xWays(e).map(([k, t]) => `<div><span class="gtag ${XTAG[k] || ""}">${esc(k)}</span> ${esc(xText(k, t))}</div>`).join("")}${
+        xWays(e).map(([k, t]) => `<div><span class="gtag ${XTAG[k] || ""}">${esc(k)}</span> ${pts(esc(xText(k, t)))}</div>`).join("")}${
         ELGX[e.id] && xWays(e).length && (ELGX[e.id].n || ELGX[e.id].l) ? `<div class="dim small">${ELGX[e.id].l ? "Limited time" : ""}${ELGX[e.id].l && ELGX[e.id].n ? " · " : ""}${esc(ELGX[e.id].n || "")}</div>` : ""}</div>` : "";
 const elgifWays = (e, S) => [...(e.g || []).map(([m]) => ["Clear reward", srcQuest(S, m)]), ...(e.p || []).map(([mode, at, how]) => [mode, `${at} ${how}`.trim()]),
   ...(e.a || []).map(([t]) => ["Achievement", t]), ...xWays(e)];
@@ -7278,7 +7280,7 @@ async function showSpPick(slot) {
         <button class="gbtn small ${from === "app" ? "dark" : "green"}" id="spapp" ${from === "app" ? "disabled" : ""}>${from === "app" ? "✓ In use" : "Use the app's pick"}</button></div>
       <div class="sec"><h3>Or choose them yourself</h3>${w.sp.map((c, ci) => `<div class="sp"><div class="cat">${esc(c.cat)}</div>${c.opts.map((o, oi) => {
         const k = `${ci}:${oi}`, x = byKey[k], on = cur.has(k), need = chain(x).filter(y => !cur.has(y.key)).reduce((a, y) => a + y.cost, 0), no = !on && need > left;
-        return `<button class="spo spt${on ? " pick" : ""}${no ? " no" : ""}" data-k="${k}"><span class="c">${o.sp} SP</span><div>${on ? `<b class="okc">✓</b> ` : ""}${esc(o.desc)}${
+        return `<button class="spo spt${on ? " pick" : ""}${no ? " no" : ""}" data-k="${k}"><span class="c">${o.sp} SP</span><div>${on ? `<b class="okc">✓</b> ` : ""}${pts(esc(o.desc))}${
           o.note ? `<div class="dim small">${esc(o.note)}</div>` : ""}${x.ls && !lead ? `<div class="dim small">For the leader skill: only works as the Leader or the Friend</div>` : ""}${!on && x.parent && !cur.has(x.parent.key) ? `<div class="dim small">Takes “${esc(x.parent.o.desc)}” along</div>` : ""}${
           no ? `<div class="noc small">Needs ${need} SP, ${Math.max(0, left)} left</div>` : ""}</div></button>`; }).join("")}</div>`).join("")}</div></div>`;
     $("sppage").querySelectorAll("[data-k]").forEach(b => b.onclick = () => toggle(b.dataset.k));
@@ -7399,7 +7401,7 @@ async function showCompare() {
       ${row("Cost", us.map(u => u.c || "–"), "num")}${num("Hits", W.map(w => w.hits))}
       ${["Leader Skill", "Extra Skill", "BB", "SBB", "UBB"].map(k => row(k.replace(" Skill", ""), us.map((u, i) => esc(skill(i, k)) || "–"), "tx")).join("")}
       ${W.some(w => w.sp?.length) ? row("SP", W.map(w => w.sp?.length ? w.sp.map(c => `<div class="spcat">${esc(c.cat)}</div>${(c.opts || []).map(o =>  // every SP enhancement it can have
-        `<div class="spx"><span class="c">${o.sp || 0}</span>${esc(o.desc)}</div>`).join("")}`).join("") : "–"), "tx") : ""}
+        `<div class="spx"><span class="c">${o.sp || 0}</span>${pts(esc(o.desc))}</div>`).join("")}`).join("") : "–"), "tx") : ""}
       ${row("Roles", us.map(u => `<div class="roles" style="margin:0">${rolePills(u.id)}</div>${spRolePills(u.id)}`), "tx")}
     </div></div>`;
   $("page").querySelectorAll("[data-u]").forEach(b => b.onclick = () => go(`#/unit/${b.dataset.u}`));
