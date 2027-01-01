@@ -3555,10 +3555,12 @@ const craftShort = g => (g.mats || []).map(m => [m, mostOf(m)]).filter(([m, n]) 
 const shortNote = short => short.length ? `<div class="note short">Not enough to craft it in Revived: ${short.map(([m, n]) =>
   `it needs ${m.count} ${esc(m.name)}, and the ways listed give only ${n} (once each)`).join("; ")}.</div>` : "";
 // raids (raids.json, raid_harvest.py): R.m rows [name, class, map, element, Zel, Karma, Brave Medals, minutes, players, target,
-// [bosses], 1 = raises your class, [[spot, picks, [[item, % per pick, least, most], …]], …]]; R.by: item -> raid -> its spots
+// [bosses], 1 = raises your class, [[spot, picks, [[item, % per pick, least, most], …]], …], 0 or boss drops [clears seen,
+// [[item, clears it dropped in, least, most], …]]]; R.by: item -> raid -> its spots; R.boss: item -> [[raid, its row], …]
 let RAIDS = null;
 const loadRaids = async () => { if (RAIDS) return RAIDS; const R = await load("raids"); if (!R?.m) { delete DB.raids; return null; }
   R.by = {}; R.m.forEach((m, k) => m[12].forEach(([spot, , L]) => L.forEach(([i, p, a, b]) => { const M = R.by[i] ||= new Map(); (M.get(k) || M.set(k, []).get(k)).push([spot, p, a, b]); })));
+  R.boss = {}; R.m.forEach(m => m[13] && m[13][1].forEach(d => (R.boss[d[0]] ||= []).push([m, d])));
   return RAIDS = R; };
 const raidQty = (a, b) => b > 1 ? ` ×${a === b ? a : `${a}–${b}`}` : "";
 // a tap on a raid or a Raid Class: the website's Raids page with it, in the app the Quests tab
@@ -3577,6 +3579,15 @@ async function renderRaids() {
   box.innerHTML = raidsHtml(R, I, rQ.trim().toLowerCase(), true) || `<div class="empty"><b>No raid found</b>${R ? "Try another name, or choose a Raid Class." : "This version's data doesn't have them."}</div>`;
 }
 $("rq").oninput = () => { rQ = $("rq").value; renderRaids(); };
+// every raid whose bosses dropped an item in the clears seen: how often first, then by Raid Class
+const clearsOf = (k, n) => n > 1 ? `dropped in ${k} of ${n} runs` : "dropped in the only run";
+function bossWays(id) {
+  const rows = [...RAIDS.boss[id]].sort(([a, x], [b, y]) => y[1] / b[13][0] - x[1] / a[13][0] || b[13][0] - a[13][0] || a[1] - b[1] || a[0].localeCompare(b[0]));
+  const ul = L => `<ul class="qdr">${L.map(([m, d]) => `<li><span class="qn"><a href="#/drops" data-rq="${esc(m[0])}">${esc(m[0])}</a> <small class="dim">class ${m[1]}</small></span><div><span class="fxm"><span class="chance">${clearsOf(d[1], m[13][0])}</span>${raidQty(d[2], d[3]) ? `<span class="fxt"><b>${raidQty(d[2], d[3]).trim()}</b></span>` : ""}</span></div></li>`).join("")}</ul>`;
+  const box = L => `<div class="qt"><div class="qd"><div class="qdh"><div><small>Raids</small><b>Boss drops</b></div></div>${ul(L)}</div></div>`;
+  const n = rows.length > 8 ? 6 : 8, rest = rows.slice(n);
+  return `<div class="src">The bosses of these raids drop it, counted over real runs: "2 of 7 runs" means the raid was beaten 7 times and it dropped in 2 of them. The game doesn't show the real chance.</div>${box(rows.slice(0, n))}${rest.length ? `<details><summary>${rest.length} more raids</summary>${box(rest)}</details>` : ""}`;
+}
 // every raid whose map gives an item: the best chance first, the rest by Raid Class
 function raidWays(id) {
   const rows = [...RAIDS.by[id]].map(([k, S]) => [RAIDS.m[k], S, Math.max(...S.map(x => x[1]))]).sort((a, b) => b[2] - a[2] || a[0][1] - b[0][1] || a[0][0].localeCompare(b[0][0]));
@@ -3592,7 +3603,7 @@ function raidsHtml(R, I, q, page) {  // page: the Raids page, which also finds t
   if (!R) return "";
   const words = q.replace(/\braid class ([1-7])\b/g, "rc$1").split(/\s+/).filter(Boolean), nm = id => I[id]?.name || `Item ${id}`, hit = i => page && q.length > 2 && nm(i).toLowerCase().includes(q) ? " class=\"hit\"" : "";
   const all = R.m.filter(m => { m.s ||= [m[0], `raids rc${m[1]} raid class ${m[1]}`, m[2], m[3], m[9], ...m[10]].join(" ").toLowerCase();
-    return page && !q ? m[1] === rClass : words.every(w => m.s.includes(w)) || page && m[12].some(([, , L]) => L.some(([i]) => hit(i))); });
+    return page && !q ? m[1] === rClass : words.every(w => m.s.includes(w)) || page && (m[12].some(([, , L]) => L.some(([i]) => hit(i))) || m[13] && m[13][1].some(([i]) => hit(i))); });
   if (!all.length) return "";
   const pic = (t, id) => `<img src="${t === "u" ? uImg(id) : iImg(id)}" alt="" loading="lazy" onerror="this.remove()">`, short = n => n >= 1e4 ? hpShort(n) : fmt(n), open = all.length <= 3;
   const chip = (id, more) => `<span class="ichip" onclick="go('#/item/${id}')">${pic("i", id)}${esc(nm(id))}${more}</span>`;
@@ -3600,17 +3611,18 @@ function raidsHtml(R, I, q, page) {  // page: the Raids page, which also finds t
     const best = new Map(); for (const [, , L] of m[12]) for (const [i, p] of L) best.set(i, Math.max(best.get(i) || 0, p));
     const meta = [m[2], m[4] ? `${short(m[4])} Zel` : "", m[5] ? `${short(m[5])} Karma` : "", m[6] ? `${m[6]} Brave Medal${m[6] > 1 ? "s" : ""}` : "", m[7] !== 30 ? `${m[7]} minutes` : "", m[8] === 1 ? "1 player" : m[8] !== 4 ? `up to ${m[8]} players` : ""].filter(Boolean);
     return dungeonRow(m[0], `<p class="dgm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</p><p class="dgf"><em>${m[10].length > 1 ? "Bosses" : m[10].length ? "Boss" : "Target"}</em><span>${esc(m[10].join(", ") || m[9])}</span></p>${m[11] ? `<p class="dgf"><em>Raises your Raid Class to ${m[1] + 1}</em></p>` : ""}`,
-      !best.size ? `<span class="small dim">Nothing to pick up on its map</span>` : `${open ? "" : `<div class="rics">${[...best].sort((a, b) => b[1] - a[1]).map(([i, p]) => `<a href="#/item/${i}"${hit(i)} title="${esc(nm(i))} ${p}%">${pic("i", i)}</a>`).join("")}</div>`}<details class="rspots"${open ? " open" : ""}><summary>${best.size} item${best.size > 1 ? "s" : ""}, spot by spot</summary><table class="tbl"><tr><th>Spot on the map</th><th>Picks</th><th>Chance for each pick</th></tr>${
-        m[12].map(([s, n, L]) => `<tr><td>${esc(s)}</td><td>${n}</td><td>${L.map(([i, p, a, b]) => `<a href="#/item/${i}"${hit(i)}>${pic("i", i)}<span>${esc(nm(i))}${raidQty(a, b)}</span> <b>${p}%</b></a>`).join("")}</td></tr>`).join("")}</table></details>`); };
+      (b => p => open ? b + p : p + b)(m[13] && m[13][1].length ? `<details class="rspots"${open ? " open" : ""}><summary>${m[13][1].length} boss drop${m[13][1].length > 1 ? "s" : ""}, counted over ${m[13][0]} run${m[13][0] > 1 ? "s" : ""}</summary><table class="tbl"><tr><td>${
+        m[13][1].map(([i, k, a, b]) => `<a href="#/item/${i}"${hit(i)}>${pic("i", i)}<span>${esc(nm(i))}${raidQty(a, b)}</span>${m[13][0] > 1 ? ` <b>${k} of ${m[13][0]} runs</b>` : ""}</a>`).join("")}</td></tr></table></details>` : "")(!best.size ? `<span class="small dim">Nothing to pick up on its map</span>` : `${open ? "" : `<div class="rics">${[...best].sort((a, b) => b[1] - a[1]).map(([i, p]) => `<a href="#/item/${i}"${hit(i)} title="${esc(nm(i))} ${p}%">${pic("i", i)}</a>`).join("")}</div>`}<details class="rspots"${open ? " open" : ""}><summary>${best.size} item${best.size > 1 ? "s" : ""}, spot by spot</summary><table class="tbl"><tr><th>Spot on the map</th><th>Picks</th><th>Chance for each pick</th></tr>${
+        m[12].map(([s, n, L]) => `<tr><td>${esc(s)}</td><td>${n}</td><td>${L.map(([i, p, a, b]) => `<a href="#/item/${i}"${hit(i)}>${pic("i", i)}<span>${esc(nm(i))}${raidQty(a, b)}</span> <b>${p}%</b></a>`).join("")}</td></tr>`).join("")}</table></details>`)); };
   const G = byDungeon(all, m => `Raid Class ${m[1]} › ${m[0]}`, page ? q ? 40 : 1e9 : 25), shown = G.reduce((k, g) => k + g[1].length, 0);
   const gift = c => R.rc[c] && words.every(w => `raids rc${c} raid class ${c}`.includes(w)) ? dungeonRow(`For reaching Raid Class ${c}`, "", R.rc[c].map(([t, id, n]) => t === "g" ? `<span class="ichip" style="padding-left:10px;cursor:default">${n} Gem${n > 1 ? "s" : ""}</span>`
     : t === "u" ? `<span class="ichip" onclick="go('#/unit/${id}')">${pic("u", id)}${esc(UMAP[id]?.n || `Unit ${id}`)}${n > 1 ? `<small>×${n}</small>` : ""}</span>` : chip(id, n > 1 ? `<small>×${n}</small>` : "")).join("")) : "";
-  return `<div class="sec">${page ? "" : `<h3 class="green">Raids</h3>`}<div class="src">From the game's raid tables: what you can pick up on each raid's map. A raid takes up to 30 minutes and 4 players unless it says otherwise.</div>${!page && all.length > 30 ? classChips() : ""}${
+  return `<div class="sec">${page ? "" : `<h3 class="green">Raids</h3>`}<div class="src">What you can pick up on each raid's map, from the game's raid tables, and what its bosses dropped, counted over real runs ("2 of 7 runs": the raid was beaten 7 times and it dropped in 2 of them). A raid takes up to 30 minutes and 4 players unless it says otherwise.</div>${!page && all.length > 30 ? classChips() : ""}${
     G.map(([d, L]) => dungeonBox(d, "", L.map(([, m]) => row(m)).join("") + gift(d.slice(11)))).join("")}${shown < all.length ? `<div class="src dgmore">Showing ${shown} of ${all.length} raids: choose a Raid Class above, or type a raid's name.</div>` : ""}</div>`;
 }
 const classChips = () => `<div class="chipwrap rcs">${[1, 2, 3, 4, 5, 6, 7].map(c => `<button class="chip on" data-rq="RC${c}">Raid Class ${c}</button>`).join("")}</div>`;
 const getLine = g => { const short = g.mats ? craftShort(g) : [];
-  return `<li><span class="gtag ${slug(g.kind)}">${esc(g.kind)}</span><div>${g.drops ? dropsHtml(g) : g.clears ? questFold(g.clears) : g.texts ? `<ul class="qlist drops">${g.texts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(g.text)}${g.raid ? raidWays(g.raid) : ""}${shortNote(short)}${
+  return `<li><span class="gtag ${slug(g.kind)}">${esc(g.kind)}</span><div>${g.drops ? dropsHtml(g) : g.clears ? questFold(g.clears) : g.texts ? `<ul class="qlist drops">${g.texts.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : esc(g.text)}${g.boss ? bossWays(g.boss) : ""}${g.raid ? raidWays(g.raid) : ""}${shortNote(short)}${
   g.mats ? `<ul class="mlist">${g.mats.map(m => { const s = short.find(([x]) => x === m);
     return `<li><b>${m.count}× ${esc(m.name)}</b>${s ? `<span class="nog">only ${s[1]} to get</span>` : ""}${revGet(m).length ? `<ul class="get">${getLines(m)}</ul>` : ""}</li>`; }).join("")}</ul>` : ""}${g.alt ? `<div class="small dim" style="margin-top:4px">Or forge it from: ${g.alt.map(esc).join("; ")}</div>` : ""}</div></li>`; };
 // the ways of one kind under one label: first clears as quests, shops and Grand Quest rewards as lines
@@ -3618,6 +3630,7 @@ const getLines = s => { const out = [], at = {};
   for (const g of revGet(s)) { const c = g.kind === "Clear reward" && /^(First|Every) clear of (.+?)((?: ×[\d,]+)?)$/.exec(g.text);
     if (c) { if (!at.clear) out.push(at.clear = { kind: g.kind, clears: [] }); at.clear.clears.push([c[2], `<span class="fxt">${c[1].toLowerCase()} clear${esc(c[3])}</span>`]); }
     else if (g.drops || g.mats) out.push(g);
+    else if (g.b && RAIDS?.boss[g.b]) { const o = at.Raid || (out.push(at.Raid = { kind: "Raid", text: "", texts: [] }), at.Raid); o.texts ||= [o.text]; o.boss = g.b; }
     else if (g.h && RAIDS?.by[g.h]) { const o = at.Raid || (out.push(at.Raid = { kind: "Raid", text: "", texts: [] }), at.Raid); o.texts ||= [o.text]; o.raid = g.h; }  // every raid and spot, as a table
     else if (at[g.kind]) { const o = at[g.kind]; (o.texts ||= [o.text]).push(g.text); }
     else out.push(at[g.kind] = { ...g }); }
@@ -3630,8 +3643,12 @@ const revGet = s => (s?.get || []).filter(x => REVIVED.has(x.kind));
 const NOGET = "No way to get it in Revived right now";
 const nogTag = s => s?.ok === 0 ? `<span class="nog">not in Revived now</span>` : "";
 // a raid material BF Revive is still looking for (only gumi's server knew where it dropped)
-const huntNote = s => s?.hunt ? ` BF Revive is still looking for where it dropped (bfrevive.net/bounty, ${esc(s.hunt)}).` : "";
+// s.boss: the raid boss that dropped it on the old servers, and the raids with that boss here
+const bossRaids = (s, n = 9) => s.boss[1].slice(0, n).map(([r, c]) => `<a href="#/drops" data-rq="${esc(r)}">${esc(r)}</a> (class ${c})`).join(", ") + (s.boss[1].length > n ? ` and ${s.boss[1].length - n} more` : "");
+const huntNote = s => s?.boss ? `<p class="small" style="margin:0 0 6px"><b>Raid boss drop, not confirmed in Revived yet.</b> On the old servers ${esc(s.boss[0])} dropped it. Raids with that boss: ${bossRaids(s)}.</p><p class="dim small" style="margin:0">It hasn't been seen dropping in Revived yet and BF Revive is still collecting proof (bfrevive.net/bounty), so the app doesn't count it as something you can get.</p>`
+  : s?.hunt ? ` BF Revive is still looking for where it dropped (bfrevive.net/bounty, ${esc(s.hunt)}).` : "";
 const getHtml = s => revGet(s).length ? `<ul class="get">${getLines(s)}</ul>`
+  : s?.boss ? huntNote(s) : s?.cr === 0 ? `<p class="dim small">${s.type ? "Forge Sphere" : "Synthesis"} makes it, but not in Revived right now: a material it needs has no confirmed way to get (see its crafting plan).</p>`
   : `<p class="dim small">${NOGET}: Revived has no quest drop, clear reward, shop, raid drop, Arena rank reward, achievement, gift, Synthesis or Forge Sphere recipe for it.${huntNote(s)}</p>`;
 const sphereCard = s => `<div class="item" style="margin:0 0 8px;cursor:default;align-items:flex-start"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1">
   <div class="t">${esc(s.name)} <span class="dim small">${s.type ? `${s.type} sphere` : "item"}${s.rarity ? ` · ${s.rarity}${STAR}` : ""}</span>${nogTag(s)}</div>
@@ -4693,8 +4710,8 @@ const craftTree = (I, nd, top) => `<li><span class="ci" data-i="${nd.id}"><img s
 // the best way to get a base material: its best drop in Revived (chance per kill or per hit), else how it's obtained
 function farmLine(I, m, n) {
   const it = I[m], d = it?.get?.find(g => g.drops)?.drops?.[0], g = revGet(it)[0];
-  const how = d ? `${d.p} · per ${d.w === "hit" ? "hit" : "kill"}${d.b ? " · boss" : ""}` : g ? `${g.kind}${g.text ? `: ${g.text}` : ""}` : NOGET;
-  return `<li data-i="${m}"><b>${n}× ${esc(itemName(I, m))}</b>${d ? ` <span class="chance">${d.c}%</span>` : ""}<div class="small dim">${esc(how)}${it?.hunt ? ` (BF Revive bounty ${esc(it.hunt)})` : ""}</div></li>`;
+  const how = d ? `${d.p} · per ${d.w === "hit" ? "hit" : "kill"}${d.b ? " · boss" : ""}` : g ? `${g.kind}${g.text ? `: ${g.text}` : ""}` : it?.boss ? "" : NOGET;
+  return `<li data-i="${m}"><b>${n}× ${esc(itemName(I, m))}</b>${d ? ` <span class="chance">${d.c}%</span>` : ""}<div class="small dim">${esc(how)}${it?.boss && !g ? `Raid boss drop, not confirmed in Revived yet: ${esc(it.boss[0])}, ${bossRaids(it, 4)}` : ""}</div></li>`;
 }
 function drawPlan(id, qty, I, R) {
   const p = craftPlan(id, qty, R);
@@ -4703,7 +4720,7 @@ function drawPlan(id, qty, I, R) {
     ${p.karma ? `<p class="small" style="margin:8px 0 0">Total <b style="color:var(--accent)">${p.karma.toLocaleString("en")} Karma</b></p>` : ""}
     <details class="farm" open><summary>Where to farm</summary><ul class="qlist drops">${p.base.map(([m, n]) => farmLine(I, m, n)).join("")}</ul></details>
     <details><summary>Steps</summary><ul class="ctree">${craftTree(I, p.root, true)}</ul></details>`;
-  $("cplan").querySelectorAll("[data-i]").forEach(el => el.onclick = () => I[el.dataset.i] && go(`#/item/${el.dataset.i}`));
+  $("cplan").querySelectorAll("[data-i]").forEach(el => el.onclick = e => !e.target.closest("[data-rq]") && I[el.dataset.i] && go(`#/item/${el.dataset.i}`));
 }
 
 async function showItem(id) {
@@ -4722,7 +4739,7 @@ async function showItem(id) {
     ${s.desc ? `<div class="sec"><h3 class="blue">Effect</h3><div class="lore">${hl(s.desc)}</div>${s.type === "LS Sphere" ? `<div class="small dim" style="margin-top:6px">An LS Sphere is worn by your Summoner, not by a unit: its effect is for all your units.</div>` : ""}</div>` : ""}
     <div class="sec"><h3 class="green">Where to get it</h3>${getHtml(s)}</div>
     ${R[id] ? `<div class="sec"><h3>Crafting plan</h3><div class="qty"><button class="gbtn small dark" id="cminus" aria-label="Fewer">−</button><b id="cq">1</b><button class="gbtn small dark" id="cplus" aria-label="More">+</button><span class="small dim">to craft</span></div>${
-      s.cr === 0 ? `<p class="small" style="margin:0 0 8px;color:var(--warn)">${s.type ? "Forge Sphere" : "Synthesis"} can't make it right now: some materials have no way to get in Revived (below).</p>` : ""}<div id="cplan"></div></div>` : ""}
+      s.cr === 0 ? `<p class="small" style="margin:0 0 8px;color:var(--warn)">${s.type ? "Forge Sphere" : "Synthesis"} can't make it right now: some materials have no confirmed way to get in Revived (below).</p>` : ""}<div id="cplan"></div></div>` : ""}
     ${usedIn.length ? `<div class="sec"><h3 class="blue">Used to craft</h3><div class="need">${usedIn.map(r => `<div class="ni" data-i="${r}"><img src="${iImg(r)}" alt="" onerror="this.style.visibility='hidden'"><span>${esc(I[r].name)}</span><small>needs ${R[r][1].find(([m]) => m === id)[1]}</small></div>`).join("")}</div></div>` : ""}
     ${users.length ? `<div class="sec"><h3 class="purple">Best on</h3><div class="mats">${users.map(u => unitMini(u)).join("")}</div></div>` : ""}</div>`;
   $("page").querySelectorAll(".sec > .need [data-i]").forEach(el => el.onclick = () => go(`#/item/${el.dataset.i}`));
