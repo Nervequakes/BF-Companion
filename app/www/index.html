@@ -3499,8 +3499,6 @@ let BAN = {};
 const banOf = p => { const parts = p.split(/ [›>] /).map(s => s.trim().replace(/\s+/g, " "));
   for (let i = parts.length; i > 0; i--) { const b = BAN[parts.slice(0, i).join(" › ")]; if (b) return b; } return ""; };
 // a quest path as HTML: "Area › Dungeon › Quest", with its banner on the left when it has one
-// a quest in one of the Vortex's event areas (events.json, from the game's area table): Revived opens them in turns
-let EVT = new Set();
 // the week's calendar from Revived's game server (week.json, bfrevive.net's This week page): this week's featured event
 // and the next (they change on Monday 08:00 UTC, "ends"), the Vortex dungeons open every day and the extra ones of each
 // weekday (a day in the game starts at 15:00 UTC; "monday" is the start of one). Offline, so worked forward from the
@@ -3515,7 +3513,8 @@ function weekNow(now = nowS()) {
     dayStart: WK.monday ? new Date(WK.monday * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "" };
 }
 const rotPill = (cls, label, tip) => ` <span class="rot${cls}" role="button" tabindex="0" data-tip="${esc(tip)}">${label}</span>`;
-// a quest path's tag: this week's (or next week's) featured event, a Vortex dungeon's weekday, else a rotating event area
+// a quest path's tag: this week's (or next week's) featured event, a Vortex dungeon's weekday. No tag for the other events:
+// the quests listed are the ones players can enter (notlive.py leaves out the rest), so there's nothing to warn about
 function rotTag(p) {
   const parts = String(p || "").split(/ [›>] /).map(s => s.trim()), W = weekNow();
   if (W) {
@@ -3524,12 +3523,11 @@ function rotTag(p) {
     const d = W.vortex.findIndex(l => l.some(n => parts.includes(n)));
     if (d >= 0) return rotPill(d === W.today ? " wk" : "", d === W.today ? "Open today" : `${DAYS[d]}s`, `This Vortex dungeon opens on ${DAYS[d]}s${W.dayStart ? ` (a day in the game starts at ${W.dayStart} your time)` : ""}.`);
   }
-  return EVT.has(parts[0]) ? rotPill("", "Rotating event", ROT_INFO) : "";
+  return "";
 }
-const ROT_INFO = "Rotating event: Revived opens its Vortex events in turns, so this quest isn't always there. Check the Vortex in the game.";
 // a computer shows it while the pointer is on the tag (CSS); a phone, on a tap
 const HOVER = matchMedia("(hover: hover) and (pointer: fine)");
-document.addEventListener("click", e => { const r = e.target.closest?.(".rot"); if (r) { e.stopPropagation(); e.preventDefault(); if (!HOVER.matches) { $("toast").classList.add("long"); toast(r.dataset.tip || ROT_INFO, 4000); } } }, true);
+document.addEventListener("click", e => { const r = e.target.closest?.(".rot"); if (r) { e.stopPropagation(); e.preventDefault(); if (!HOVER.matches) { $("toast").classList.add("long"); toast(r.dataset.tip, 4000); } } }, true);
 const qpath = p => { const b = banOf(p), t = esc(p.replace(/ > /g, " › ")) + rotTag(p);
   return b ? `<span class="qpath"><img class="qban" src="/thumbs/b/${b}.webp" alt="" loading="lazy" onerror="this.remove()"><span>${t}</span></span>` : t; };
 // a tap on a banner shows it big with its quest (before the row's own tap, if it has one)
@@ -3674,6 +3672,9 @@ const bossRaids = s => raidLinks(s.boss[1]);
 const laterNote = s => `<p class="small" style="margin:0 0 6px"><b>Not possible in Revived yet.</b> Only Raid Class ${[...new Set(s.later.map(x => x[1]))].join(" and ")} raids give it, and those don't work in Revived yet.</p><p class="dim small" style="margin:0">Raids: ${raidLinks(s.later)}.</p>`;
 // s.gqx: only Grand Quest X gives it, seven quests that aren't live in Revived yet (gqx.py)
 const gqxNote = s => `<p class="small" style="margin:0 0 6px"><b>Not possible in Revived yet.</b> Only Grand Quest X gives it, and that isn't live in Revived yet.</p><ul class="qlist small dim" style="margin:0">${s.gqx.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`;
+// s.off (items), x (units), e.gx (Elgifs): only quests that are in the game's files but that nobody can enter in Revived
+// give it, old events and such (notlive.py)
+const offNote = L => `<p class="small" style="margin:0 0 6px"><b>Not in Revived now.</b> Only ${L.length > 1 ? "these quests give" : "this quest gives"} it, and Revived doesn't have ${L.length > 1 ? "them" : "it"} open:</p><ul class="qlist small dim" style="margin:0">${L.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
 const huntNote = s => s?.boss ? `<p class="small" style="margin:0 0 6px"><b>Raid boss drop, not confirmed in Revived yet.</b> On the old servers ${esc(s.boss[0])} dropped it. Raids with that boss: ${bossRaids(s)}.</p><p class="dim small" style="margin:0">It hasn't been seen dropping in Revived yet and BF Revive is still collecting proof (bfrevive.net/bounty), so the app doesn't count it as something you can get.</p>`
   : s?.hunt ? ` BF Revive is still looking for where it dropped (bfrevive.net/bounty, ${esc(s.hunt)}).` : "";
 // the materials that keep a recipe from being made: the ones Revived doesn't give, down to the parts of its parts, and why
@@ -3681,14 +3682,15 @@ const blockedBy = (id, I, R) => { const out = new Set(), walk = (x, up) => { for
   walk(id, [id]); return [...out]; };
 const blockWhy = s => s?.gqx ? "only from Grand Quest X, which isn't live in Revived yet"
   : s?.later ? `only from Raid Class ${[...new Set(s.later.map(x => x[1]))].sort().join(" and ")} raids, which don't work in Revived yet`
-  : s?.boss ? "a raid boss drop that isn't confirmed in Revived yet" : "no known way to get it in Revived right now";
+  : s?.boss ? "a raid boss drop that isn't confirmed in Revived yet"
+  : s?.off ? `only from ${esc(s.off[0].split(" › ")[0])}, which isn't open in Revived` : "no known way to get it in Revived right now";
 function blockHtml(s, I, R) {
   const why = new Map(); for (const m of blockedBy(s.id, I, R)) { const w = blockWhy(I[m]); why.set(w, [...(why.get(w) || []), m]); }
   const name = m => I[m] ? `<a href="#/item/${m}">${esc(I[m].name)}</a>` : "a material without a name in the game's data", and = L => L.length > 1 ? `${L.slice(0, -1).join(", ")} and ${L.at(-1)}` : L[0];
   return `<p class="small" style="margin:0 0 4px"><b>${s.type ? "Forge Sphere" : "Synthesis"} can't make it in Revived yet.</b> What's missing:</p><ul class="qlist blk">${[...why].map(([w, L]) => `<li>${and(L.map(name))}: ${w}</li>`).join("")}</ul>`;
 }
 const getHtml = (s, R, I) => revGet(s).length ? `<ul class="get">${getLines(s)}</ul>`
-  : s?.later ? laterNote(s) : s?.gqx ? gqxNote(s) : s?.boss ? huntNote(s) : s?.cr === 0 && R?.[s.id] ? blockHtml(s, I, R)
+  : s?.later ? laterNote(s) : s?.gqx ? gqxNote(s) : s?.boss ? huntNote(s) : s?.cr === 0 && R?.[s.id] ? blockHtml(s, I, R) : s?.off ? offNote(s.off)
   : `<p class="dim small">${NOGET}: Revived has no quest drop, clear reward, shop, raid drop, Arena rank reward, achievement, gift, Synthesis or Forge Sphere recipe for it.${huntNote(s)}</p>`;
 // What a sphere does, part by part: damage (BB ATK, crits, sparks, elements, DEF ignore), BC (BB gauge, BC drops and
 // fills, BC cost), defence (damage reduction, KO resistance, guarding), healing, status ailment cures. A part that
@@ -4292,6 +4294,7 @@ async function showUnit(id) {
       src || clear || modes ? "" : back ? `<p class="small" style="margin:0 0 8px">Not given directly in Revived right now: get ${unitLink(back)} and evolve it${
         back !== from ? ` (${chain.indexOf(id) - chain.indexOf(back)} evolutions)` : ""}.</p>
         <p class="small dim" style="margin:0 0 6px">Where to get ${unitLink(back)} (this unit itself isn't on these):</p>${unitSrcHtml(USRC, back)}${gives(back)}`
+      : USRC?.u?.[id]?.x ? offNote(USRC.u[id].x)
       : from ? `<p class="small" style="margin:0">Not given directly in Revived right now, and neither are the units it evolves from. It evolves from ${unitLink(from)}.</p>`
       : `<p class="small dim" style="margin:0">Not in Revived's summons, quests, clear rewards or event shops right now (bfrevive.net).</p>`}</div>
     ${foe ? `<div class="sec"><h3>Fights as an enemy</h3><div class="src">✓ Revived's live game data (bfrevive.net, ${day(USRC.built * 1000)})</div>${foe}</div>` : ""}
@@ -4535,7 +4538,8 @@ const xWays = e => (ELGX[e.id]?.w || []).filter(([k, t]) => !(k === "Frontier" &
   .map(([k, t]) => [k === "Frontier" ? FRONTIERS.find(f => t.includes(f)) || "Frontier Gate" : k === "Quest" ? "Clear reward" : k, t]);
 // e.ax: an achievement that can't be done right now (it asks for spheres nobody can make yet)
 const elgifNo = e => e.ax ? `<div class="small dim egno">Not possible in Revived yet: the achievement "${esc(e.ax[0][0])}" asks for spheres that can't be made yet.</div>`
-  : e.px ? `<div class="small dim egno">Not possible in Revived yet: it's a Grand Quest X reward (${esc(e.px[0].slice(1).join(", "))}), and that isn't live yet.</div>` : "";
+  : e.px ? `<div class="small dim egno">Not possible in Revived yet: it's a Grand Quest X reward (${esc(e.px[0].slice(1).join(", "))}), and that isn't live yet.</div>`
+  : e.gx ? `<div class="small dim egno">Not in Revived now: only ${esc(e.gx[0][2])} gives it, and Revived doesn't have that quest open.</div>` : "";
 const elgifGets = e => !!(e.g?.length || e.p?.length || e.a?.length || xWays(e).length);
 // a way's text without the name its tag already shows ("Event Bazaar: House of Valen" → "House of Valen", "Rare Summon Promotions: …")
 const xText = (k, t) => { for (const h of [k, "Rare Summon Promotions", "Event Bazaar"]) if (t.startsWith(h + ": ")) return t.slice(h.length + 2); return t; };  // a quest's first clear, a Frontier mode or Grand Quest reward, an achievement, or a way in elgifx.json
@@ -8187,7 +8191,7 @@ window.BFBack = () => {
 };
 
 (async () => {
-  const [U, T] = await Promise.all([load("units"), load("tags"), load("banners").then(b => { BAN = b; }), load("events").then(e => { EVT = new Set(e?.rotating || []); }), load("week").then(w => { WK = w || {}; })]);
+  const [U, T] = await Promise.all([load("units"), load("tags"), load("banners").then(b => { BAN = b; }), load("week").then(w => { WK = w || {}; })]);
   TAGS = { labels: {}, units: {}, power: {}, powerUnit: {}, ...T };
   for (const p of Object.values(TAGS.power)) for (const [c, [v]] of Object.entries(p)) POWER_MAX[c] = Math.max(POWER_MAX[c] || 0, c === "heal" ? Math.min(v, 10000) : v);
   // no: the wiki's release number (Newest, Fill's newness); ar: the game's own Unit Archive number
