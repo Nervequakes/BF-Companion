@@ -459,17 +459,33 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .gate .n { font-size: 11px; color: var(--dim); }
 .ulink { color: var(--accent); text-decoration: underline; cursor: pointer; }
 .tierlink, .boxlink { float: right; background: none; border: 0; padding: 0 0 0 10px; font: inherit; text-shadow: inherit; } #uedit.on { color: #9ff09f; text-decoration: none; } .gu, .lu, .tier .eu { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.tier { display: flex; gap: 8px; margin: 10px 12px; border: 1px solid var(--gold3); border-radius: 10px; background: rgba(11,10,20,.6); overflow: hidden; }
-.tier .tl { flex: none; width: 40px; display: grid; place-items: center; font: 24px Rodin, "Arial Black", Arial, sans-serif; color: #fff; text-shadow: var(--ol); }
+.tier { display: flex; gap: 8px; margin: 10px 12px; border: 1px solid var(--gold3); border-radius: 10px; background: rgba(11,10,20,.6); overflow: clip; }
+.tier .tl > span { position: sticky; top: calc(var(--toph) + var(--tbar, 0px) + 12px); }
+.tier .tl { flex: none; width: 40px; display: grid; place-items: start center; padding-top: 20px; padding-bottom: 12px; font: 24px Rodin, "Arial Black", Arial, sans-serif; color: #fff; text-shadow: var(--ol); }
 .tl.tS { background: linear-gradient(#ff8a5c, #b8321a); } .tl.tA { background: linear-gradient(#ffd36b, #b97d0e); } .tl.tB { background: linear-gradient(#7fd27f, #2b7d35); } .tl.tC { background: linear-gradient(#86a9de, #33558c); } .tl.tD { background: linear-gradient(#a98ad8, #573a8a); } .tl.tTrash { background: linear-gradient(#a3a3a3, #4d4d4d); font-size: 11px !important; }
-.tier .tu { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 5px; padding: 8px 6px 8px 0; min-width: 0; }
+.tier .tu { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); align-items: start; gap: 12px 4px; padding: 10px 6px 10px 0; min-width: 0; }
 .tier .tu > .dim { align-self: center; }
-.tier .eu { width: 64px; text-align: center; cursor: pointer; } .tier .eu img { width: 58px; height: 58px; object-fit: contain; }
+.tier .eu { width: 100%; text-align: center; cursor: pointer; } .tier .eu img { width: 58px; height: 58px; object-fit: contain; }
+.tpic { position: relative; display: inline-block; line-height: 0; } .tier .trt { position: absolute; left: 0; bottom: 0; min-width: 11px; padding: 0 3px; border-radius: 4px; background: rgba(8,8,16,.82); color: #fff; font: 700 10.5px/15px Arial, sans-serif; } .tier .gname { min-height: 2.3em; }
+.tw { display: flex; align-items: center; justify-content: center; gap: 2px; height: 17px; white-space: nowrap; } .tw i, .tleg i { flex: none; width: 22px; height: 22px; zoom: .68; background: url(static/fx_icons.png) no-repeat; background-size: 352px auto; border-radius: 4px; }
+.tw b { font-weight: 700; } .tw small { font: 700 9px/12px Arial, sans-serif; color: #7fdc86; } .tw small.sUBB { color: #ff8cc0; } .tw small.sLS { color: #ffab70; } .tw small.sES { color: #cfa0ff; }
+.tnotes { display: flex; flex-wrap: wrap; gap: 2px 20px; margin: 8px 12px 0; } .tnotes .why { margin: 0; } .tnotes .why[open] { flex: 1 0 100%; }
+/* a row of units: pictures, names and numbers each start on one line, with no gap under a row of short names */
+@supports (grid-template-rows: subgrid) { .tier .eu { display: grid; grid-row: span 3; grid-template-rows: subgrid; justify-items: center; row-gap: 0; } .tier .tu { row-gap: 0 !important; } .tier .eu .gname, html.wk .tier .eu .gname { min-height: 0; } .tier .twhy { padding-bottom: 12px; }
+  #tiers.byleaders .twhy { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-content: start; column-gap: 5px; } #tiers.byleaders .tw { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; column-gap: 5px; } .byleaders .tw i { grid-column: 1; } .byleaders .tw em { grid-column: 2; margin: 0; text-align: left; } .byleaders .tw b { grid-column: 3; text-align: right; } }
+.tier .twhy { font-variant-numeric: tabular-nums; } #tiers:not(.bysurvival):not(.byleaders) .twhy { display: grid; justify-content: center; justify-items: start; align-content: start; }
+@media (max-width: 560px) { #tiers.byleaders .tier:not(.tall) .tu { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tw em { font-style: normal; font-weight: 400; margin-right: 2px; } @media (min-width: 1000px) { .tw em.sm { display: none; } } @media (max-width: 999px) { .tw em.lg { display: none; } .tier .eu .gname { -webkit-line-clamp: 3; } } @media (max-width: 380px) { .tall .tw em, .bydamage .tw em { display: none; } #tiers.byleaders .tw, #tiers.byleaders .twhy { column-gap: 3px; } .byleaders .tw em { font-size: 11px; } html .tw b { font-size: 10.5px; letter-spacing: -.2px; } } @media (max-width: 340px) { html .tw b { font-size: 9.5px; } html .tw small { font-size: 8px; } .tw { gap: 1px; } }
+@media (max-width: 560px) { #tel { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); overflow: visible; -webkit-mask-image: none; mask-image: none; } #tel .chip, html.wk #tel .chip { justify-content: center; padding-left: 0; padding-right: 0; text-align: center; } #tel .eln { display: none; } html.wk #tel { gap: 0; } }
+.tleg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 12px; } .tleg span { display: inline-flex; align-items: center; gap: 5px; } .tleg i { zoom: .82; }
+.tier.tall { display: block; } .tier.tall .tu { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 6px; } .tier .tel { display: flex; align-items: center; gap: 7px; width: 100%; padding: 7px 10px; border: 0; border-bottom: 1px solid var(--gold3); background: rgba(255,255,255,.06); cursor: pointer; text-align: left; } .tel img { width: 22px; height: 22px; } .tel b { flex: 1; font: 15px Rodin, "Arial Black", Arial, sans-serif; text-shadow: var(--ol); } .tel small { font: 12px Arial, sans-serif; color: var(--accent); }
+.tbar .tabs2 { margin: 0; } .tbar .scroller { padding: 8px 0; } .tbar .searchrow { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; } .tbar .searchrow > * { margin: 0 !important; max-width: none !important; width: 100%; min-width: 0; height: 38px; padding: 0 8px; font-size: 13px; text-overflow: ellipsis; } .tbar .searchrow > .qwrap { padding: 0; } .tbar .qwrap > input { height: 100%; } .tbar select.on { border-color: var(--accent); color: var(--accent); } .trest { display: block; margin: 10px auto; }
+@media (min-width: 1000px) { .tbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .tbar .tabs2 { flex: 0 0 440px; } .tbar .scroller { flex: 1; padding: 0; } .tbar .searchrow { flex: 1 0 100%; grid-template-columns: minmax(0, 1fr) 190px 190px; } .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 12px; } .tgrid .tier { margin: 0; } }
 .tier .eu.got img { filter: drop-shadow(0 0 4px #7ad67a); }
-.tier .eu .gname { font-size: 10px; line-height: 1.15; text-shadow: var(--ol); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tier .eu .gname { font-size: 11px; line-height: 1.2; text-shadow: var(--ol); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .why p b { color: var(--accent); font-weight: normal; font-family: Rodin, Arial, sans-serif; }
-.tier .twhy { display: block; font-size: 9.5px; color: var(--accent); line-height: 1.2; margin-top: 2px; text-shadow: var(--ol); }
-@media (min-width: 1000px) { .tier .eu { width: 84px; } .tier .eu img { width: 72px; height: 72px; } }
+.tier .twhy { display: block; font-size: 11px; color: var(--accent); line-height: 1.2; margin-top: 3px; text-shadow: var(--ol); }
+@media (min-width: 1000px) { .tier .tu { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 16px 6px; } .tier .eu img { width: 80px; height: 80px; } .tier .eu .gname, .tier .twhy { font-size: 12.5px; } .tw { height: 19px; } .tw i { zoom: .8; } }
 .count .umore { background: none; border: 0; padding: 0; font: inherit; text-shadow: inherit; }
 .rowlbl { flex: none; align-self: center; font-size: 11px; color: var(--dim); }
 /* what you can type in the Units search (searchSug): effects as chips with their unit count, and What can I search? */
@@ -1490,7 +1506,7 @@ html.wk .ghead { border-bottom: 2px solid #c8ccd1; }
 html.wk .ghead b { color: #000; font: 400 20px/26px var(--serif); text-shadow: none; }
 html.wk .ghead span { text-shadow: none; font-size: 12.55px; }
 html.wk .recent, html.wk .evo, html.wk .fitems, html.wk .mats { display: flex; flex-wrap: wrap; gap: 10px 8px; overflow: visible; -webkit-mask-image: none !important; mask-image: none !important; }
-html.wk .recent .eu, html.wk .fitems .eu, html.wk .evo .eu, html.wk .mats .eu, html.wk .tier .eu { width: 92px; }
+html.wk .recent .eu, html.wk .fitems .eu, html.wk .evo .eu, html.wk .mats .eu { width: 92px; }
 html.wk .recent .eu img, html.wk .fitems .eu img, html.wk .evo .eu img, html.wk .tier .eu img { width: 80px; height: 80px; object-fit: contain; }
 html.wk .mats .eu { text-align: center; cursor: pointer; }
 html.wk .mats .eu img { width: 60px; height: 60px; object-fit: contain; }
@@ -1842,7 +1858,15 @@ html.wk .tl.tB { background: #c0ffc9; }
 html.wk .tl.tC { background: #c9fff8; }
 html.wk .tl.tD { background: #b9b9ff; }
 html.wk .tl.tTrash { background: #e7e7e7; font-size: 13px !important; }
-html.wk .tier .tu { gap: 10px 4px; padding: 10px 8px; }
+html.wk .tier .tu { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 14px 4px; padding: 12px 8px; }
+html.wk .tier.tall { margin: 0 0 12px; } html.wk .tier.tall .tu { grid-template-columns: repeat(4, minmax(0, 1fr)); } html.wk .tier .tel { padding: 5px 10px; border-bottom: 1px solid #aaa; background: #e7e7e7; } html.wk .tel b { font: 700 14.5px/22px var(--sans); color: #000; text-shadow: none; } html.wk .tel small { font: 400 13px var(--sans); color: #36c; } html.wk .tel:hover small { text-decoration: underline; }
+html.wk .tnotes { margin: 0; } html.wk .tier .trt.tA { background: #ffefc9; } html.wk .tier .trt.tB { background: #c0ffc9; } html.wk .tier .trt.tC { background: #c9fff8; } html.wk .tier .trt.tD { background: #b9b9ff; } html.wk .tier .trt.tTrash { background: #e7e7e7; } html.wk .tw em { color: #54595d; }
+html.wk .tbar { margin: 0 0 10px; } html.wk .tbar .scroller { justify-content: center; margin: 0; padding: 8px 0; } html.wk .tbar .tabs2 { justify-content: center; flex-wrap: nowrap; gap: 0; } html.wk .tbar .tabs2 button { margin: 0 0 0 -1px; min-height: 32px; padding: 3px 12px; border-radius: 0; } html.wk .tbar .searchrow { flex-wrap: nowrap; gap: 0; } html.wk .tbar .searchrow > *, html.wk .tbar .searchrow select { height: 36px; max-width: none; font-size: 13.6px; } html.wk .tbar select.on { background: #eaf3ff; color: #000; font-weight: 700; }
+@media (min-width: 1000px) { html.wk .tbar .tabs2 { flex: 0 0 auto; } html.wk .tbar .scroller { justify-content: flex-end; padding: 0; } html.wk .tgrid { margin: 0; } html.wk .tgrid .tier { margin: 0; } }
+@media (max-width: 560px) { html.wk .tbar .tabs2 button { flex: 1 1 0; padding: 5px 2px; } html.wk .tier .eu .gname { -webkit-line-clamp: 3; } html.wk .tier.tall .tu { padding: 10px 2px; } }
+html.wk .tier .tl > span { transition: top .22s ease-out; }
+html.wk .tier .trt { border-radius: 2px; font: 700 11px/16px var(--sans); } html.wk .tier .gname { min-height: 31px; } html.wk .tier .trt { color: #000; border: 1px solid #aaa; line-height: 14px; } html.wk .tleg { font-size: 12.92px; }
+html.wk .tw { height: 18px; } html.wk .tw b { font-weight: 600; color: #202122; } html.wk .tw small, html.wk .tw small[class] { padding: 0; background: none; color: #54595d; font: 600 9.5px/14px var(--sans); } html.wk .tw small.sSP { color: #146c3a; }
 html.wk .tier .twhy { color: #54595d; font-size: 11.5px; line-height: 14px; text-shadow: none; }
 html.wk .tier .eu.got img { filter: none; }
 html.wk .tier .eu.got .gname::after { content: " ✓"; color: #146c3a; font-weight: 700; }
@@ -2015,8 +2039,8 @@ html.wk .wktabs { margin-bottom: 12px; }
 html.wk .wkinfo th[scope=row] { width: 104px; }
 html.wk .mlist .get > li, html.wk .item .get > li { display: block; } html.wk .mlist .get > li > .gtag, html.wk .item .get > li > .gtag { justify-content: flex-start; padding: 2px 8px; border-right: 0; text-align: left; } html.wk .mlist .get > li > div, html.wk .item .get > li > div { padding: 4px 6px; }
 html.wk .get > li { grid-template-columns: 92px minmax(0, 1fr); }
-html.wk .tier .tl { width: 46px; }
-html.wk .tier .eu { width: 72px; }
+html.wk .tier .tl { width: 46px; } html.wk .tier .tu { grid-template-columns: repeat(auto-fill, minmax(max(70px, 13%), 1fr)); padding: 10px 4px; }
+html.wk.barin .tier .tl > span { top: calc(var(--barh, 97px) + 12px); }
 html.wk .tier .eu img { width: 62px; height: 62px; }
 html.wk .grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); }
 html.wk .gu > img:first-child { width: 72px; height: 72px; }
@@ -2044,11 +2068,9 @@ html.wk .filsum b { color: #000; }
 html.wk .searchrow #uel, html.wk .searchrow #sel { order: 3; flex-basis: 100%; justify-content: center; margin-top: 4px; }
 html.wk .wksk th { padding-left: 2px; padding-right: 2px; font-size: 11.5px; }
 html.wk .wkbtns .gbtn { padding: 5px 8px; }
-html.wk .tier .tl { place-items: start center; padding-top: 34px; }
 html.wk .mbox { margin: 10px; }
 }
 @media (max-width: 560px) {
-html.wk #tel .chip:not(.on) .eln { display: none; }
 html.wk #tel .chip { min-width: 46px; justify-content: center; }
 }
 @media (max-width: 400px) {
@@ -2652,6 +2674,7 @@ function tierNums(DET, P, u) {
   const lsN = gameFirst(passiveFxNums(d.lsfx, u.e), passiveNums(d.leader?.desc, u.e)), esN = gameFirst(passiveFxNums(d.esfx, u.e, true), passiveNums(d.extra, u.e));
   for (const [r, l, ns] of [["lead", "Leader", lsN], ["extra", "Extra", esN], ["sp", "SP", spNums(P.W[u.id], u.e)]]) n[r] = numsLab(noLim(ns), l);
   // the Leader skill / Extra skill chips: their damage and their support (All roles keeps the facts it was fitted on)
+  n.ls = [...lsN, ...supportOf(d.lsfx, d.leader?.desc, false).nums];
   n.leadS = numsLab(noLim([...lsN, ...supportOf(d.lsfx, d.leader?.desc, false).nums]), "Leader");
   n.extraS = numsLab(noLim([...esN, ...supportOf(d.esfx, d.extra, true).nums]), "Extra");
   // raised ATK limit: the biggest from its leader skill, extra skill or an SP option (within 100 SP; among all roles the
@@ -2667,8 +2690,9 @@ const tierList = (ns, l) => ns.length ? `${l}: ${ns.slice(0, 2).join(", ")}${ns.
 // defense tools and debuffs: a share of all the kinds there are
 const toolNums = tools => { const t = [...tools], def = t.filter(x => DEFENSE.includes(x)), deb = t.filter(x => DEBUFFS.includes(x));
   return { defense: [def.length / DEFENSE.length, tierList(def, "Defense")], debuff: [deb.length / DEBUFFS.length, tierList(deb, "Debuffs")] }; };
+const numText = x => x[0] === "ATK limit" ? `ATK limit ${x[2]}k` : typeof x[2] === "string" ? `${x[0]}${x[2] ? " " + x[2] : ""}` : `${x[0]} ${+(+x[2]).toFixed(1)}%`;
 const numsLab = (ns, l) => { const top = [...ns].sort((a, b) => b[1] - a[1])[0];
-  return [ns.reduce((a, x) => a + x[1], 0), top ? `${l}: ${top[0] === "ATK limit" ? `ATK limit ${top[2]}k` : typeof top[2] === "string" ? `${top[0]}${top[2] ? " " + top[2] : ""}` : `${top[0]} ${top[2]}%`}` : ""]; };
+  return [ns.reduce((a, x) => a + x[1], 0), top ? `${l}: ${numText(top)}` : ""]; };
 // All roles: a unit has 100 SP, not 100 for each number. They go where they add most for the SP, as a player spends
 // them: on its own options (the SP options number), or on a BB/SBB's buff or tool; each number against the element's best
 const TIER_ALL = {};
@@ -2695,7 +2719,50 @@ function tierAll(n, best, id) {
   m.sp = numsLab(pas, "SP"); m.spent = SP_BUDGET - left;
   return TIER_ALL[id] = m;
 }
-let tierEl = store.get("bf.tierel", "Fire"), tierRole = store.get("bf.tierrole", "all"), tierGet = store.get("bf.tierget", "all");
+// a number under a unit, short: the game's own icon for it, the number, and where it comes from when that isn't its BB or SBB.
+// "Mitigation 50% (UBB)", "SP: ATK limit 200k", "Defense: Barrier, Revives +2": the full words stay as its title, and the icons
+// of the list are named under "What do the icons mean?" (seen: name -> icon)
+const WHY_IC = { Mitigation: 37, "BB fill": 63, "Fills BB to max": 63, "BC each turn": 10, Heal: 11, "Full heal": 11, "OD fill": 54, "ATK buff": 0, ATK: 0, "ATK limit": 0, "BB ATK": 2, Critical: 26, "Crit rate": 6, Spark: 5,
+  "BB cost cut": 149, "Cures ailments": 170, "Negates ailments": 51, "Negates all ailments": 51, Barrier: 126, "KO resistance": 100, Revives: 171, Taunt: 119, Evasion: 117, "DEF ignore": 18, "ATK/DEF down": 1,
+  "Spark weakness": 59, "Critical/elemental weakness": 65 };
+const WHY_W = { Elemental: "Elem", Critical: "Crit", "ATK limit": "Limit", "BC each turn": "BC/turn|Turn", "BB cost cut": "BB cost|Cost", "Crit rate": "Crit rate|Rate", "BB ATK": "BB ATK|BB", Mitigation: "Mitig.|Mit." };  // on a PC | on a phone
+function whyPill(u, text, seen, word) {
+  const [, from = "", body, ubb = ""] = /^(?:(Leader|Extra|SP|Defense|Debuffs): )?(.*?)(?: \((SP|UBB)\))?$/.exec(text), src = { Leader: "LS", Extra: "ES", SP: "SP" }[from] || ubb;
+  const icon = k => { const x = k === "Elemental" ? FXI?.re?.elem?.[ELS.indexOf(u.e)] : WHY_IC[k]; if (x == null || !FXI?.i?.length) return "";
+    const h = `<i style="background-position:${-(x % 16) * 22}px ${-Math.floor(x / 16) * 22}px"></i>`; seen?.set(k, h); return h; };
+  let h;
+  if (from === "Defense" || from === "Debuffs") { const [, l, more = ""] = /^(.*?)( \+\d+)?$/.exec(body), k = l.split(", "), i = k.map(icon); h = i.every(Boolean) ? i.join("") + (more ? `<b>${more.trim()}</b>` : k.length < 2 ? `<b>${esc({ "KO resistance": "KO resist", "Critical/elemental weakness": "Crit, elem." }[k[0]] || k[0].replace(/ (ailments|weakness|down)$/, ""))}</b>` : "") : `<b>${esc(body)}</b>`; }
+  else { const m = /^(Sparks|SBB|.*?)(?: ([\d,.]+\D*.*))?$/.exec(body), k = m[1], v = (m[2] || "").replace(/,? (own buffs|[\d.]+% twice)/g, "").replace(/ HP$/, "");
+    h = k === "Sparks" ? `${icon("Spark")}<b>${esc(v)}</b>` : (x => x ? `${x}${word && v ? (([l, m]) => m ? `<em class="lg">${l}</em><em class="sm">${m}</em>` : `<em${l.length > 5 ? ` class="lg"` : ""}>${l}</em>`)((WHY_W[k] || k).split("|")) : ""}<b>${esc(v || (/^Full/.test(k) ? "Full" : /^Fills/.test(k) ? "Max" : k))}</b>` : k === "SBB" && tierRole === "damage" ? `<em>SBB</em><b>${esc(v)}</b>` : `<b>${esc(k)}${v ? " " + esc(v) : ""}</b>`)(icon(k)); }
+  return `<span class="tw" title="${esc(text)}">${h}${src ? `<small class="s${src}">${src}</small>` : ""}</span>`;
+}
+const TIER_TOP = 8;  // how many of each element the All view shows
+// the three jobs of a squad, each with its own order, all from the game's numbers. Leaders: what the leader skill gives, each
+// kind with its weight (an elemental or spark boost counts most). Damage: its SBB damage. Survival: what keeps the squad alive,
+// fully on its BB or SBB, less as an SP option or on its UBB. In each the unit's place among all roles counts along
+const TIER_JOBS = { leaders: "Leaders", damage: "Damage", survival: "Survival" }, TIER_JOB_CUTS = [["S", .06], ["A", .10], ["B", .14], ["C", .20], ["Rest", Infinity]];
+const LEAD_W = { ATK: .8, Elemental: 3, Spark: 1.6, Critical: .6, "Crit rate": .6, "BB ATK": .4, "ATK limit": 1, Mitigation: .6, "BC each turn": .4, "BB cost cut": .8, "KO resistance": .6, "Damage to 1": .6 };
+const SURV_W = { Revives: 1.2, "KO resistance": 1, Evasion: .6, Taunt: .4, Barrier: .4, "Cures ailments": .2, "Negates ailments": .2 };
+function tierJob(DET, P, el, job) {
+  const pool = tierRows(DET, P, el, "all").flatMap(([, us]) => us.map(s => s.u)), num = new Map(pool.map(u => [u, tierNums(DET, P, u)])), best = r => Math.max(1e-9, ...pool.map(u => num.get(u)[r][0]));
+  const B = { dmg: best("dmg"), mit: best("mit"), heal: best("heal") };
+  const scored = pool.map((u, i) => {
+    const n = num.get(u), place = 1 - i / pool.length; let score, why;
+    if (job === "leaders") {
+      const l = n.ls.filter(x => LEAD_W[x[0]]).map(x => [x, x[1] * LEAD_W[x[0]]]).sort((a, b) => b[1] - a[1]);
+      score = l.reduce((a, x) => a + x[1], 0) + place; why = l.filter(([x]) => x[2]).slice(0, 3).map(([x]) => numText(x));
+    } else if (job === "damage") { score = .55 * n.dmg[0] / B.dmg + .45 * place; why = [n.dmg[1], n.lim[1] || n.sp[1]]; }
+    else {
+      const sk = (DET[u.id]?.skills || []), has = { u: new Set(sk.filter(x => x.label === "UBB").flatMap(x => x.tools || [])), p: new Set(n.tmoves.flatMap(x => x.tools)) };
+      const t = Object.keys(SURV_W).map(k => [k, SURV_W[k] * (n.tools0.has(k) ? 1 : has.p.has(k) ? .6 : has.u.has(k) ? .5 : 0)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+      score = n.mit[0] / B.mit + .6 * n.heal[0] / B.heal + t.reduce((a, x) => a + x[1], 0) + place;
+      const mit = n.mit[0] > 0 && n.mit[1], heal = n.heal[0] > 0 && n.heal[1]; why = [mit || heal, t.length ? `Defense: ${t.slice(0, 4).map(x => x[0]).join(", ")}` : mit ? heal : ""];
+    }
+    return { u, score, why: why.filter(Boolean) };
+  }).sort((a, b) => b.score - a.score);
+  return tierCut(scored, TIER_JOB_CUTS);
+}
+let tierEl = store.get("bf.tierel", "All"), tierRole = store.get("bf.tierrole", "all"), tierGet = store.get("bf.tierget", "all");
 function tierRows(DET, P, el, role) {
   const pool = tierPool(el), roles = role === "all" ? TIER_ROLES.map(r => r[0]) : [role];
   const K = r => role !== "all" && (r === "lead" || r === "extra") ? r + "S" : r;  // (one view: with their support)
@@ -2711,12 +2778,15 @@ function tierRows(DET, P, el, role) {
   // timing) only shows where it's exceptional
   const med = Object.fromEntries(roles.map(r => [r, (v => v[v.length >> 1])(each.map(([, ns]) => ns.find(x => x[2] === r)?.[0] || 0).sort((a, b) => a - b))]));
   for (const [u, ns, fs] of each) {
-    const why = [...ns].sort((a, b) => (b[0] - med[b[2]]) * imp(b[2]) - (a[0] - med[a[2]]) * imp(a[2])).slice(0, 2).map(x => x[1]);
+    const why = [...ns].sort((a, b) => (b[0] - med[b[2]]) * imp(b[2]) - (a[0] - med[a[2]]) * imp(a[2])).slice(0, 2).map(x => x[1]);  // (drawn by whyPill)
     if (ns.length) scored.push({ u, score: fs ?? ns.reduce((s, [x, , r]) => s + x * imp(r), 0), why });
   }
   scored.sort((a, b) => b.score - a.score || b.u.no - a.u.no);
-  const rows = TIER_CUTS.map(([t]) => [t, []]);
-  const sizes = TIER_CUTS.map(([, f]) => f === Infinity ? Infinity : Math.round(f * scored.length));
+  return tierCut(scored, TIER_CUTS);
+}
+function tierCut(scored, cuts) {  // best first, in tiers
+  const rows = cuts.map(([t]) => [t, []]);
+  const sizes = cuts.map(([, f]) => f === Infinity ? Infinity : Math.round(f * scored.length));
   const tierAt = k => { let c = 0; return sizes.findIndex(n => k < (c += n)); };
   scored.forEach(s => rows[tierAt(scored.findIndex(x => x.score === s.score))][1].push(s));  // equal scores share the better tier
   return rows;
@@ -2724,40 +2794,56 @@ function tierRows(DET, P, el, role) {
 let tierQ = "";  // the tier list's search: a unit's name (zelner on Discord, 2026-11-11: "see where that specific unit ranks")
 async function showTiers() {
   setTitle("Tier list", true);
-  if (!ELS.includes(tierEl)) tierEl = "Fire";
-  if (tierRole !== "all" && !TIER_ROLES.some(([r]) => r === tierRole)) tierRole = "all";
-  const nav = NAV, [DET] = await Promise.all([load("details"), load("usrc").then(s => { USRC = s; })]);
+  if (tierEl !== "All" && !ELS.includes(tierEl)) tierEl = "All";
+  if (tierRole === "lead") tierRole = "leaders";  // (a chip until 5.6.165)
+  if (tierRole !== "all" && !TIER_JOBS[tierRole] && !TIER_ROLES.some(([r]) => r === tierRole)) tierRole = "all";
+  const nav = NAV, [DET, , TW] = await Promise.all([load("details"), load("usrc").then(s => { USRC = s; }), load("tierw"), loadFx()]);
   if (nav !== NAV) return;  // left the page while it loaded
   const label = Object.fromEntries(TIER_ROLES);
   const canGet = (got => id => got.has(id))(new Set(USRC?.o || []));  // also by evolving one you can get (Omni Mugen: his 7★ is in a gate)
-  const shown = u => tierGet === "rv" ? canGet(u.id) : tierGet === "box" ? mine.has(u.id) : true;
-  let drawing = 0;
+  const thisWeek = id => [id, ...(TW[id]?.[2] || [])].some(weekGate);  // it, or a form it evolves from, in a gate featured this week
+  const shown = u => tierGet === "rv" ? canGet(u.id) : tierGet === "w" ? thisWeek(u.id) : tierGet === "box" ? mine.has(u.id) : true;
+  let drawing = 0, rest = false;  // rest: the units below C of a job shown too
+  const pickEl = e => { rest = false; tierEl = e; store.set("bf.tierel", e); $("tel").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.k === e)); draw(); };
   const draw = async () => {
-    const me = ++drawing, el = tierEl;
+    const me = ++drawing, all = tierEl === "All", els = all ? ELS : [tierEl], who = { rv: " you can get in Revived", w: " from this week's gates", box: " in your box" }[tierGet] || "";
     $("tiers").dataset.ready = "";
-    if (!TIER_PREP[el]) $("tiers").innerHTML = `<div class="empty">Working out the ${el} tiers…</div>`;
-    const P = await tierPrep(DET, el);
-    if (me !== drawing || nav !== NAV) return;  // another chip was tapped, or the page left
-    const rows0 = tierRows(DET, P, el, tierRole).map(([t, us]) => [t, us.filter(s => shown(s.u))]), n = rows0.reduce((k, [, us]) => k + us.length, 0);
+    if (els.some(e => !TIER_PREP[e])) $("tiers").innerHTML = `<div class="empty">Working out the ${all ? "" : tierEl + " "}tiers…</div>`;
+    // each element's units shown, best first: {u, why, score, t: its tier, k: its place (equal scores share it)}
+    const L = [];
+    for (const e of els) {
+      const P = await tierPrep(DET, e);
+      if (me !== drawing || nav !== NAV) return;  // another chip was tapped, or the page left
+      const l = (TIER_JOBS[tierRole] ? tierJob : tierRows)(DET, P, e, tierRole).flatMap(([t, us]) => us.filter(s => shown(s.u)).map(s => ({ ...s, t })));
+      l.forEach((s, i) => { s.k = i && l[i - 1].score === s.score ? l[i - 1].k : i + 1; }); L.push([e, l]);
+      if (all) await new Promise(r => setTimeout(r));  // (six elements: let a phone breathe)
+    }
+    if (me !== drawing || nav !== NAV) return;
     // searching: only the units whose name matches, each with its tier and place; one of another element: a button to it
-    const q = tierQ.trim().toLowerCase(), hit = u => !q || u.n.toLowerCase().includes(q), order = rows0.flatMap(([t, us]) => us.map(s => [t, s.u]));
-    const rows = rows0.map(([t, us]) => [t, us.filter(s => hit(s.u))]);
-    const found = q ? order.filter(([, u]) => hit(u)) : [], elsewhere = q ? UNITS.filter(u => u.r === 8 && u.e !== el && !u.f && u.n.toLowerCase().includes(q)).slice(0, 6) : [];
-    $("tcount").innerHTML = `${n} ${el} Omni units${tierGet === "rv" ? " you can get in Revived" : tierGet === "box" ? " in your box" : ""}${tierRole === "all" ? "" : ` · ranked on ${esc(label[tierRole])}`}${
-      found.length && found.length <= 5 ? `<div class="tfound">${found.map(([t, u]) => `<div><b>${esc(u.n)}</b>: <b class="t${t}c">${t}</b> tier, <b>#${order.findIndex(([, x]) => x === u) + 1}</b> of ${n}</div>`).join("")}</div>` : ""}${
+    const q = tierQ.trim().toLowerCase(), hit = s => !q || s.u.n.toLowerCase().includes(q), n = L.reduce((a, [, l]) => a + l.length, 0);
+    const found = q ? L.flatMap(([e, l]) => l.filter(hit).map(s => [s, e, l.length])) : [], elsewhere = q && !all ? UNITS.filter(u => u.r === 8 && u.e !== tierEl && !u.f && u.n.toLowerCase().includes(q)).slice(0, 6) : [];
+    $("tcount").innerHTML = `${all && !q ? `The ${TIER_TOP} best ${{ leaders: "leaders ", damage: "damage dealers ", survival: "units for survival " }[tierRole] || ""}of each element` : `${n} ${all ? "" : tierEl + " "}Omni units`}${all && !q && who ? `,${who}` : who}${tierRole === "all" || TIER_JOBS[tierRole] && all && !q ? "" : ` · ranked ${{ leaders: "as leaders", damage: "on damage", survival: "on survival" }[tierRole] || `on ${esc(label[tierRole])}`}`}${
+      found.length && found.length <= 5 ? `<div class="tfound">${found.map(([s, e, m]) => `<div><b>${esc(s.u.n)}</b>: ${s.t === "Rest" ? "" : `<b class="t${s.t}c">${s.t}</b> tier, `}<b>#${s.k}</b> of ${m}${all ? ` ${e}` : ""}</div>`).join("")}</div>` : ""}${
       elsewhere.length ? `<div class="tfound">${q && !found.length ? "Not here. " : ""}Other elements: ${elsewhere.map(u => `<button class="chip small" data-tel="${u.e}">${orb(u.e)}${esc(u.n)}</button>`).join(" ")}</div>` : ""}`;
-    $("tcount").querySelectorAll("[data-tel]").forEach(b => b.onclick = () => { tierEl = b.dataset.tel; store.set("bf.tierel", tierEl); $("tel").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.k === tierEl)); draw(); });
     // a tier with none of the units shown isn't drawn (the user: "hide empty tiers"): a role few units have, or your box
-    const full = rows.filter(([, us]) => us.length);
+    const full = (all ? L.map(([e, l]) => [e, q ? l.filter(hit) : l.slice(0, TIER_TOP)]) : (TIER_JOBS[tierRole] ? TIER_JOB_CUTS : TIER_CUTS).map(([t]) => [t, L[0][1].filter(s => s.t === t && hit(s))])).filter(([, us]) => us.length), seen = new Map();
+    const unit = s => `<div class="eu${mine.has(s.u.id) ? " got" : ""}" data-id="${s.u.id}" onclick="go('#/unit/${s.u.id}')"><span class="tpic"><img src="${uImg(s.u.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">${
+      all && s.t !== "S" && s.t !== "Rest" ? `<b class="trt t${s.t}">${s.t}</b>` : ""}</span><div class="gname">${esc(s.u.n)}</div><div class="twhy">${s.why.map(w => whyPill(s.u, w, seen, tierRole === "leaders")).join("")}</div></div>`;
     $("tiers").innerHTML = tierGet === "box" && !mine.size ? `<div class="empty"><b>Your box is empty</b>Mark the units you own (Units tab: ✎ Edit box, hold a unit in any list, or ＋ My box on a unit) to see where yours stand.</div>`
-      : !full.length ? `<div class="empty"><b>No ${el} Omni units ${tierGet === "box" ? "in your box" : tierGet === "rv" ? "you can get" : "here"}</b>Pick another element or role.</div>`
-      : full.map(([t, us]) => `<div class="tier"><div class="tl t${t}">${t}</div><div class="tu">${us.length ? us.map(({ u, why }) =>
-        `<div class="eu${mine.has(u.id) ? " got" : ""}" data-id="${u.id}" onclick="go('#/unit/${u.id}')"><img src="${uImg(u.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="gname">${esc(u.n)}</div><small class="twhy">${why.map(esc).join("<br>")}</small></div>`).join("")
-        : `<span class="dim small">none</span>`}</div></div>`).join("");
-    $("tiers").dataset.ready = `${el}/${tierRole}/${tierGet}`;
+      : !full.length ? `<div class="empty"><b>No ${all ? "" : tierEl + " "}Omni units ${tierGet === "box" ? "in your box" : tierGet === "rv" ? "you can get" : tierGet === "w" ? "in this week's gates" : "here"}</b>Pick another element or role.</div>`
+      : full.map(([t, us]) => all ? `<div class="tier tall" data-t="${t}"><button class="tel" data-tel="${t}">${orb(t)}<b>${t}</b><small>See all ›</small></button><div class="tu">${us.map(unit).join("")}</div></div>`
+        : t === "Rest" && !rest && !q && us.length > 12 ? `<button class="gbtn trest">Show the other ${us.length}</button>`
+        : `<div class="tier" data-t="${t}"><div class="tl t${t === "Rest" ? "Trash" : t}"><span>${t}</span></div><div class="tu">${us.map(unit).join("")}</div></div>`).join("");
+    $("tiers").classList.toggle("tgrid", all && full.length > 1); $("tiers").className = $("tiers").className.replace(/ ?\bby\w+/g, "") + ` by${tierRole}`; const more = $("tiers").querySelector(".trest"); if (more) more.onclick = () => { rest = true; draw(); };
+    $("page").querySelectorAll("#tcount [data-tel], #tiers .tel").forEach(b => b.onclick = () => { pickEl(b.dataset.tel); if (b.matches(".tel")) window.scrollTo(0, 0); });
+    $("tleg").innerHTML = [...seen].map(([k, h]) => `<span>${h}${esc({ Critical: "Critical damage", Elemental: "Elemental damage", "Crit rate": "Critical rate", "ATK limit": "ATK limit (200k)", ATK: "ATK (200%)", "ATK buff": "ATK (200%)", "Fills BB to max": "BB fill", "Full heal": "Heal" }[k] || k)}</span>`).filter((x, i, a) => a.indexOf(x) === i).join("");
+    const bar = $("page").querySelector(".bar2"); $("tiers").style.setProperty("--tbar", getComputedStyle(bar).position === "sticky" ? `${bar.offsetHeight}px` : "0px");  // the tier's letter stays in view under it
+    $("tiers").dataset.ready = `${tierEl}/${tierRole}/${tierGet}`;
   };
-  $("page").innerHTML = `<div class="bar2"><div class="searchrow"><input id="tq" type="search" placeholder="Find a unit in the tier list…" value="${esc(tierQ)}" autocomplete="off"></div><div class="scroller" id="tel"></div><div class="scroller" id="trole"></div><div class="scroller" id="tget"></div></div>
-    <details class="why"><summary>How is this made?</summary>
+  $("page").innerHTML = `<div class="bar2 tbar"><div class="tabs2" id="tjob" role="group" aria-label="Ranked as">${[["all", "Overall"], ...Object.entries(TIER_JOBS)].map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("")}</div><div class="scroller" id="tel"></div>
+      <div class="searchrow"><input id="tq" type="search" placeholder="Find a unit…" aria-label="Find a unit in the tier list" value="${esc(tierQ)}" autocomplete="off"><select id="trole" class="gsel" aria-label="Rank on one effect"><option value="">By effect</option>${
+        TIER_ROLES.filter(([r]) => r !== "lead").map(([r, l]) => `<option value="${r}">${esc(l)}</option>`).join("")}</select><select id="tget" class="gsel" aria-label="Which units">${[["all", "All units"], ["w", "This week"], ["rv", "Can get"], ["box", "My box"]].map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></div></div>
+    <div class="tnotes"><details class="why"><summary>How is this made?</summary>
       <p class="small" style="margin:6px 0 0">Every Omni unit gets one score, worked out from the game's own data: about 50 facts about the unit, each with its own weight.</p>
       <ul><li><b>Damage:</b> its SBB's attacks (at full HP), more if it can cast twice, with its ATK and the buffs it gives itself (ATK, spark, critical rate, HP or DEF turned into ATK), and the SP options that add an attack to its SBB or buff itself.</li>
       <li><b>Buffs for the team:</b> ATK, BB ATK, critical damage and rate, spark, elemental damage, mitigation, BB fill, heal, OD fill and stat conversion, read from the skills themselves, so also where the skill's text gives no number, and from the SP options that add one to its BB or SBB or raise it. A UBB's buffs count a quarter, since it fires only when the OD gauge is full.</li>
@@ -2769,19 +2855,26 @@ async function showTiers() {
       <p class="small" style="margin:8px 0 0"><b>SP:</b> a unit has 100 SP (Omni). Ranked on one role, it takes the SP options for that one; on all roles, its 100 SP go where they add the most, the way you'd spend them.</p>
       <p class="small" style="margin:8px 0 0"><b>Fair to each unit:</b> a skill that costs more than 30 BC fires less often, so its numbers count for less (30 ÷ its cost). An effect that needs a condition (HP above 50%, the first turns, a partner in the squad), or that works only for other element types, counts half; one that needs a sphere counts fully.</p>
       <p class="small" style="margin:8px 0 0"><b>Adding it up:</b> each number is compared with the best unit of the element at it (the best is 100%). The score weighs about 50 facts: the unit's cost and stats (HP, ATK, DEF, REC), how many effects its leader and extra skills have and some of those effects, how many roles it fills well, its mitigation, raised ATK limit, spark timing, defense tools, spark, elemental, leader and SP numbers, its SBB and UBB damage and buffs, and a few skill effects (extra actions, damage reduced to 1, damage from the foe's max HP, cheaper BBs for allies). <b>S</b> is the element's best 20%, <b>A</b> the next 16%, <b>B</b> 17%, <b>C</b> 14%, <b>D</b> 9% and <b>Trash</b> the rest. Under each unit: the two numbers where it stands out most from the element's typical unit. Pick a role to rank on that one number.</p>
+      <p class="small" style="margin:8px 0 0"><b>Leaders, Damage and Survival</b> are three more orders, for when you know what your squad still needs. <b>Leaders:</b> what the leader skill gives the squad; an elemental or spark boost counts most, then ATK, the ATK limit and cheaper BBs. <b>Damage:</b> its SBB damage. <b>Survival:</b> revive, KO resistance, mitigation, evasion, healing and the other defense tools, fully on its BB or SBB, less when it needs SP or its UBB. In all three, its overall place counts too. Here <b>S</b> is the best 6% of the element, <b>A</b> the next 10%, <b>B</b> 14% and <b>C</b> 20%.</p>
       <p class="small dim" style="margin:8px 0 0">What it can't see: how a unit does in a given quest, your spheres and Elgifs, and the team around it.</p></details>
+    <details class="why ticn"><summary>What do the icons mean?</summary><div class="tleg" id="tleg"></div>
+      <p class="small" style="margin:8px 0 0">Under each unit: what it's best at. <b>SP</b>: with its SP options. <b>UBB</b>, <b>LS</b>, <b>ES</b>: from its UBB, leader skill or extra skill. Nothing: from its BB or SBB.</p></details></div>
     <div class="count" id="tcount"></div><div id="tiers"></div>`;
   const row = (id, list, cur, pick) => list.forEach(([k, html]) => {
     const b = chip(html, k === cur()); b.dataset.k = k;
     b.onclick = () => { pick(k); $(id).querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); };
     $(id).append(b);
   });
-  row("tel", ELS.map(e => [e, `${orb(e)}<span class="eln">${e}</span>`]), () => tierEl, e => { tierEl = e; store.set("bf.tierel", e); });
-  row("trole", [["all", "All roles"], ...TIER_ROLES.map(([r, l]) => [r, esc(l)])], () => tierRole, r => { tierRole = r; store.set("bf.tierrole", r); });
-  row("tget", [["all", "All units"], ["rv", "Can get in Revived"], ["box", "My box"]], () => tierGet, g => { tierGet = g; store.set("bf.tierget", g); });
+  row("tel", [["All", "All"], ...ELS.map(e => [e, `${orb(e)}<span class="eln">${e}</span>`])], () => tierEl, e => { tierEl = e; rest = false; store.set("bf.tierel", e); });
+  // the order: all roles, one of the three jobs (the tabs) or a single effect (the list)
+  const lit = () => { $("tjob").querySelectorAll("button").forEach(b => { const on = b.dataset.k === tierRole; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); $("trole").value = tierRole === "all" || TIER_JOBS[tierRole] ? "" : tierRole;
+    $("tget").value = tierGet; for (const k of ["trole", "tget"]) $(k).classList.toggle("on", $(k).selectedIndex > 0); };
+  const setRole = r => { tierRole = r; rest = false; store.set("bf.tierrole", r); lit(); draw(); };
+  $("tjob").querySelectorAll("button").forEach(b => b.onclick = () => setRole(b.dataset.k)); $("trole").onchange = e => setRole(e.target.value || "all");
+  if (!["all", "w", "rv", "box"].includes(tierGet)) tierGet = "all";
+  $("tget").onchange = e => { tierGet = e.target.value; rest = false; store.set("bf.tierget", tierGet); lit(); draw(); }; lit();
   $("tq").oninput = e => { clearTimeout(showTiers.t); showTiers.t = setTimeout(() => { tierQ = e.target.value; draw(); }, 200); };
-  $("tel").querySelectorAll(".chip").forEach(c => { c.title = c.dataset.k; c.setAttribute("aria-label", c.dataset.k); });
-  if (window.wkOn) foldFilters($("page").querySelector(".bar2"), [$("trole"), $("tget")], { one: true });  // (in the game look each row is one line that scrolls)
+  $("tel").querySelectorAll(".chip").forEach(c => { c.title = c.dataset.k === "All" ? "The best of each element" : c.dataset.k; c.setAttribute("aria-label", c.title); });
   scrollHints();
   window.scrollTo(0, 0);
   await draw();
