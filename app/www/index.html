@@ -301,6 +301,10 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .btalk p { margin: 3px 0 3px 10px; font-size: 12px; color: var(--dim); }
 @media (min-width: 1000px) { .bcols { columns: 2; column-gap: 12px; } .bcols > * { break-inside: avoid; } .bcols > :only-child { column-span: all; } .btalk[open] { columns: 2; } .btalk > summary { column-span: all; } }
 .bmv .bfx { color: #ece6d6; font-size: 12.5px; margin-top: 2px; line-height: 1.4; }
+/* in every look the effects of a page's skills or moves start at one spot: behind the widest row of icons among them, the turns at the right edge (the user, 2 Jan 2027) */
+.fxl { --ic: 22px; } .fxl:has(.sfi > :nth-child(2)) { --ic: 46px; } .fxl:has(.sfi > :nth-child(3):last-child, .sfi > :nth-child(5)) { --ic: 70px; }
+html[lang] .fxl .sfx .qdr > li { display: grid; grid-template-columns: var(--ic) minmax(0, 1fr) auto; } html[lang] .fxl .sfx .qn:last-child { grid-column: 2 / -1; } html[lang] .fxl .sfx .sfd { text-align: right; }
+html[lang] .fxl .sfx .sfi { max-width: 70px; } html[lang] .fxl .sfx .sfi:has(> :nth-child(4):last-child) { max-width: 46px; }
 /* a boss's moves as one table (bossTable): the new look has its own colours for it */
 html:not(.wk) .bna { color: var(--dim); font-size: 11.5px; }
 html:not(.wk) .bky { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 7px; color: var(--dim); font-size: 11.5px; } html:not(.wk) .bky span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: var(--k, #8a8a8a); }
@@ -2046,6 +2050,31 @@ html.wk .wklist .wki img { width: 40px; height: 40px; }
 html.wk .wkitems .c1, html.wk .wkelg .c1, html.wk .wkgold .c1 { width: 46px; }
 html.wk .wkitems .ci2, html.wk .wkelg .ci2 { width: 88px; }
 }
+/* a phone: the top bar goes away with the page and slides back in as soon as you scroll up (html.barin; the user, 2 Jan 2027) */
+@media (max-width: 849px) {
+html.wk .top { position: sticky; top: calc(-1 * var(--barh, 97px)); transition: top .22s ease-out; } html.wk.barin .top, html.wk .top:has(:focus-visible) { top: 0; }
+html.wk .jumpw { transition: top .22s ease-out; } html.wk.barin .jumpw { top: var(--barh, 97px); }
+}
+@media (max-width: 849px) and (prefers-reduced-motion: reduce) { html.wk .top, html.wk .jumpw { transition: none; } }
+/* a phone: each skill is a block of its own, its name on top and the whole width for what it does (the user, 2 Jan 2027) */
+@media (max-width: 599px) {
+html.wk .wksk, html.wk .wksk tbody, html.wk .wksk tr, html.wk .wksk td { display: block; width: auto; box-sizing: border-box; }
+html.wk .wksk { border: 0; background: none; } html.wk .wksk thead, html.wk .wksk colgroup, html.wk .wksk tr[hidden] { display: none; }
+html.wk .wksk > tbody { margin: 0 0 12px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .wksk > tbody:last-child { margin-bottom: 0; }
+html.wk .wksk > tbody > tr > td, html.wk .wksk > tbody:nth-of-type(even) > tr > td { border: 0; background: none; }
+html.wk .wksk td.skn { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2px 12px; padding: 7px 10px; background: #e9ebee !important; border-bottom: 1px solid #aaa !important; text-align: left; }
+html.wk .wksk .skn .tag { grid-row: 1 / span 2; width: 112px; margin: 0; background-position: left center; } html.wk .wksk .skn .tag.dbb { width: 80px; aspect-ratio: 80 / 19; background-size: auto 100%; } html.wk .wksk .skn :is(.tag.bb, .tag.sbb, .tag.ubb) { width: 74px; }
+html.wk .wksk .nm { font: 700 14px/19px var(--sans); } html.wk .wksk .nm:last-child { grid-row: 1 / span 2; }
+html.wk .wksk .dbbp { display: flex; align-items: center; gap: 7px; margin: 0; font-size: 12.55px; } html.wk .wksk .dbbp img { width: 30px; height: 30px; margin: 0; }
+html.wk .wksk .ska { display: grid; grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(0, 1fr)); } html.wk .wksk .ska[hidden] { display: none; } html.wk .wksk .ska .skn { grid-column: 1 / -1; }
+html.wk .wksk .ska td:not(.skn) { padding: 4px 3px 5px; border-bottom: 1px dashed #aaa; font: 700 13px/18px var(--sans); } html.wk .wksk .ska td:not(.skn) + td:not(.skn) { border-left: 1px dashed #aaa; }
+html.wk .wksk .ska td:not(.skn)::before { content: attr(data-l); display: block; color: #54595d; font: 400 11.5px/15px var(--sans); }
+html.wk .wksk .ska:has(.no) { display: none; } html.wk .wksk .ska:has(.no):has(.skn) { display: block; } html.wk .wksk .ska[hidden]:has(.no) { display: none; } html.wk .wksk .ska:has(.no) td:not(.skn) { display: none; }
+html.wk .wksk .skt { padding: 8px 10px 9px; border-top: 0; } html.wk .wksk .sfx { margin: 8px 0 3px; }
+html.wk .wksk .sfx .qdr .qn { line-height: 18px; } html.wk .wksk .sfx .qdr > li { padding-top: 4px; padding-bottom: 4px; }
+html.wk .dbbsw .dbbtab { flex: 1 1 100%; } html.wk .dbbsw .dbbone .dbbp { display: none; } html.wk .dbbsw .dbbone td.skn { border-top: 1px solid #aaa !important; } html.wk .dbbsw .dbbone .nm { grid-row: 1 / span 2; }
+}
+html.wk .wksk .skt .qdr { margin: 0; padding: 0; }
 /* the night: only what the turned colours can't do by themselves */
 html.wk.night body::before { background: linear-gradient(rgba(0,0,0,.74), rgba(0,0,0,.82)), #10131a url(/static/bf_bg.jpg) center / cover; }
 html.wk.night .wksq::after { filter: brightness(1.8); }
@@ -4248,7 +4277,7 @@ async function showUnit(id) {
     ${spr ? `<div class="sec"><h3 class="green">In battle</h3><div class="stage"><img class="spr" id="spr" src="${sImg(id)}" alt=""></div>
       <div class="gifs"><button class="gbtn small" data-gif="1">Save GIF</button><button class="gbtn small dark" data-gif="0">GIF, see-through</button></div></div>` : ""}
     <div class="sec"><h3>Stats</h3>${statTable(u, w)}</div>
-    ${skills.length || roles || spRoles ? `<div class="sec"><h3 class="blue">Skills</h3>${rvOn ? `<button class="rvbtn" id="rvbtn">${rvLabel}</button>` : ""}${roles ? `<div class="roles">${roles}</div>` : ""}${spRoles}<div id="sklist">${skillList(skills)}</div></div>` : ""}
+    ${skills.length || roles || spRoles ? `<div class="sec"><h3 class="blue">Skills</h3>${rvOn ? `<button class="rvbtn" id="rvbtn">${rvLabel}</button>` : ""}${roles ? `<div class="roles">${roles}</div>` : ""}${spRoles}<div id="sklist" class="fxl">${skillList(skills)}</div></div>` : ""}
     ${sug ? `<div class="sec"><h3 class="purple">Suggested</h3><div class="chipwrap" id="sugsw"><button class="chip on" data-sw="sph">Spheres</button><button class="chip" data-sw="elg">Elgifs</button></div>
       <div id="sugsph"><p class="small dim">Working it out…</p></div><div id="sugelg" hidden><p class="small dim">Working it out…</p></div></div>` : ""}
     ${sp ? `<div class="sec"><h3>SP Enhancements</h3>${sp}</div>` : ""}
@@ -4698,7 +4727,7 @@ const bossTable = ({ el, acts, groups, say, chat, isPct }) => {
   const many = acts.replace(/ (?:actions? )?per turn.*/, ""), n = +(acts.match(/\d+/) || [1])[0];
   return `<div class="bmh"><b>Its moves</b>${acts ? `<span class="bna">${esc(many)} action${acts.startsWith("1 ") ? "" : "s"} a turn</span>` : ""}</div>
     <p class="bky">${Object.entries(BOSS_KIND).filter(([k]) => kinds.has(k)).map(([k, t]) => `<span class="${k}">${t}</span>`).join("")}</p>
-    <div class="bt">${body}</div>
+    <div class="bt fxl">${body}</div>
     <details class="bhow"><summary>How it picks a move</summary><p>Each action, it goes through the moves it can use at that moment, from top to bottom, and takes the first one whose condition is met${n > 1 ? `. It acts ${esc(many)} times a turn, so one move can come more than once` : ""}. A % is the chance it takes the move when it gets to it. “Always used · 50% chance it's used again” means it surely comes once and may come a second time.</p>
     <p>“200% BB Atk” comes on top of its normal attack: that hits for 300% of its ATK in all. The icons are the game's own, for effects that stay on a unit; the coloured orb is an attack of that element.</p></details>`; };
 function bossAI(B, rules, acts, el) {
@@ -4972,7 +5001,7 @@ function saWeapon(D, A) {
   const row = ([lv, n, was], k, all) => { const next = all.find(x => x[2] === n);
     return `<div class="bro"><div class="brn"><div><b>${esc(n)}</b></div><ul><li>${next ? `Arm level ${lv}${next[0] - 1 > lv ? ` to ${next[0] - 1}` : ""}` : `From arm level ${lv}`}</li>${was ? `<li>Takes the place of ${esc(was)}</li>` : ""}</ul></div><div class="bre">${D.wsk[n] ? `<p class="bno1">${hl(D.wsk[n])}</p>` : ""}${saList(SAFX?.w[n])}</div></div>`; };
   const part = (t, L) => L.length ? `<div class="bph"><b>${t}</b></div>${L.map(row).join("")}` : "";
-  return `<div class="bt sawt">${part("Weapon skills", SAFX?.p[A.id] || said.filter(x => x[3] === "Weapon"))}${part("EX skills", said.filter(x => x[3] === "EX"))}</div>`;
+  return `<div class="bt sawt fxl">${part("Weapon skills", SAFX?.p[A.id] || said.filter(x => x[3] === "Weapon"))}${part("EX skills", said.filter(x => x[3] === "EX"))}</div>`;
 }
 // the arm level that gives each level of its BB, SBB and UBB
 function saSkillLv(A) {
@@ -5074,7 +5103,7 @@ async function showArm(id) {
       <p class="small dim" style="margin:4px 0 0">Stats at Lv ${hi[0]} (Lv ${lo[0]}: ${fmt(lo[2])} HP, ${fmt(lo[3])} ATK, ${fmt(lo[4])} DEF, ${fmt(lo[5])} REC)</p>
       <p class="sa-get" style="margin:8px 0 0"><b>How to get it:</b> ${saGet(A)}</p>
       ${A.d ? `<p class="small" style="margin:8px 0 0;line-height:1.45">${esc(A.d)}</p>` : ""}${SA_SRC}</div>
-    <div class="sec"><h3 class="blue">Skills</h3><p class="small dim" style="margin:0 0 4px">They take your summoner's element: pick one. The numbers are for the highest skill level.</p><div class="scroller wrap" id="armels" style="margin:0 0 8px"></div><div id="armsk"></div></div>
+    <div class="sec"><h3 class="blue">Skills</h3><p class="small dim" style="margin:0 0 4px">They take your summoner's element: pick one. The numbers are for the highest skill level.</p><div class="scroller wrap" id="armels" style="margin:0 0 8px"></div><div id="armsk" class="fxl"></div></div>
     <div class="sec"><h3 class="purple">Weapon skills and EX skills</h3>${saWeapon(D, A)}</div>
     <div class="sec"><h3 class="green">Skill levels</h3><p class="small dim" style="margin:0 0 4px">The arm level you need for each level of its ${A.sk.Fire?.[2] ? "BB, SBB and UBB" : "BB and SBB"}.</p>${saSkillLv(A)}</div>`;
   const draw = () => $("armsk").innerHTML = skills(saEl);
@@ -8290,6 +8319,20 @@ window.BFBack = () => {
   addEventListener("scroll", () => { up.hidden = scrollY < 300; }, { passive: true });
   main.prepend(head); main.after(right, foot); $("cmpbar").after(up);
 
+  // on a phone the top bar comes back as soon as the page is scrolled up, and goes when it's scrolled down. Only for scrolling
+  // by hand: a jump to a section or back to a list leaves it out, or it would cover what was jumped to
+  const small = matchMedia("(max-width: 849px)"), root = document.documentElement, barIn = on => root.classList.toggle("barin", on);
+  let barY = scrollY, turnY = scrollY, barDir = 0, byHand = true; new ResizeObserver(() => root.style.setProperty("--barh", `${top.offsetHeight}px`)).observe(top);
+  ["touchmove", "wheel", "keydown"].forEach(e => addEventListener(e, () => { byHand = true; }, { passive: true })); ["click", "hashchange"].forEach(e => addEventListener(e, () => { byHand = false; }, true));
+  addEventListener("scroll", () => {
+    const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight)), d = y - barY; barY = y;  // (not the bounce past either end)
+    if (!small.matches || y <= 0) { barDir = 0; turnY = y; return barIn(false); }
+    if (!d) return;
+    if (!byHand) { barDir = 0; turnY = y; if (y > top.offsetHeight) barIn(false); return; }
+    if (Math.sign(d) !== barDir) { barDir = Math.sign(d); turnY = y - d; }
+    if (d < 0 ? turnY - y > 12 : y - turnY > 8 && !body.dataset.wk && !$("wkres").childElementCount) barIn(d < 0);
+  }, { passive: true });
+
   // the left column follows on a PC (the user, 1 Jan 2027). It's taller than most windows, so it goes along with the page
   // until its end is in view and stays there; scrolling back brings its start, which stays under the bar. The browser does
   // both (sticky, from its end or its start): the script only acts when the scrolling turns round, so nothing shakes
@@ -8428,6 +8471,7 @@ window.BFBack = () => {
     if (!a) return; const f = acts[a.dataset.go]; inp.value = ""; close(); if (f) { e.preventDefault(); f(); }
   });
   document.addEventListener("click", e => { if (!q.contains(e.target)) close(); });
+  addEventListener("touchmove", e => { if (res.childElementCount && !q.contains(e.target)) { close(); inp.blur(); } }, { passive: true });  // a finger that scrolls the page is done with the search
 
   // ---------------- the Units page's filters: buttons that open their row of small buttons ----------------
   const FIL = [["rar", "Rarity", "urar"], ["role", "Roles", "urole"], ["get", "Get it", "uget"], ["box", "My box", "wkbox"]], bar = el("div", "wkgb", `<span><b>Filters</b>: click buttons to open.</span><div></div>`);
@@ -8496,7 +8540,7 @@ window.BFBack = () => {
 
   // ---------------- a unit's skills: name | type, hits, BC, multiplier over what it does ----------------
   // a BB/SBB/UBB as a list (skfx.json, skill_fx.py): who gets it on the left, then each effect with its icon, strength and turns
-  const skRow = (s, at = "") => {
+  const skRow = (s, at = "", type = "Type") => {
     const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", UBB: "ubb", SBB: "sbb", BB: "bb" }[s.kind] || "", bond = bondOf(s), fx = bond ? bond.x : SK_CUR?.k[s.kind], pid = s.partner && unitIdByName(s.partner), mod = fullMod(s);
     const facts = [s.type, s.hits, s.kind === "Dual BB" ? "" : s.bc, s.mult || (mod ? `${fmt(mod)}%` : "")], has = facts.some(Boolean);
     const name = `<td class="skn"${has ? ` rowspan="2"` : ""}><span class="tag ${cls}">${s.kind}</span><span class="nm">${esc(s.name)}</span>${s.partner ? `<a class="dbbp" href="${pid ? `#/unit/${pid}` : "#"}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span>with <b>${esc(s.partner)}</b></span></a>` : ""}</td>`;
@@ -8504,11 +8548,11 @@ window.BFBack = () => {
       s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, a, r, u]) => `<span class="pill ${rvBetter([l, a, r]) ? "up" : "down"}">${esc(l)} ${a}${u} → ${r}${u}</span>`).join("")}</div>` : ""}${s.item && !fx?.some(x => /\bwith /.test(SKFX.t[x[4]] || "")) ? `<p><b>Needs:</b> ${esc(s.item)}</p>` : ""}${
       fx ? "" : s.fx?.length ? `<details><summary>Numbers</summary><ul>${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? ` <span class="dim">(${[e.d && esc(dur(e.d) ? /\bko\b/i.test(e.p) ? "until used" : "whole battle" : e.d), e.t && esc(e.t)].filter(Boolean).join(", ")})</span>` : ""}</li>`).join("")}</ul></details>`
         : s.note ? `<details><summary>Numbers</summary><ul>${String(s.note).split(/\n+/).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</td>`;
-    return has ? `<tr class="ska"${at}>${name}${facts.map(v => `<td>${v ? esc(String(v)) : "–"}</td>`).join("")}</tr><tr class="skb"${at}>${text}</tr>` : `<tr class="skb"${at}>${name}${text}</tr>`;
+    return has ? `<tr class="ska"${at}>${name}${facts.map((v, i) => `<td data-l="${[type, "Hits", "BC", "Multiplier"][i]}"${v ? "" : ` class="no"`}>${v ? esc(String(v)).replace(/\//g, "/<wbr>") : "–"}</td>`).join("")}</tr><tr class="skb"${at}>${text}</tr>` : `<tr class="skb"${at}>${name}${text}</tr>`;
   };
   window.skillList = (ls, type = "Type") => {
-    const dbb = ls.filter(s => s.kind === "Dual BB"), one = s => `<tbody>${skRow(s)}</tbody>`, many = () => `<tbody class="dbbsw"><tr><td colspan="5"><b>Dual BB: ${dbb.length} bonds, pick a partner</b><div class="dbbtabs">${dbb.map((s, i) => { const pid = unitIdByName(s.partner);
-      return `<button class="dbbtab${i ? "" : " on"}" data-dbbi="${i}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span><b>${esc(s.name)}</b><small>with ${esc(s.partner || "?")}</small></span></button>`; }).join("")}</div></td></tr>${dbb.map((s, i) => skRow(s, ` data-dbbi="${i}"${i ? " hidden" : ""}`).replace(/class="sk([ab])"/g, `class="sk$1 dbbone"`)).join("")}</tbody>`;
+    const dbb = ls.filter(s => s.kind === "Dual BB"), one = s => `<tbody>${skRow(s, "", type)}</tbody>`, many = () => `<tbody class="dbbsw"><tr><td colspan="5"><b>Dual BB: ${dbb.length} bonds, pick a partner</b><div class="dbbtabs">${dbb.map((s, i) => { const pid = unitIdByName(s.partner);
+      return `<button class="dbbtab${i ? "" : " on"}" data-dbbi="${i}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span><b>${esc(s.name)}</b><small>with ${esc(s.partner || "?")}</small></span></button>`; }).join("")}</div></td></tr>${dbb.map((s, i) => skRow(s, ` data-dbbi="${i}"${i ? " hidden" : ""}`, type).replace(/class="sk([ab])"/g, `class="sk$1 dbbone"`)).join("")}</tbody>`;
     let done = false; const parts = ls.map(s => s.kind !== "Dual BB" || dbb.length < 2 ? one(s) : done ? "" : (done = true, many()));
     return `<table class="wkt wkfull wksk"><colgroup><col class="skn"><col span="4"></colgroup><thead><tr><th rowspan="2">Skill Name</th><th>${type}</th><th>Hits</th><th>BC</th><th>Multiplier</th></tr><tr><th colspan="4">Description</th></tr></thead>${parts.join("")}</table>`;
   };
