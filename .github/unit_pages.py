@@ -158,6 +158,8 @@ def unit_get(i):
     ways = unit_ways(i)
     if ways:
         return "".join(f"<h3>{h}</h3>{bullets(L)}" for h, L in ways)
+    if (D.get(i) or {}).get("gqx"):
+        return "<p>Not possible in Revived yet: only Grand Quest X gives it, and that isn't live in Revived yet.</p>"
     f, seen = EVO[i].get("from"), set()
     while f in U and f not in seen:
         if unit_ways(f):
@@ -216,6 +218,8 @@ def item_page(i, x):
         get = bullets(some(ways, 25, "ways"))
     elif x.get("later"):
         get = f"<p>Not possible in Revived yet: only Raid Class {' and '.join(str(c) for c in sorted({c for _, c in x['later']}))} raids give it, and those don't work in Revived yet.</p>"
+    elif x.get("gqx"):
+        get = "<p>Not possible in Revived yet: only Grand Quest X gives it, and that isn't live in Revived yet.</p>"
     elif x.get("boss"):
         get = "<p>A raid boss drop that isn't confirmed in Revived yet.</p>"
     elif x.get("cr") == 0:
