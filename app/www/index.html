@@ -3628,10 +3628,12 @@ const raidLinks = (L, n = 9) => L.slice(0, n).map(([r, c]) => `<a href="#/drops"
 const bossRaids = s => raidLinks(s.boss[1]);
 // s.later: only raids of a Raid Class that doesn't work in Revived yet give it
 const laterNote = s => `<p class="small" style="margin:0 0 6px"><b>Not possible in Revived yet.</b> Only Raid Class ${[...new Set(s.later.map(x => x[1]))].join(" and ")} raids give it, and those don't work in Revived yet.</p><p class="dim small" style="margin:0">Raids: ${raidLinks(s.later)}.</p>`;
+// s.gqx: only Grand Quest X gives it, seven quests that aren't live in Revived yet (gqx.py)
+const gqxNote = s => `<p class="small" style="margin:0 0 6px"><b>Not possible in Revived yet.</b> Only Grand Quest X gives it, and that isn't live in Revived yet.</p><ul class="qlist small dim" style="margin:0">${s.gqx.map(g => `<li>${esc(g.text)}</li>`).join("")}</ul>`;
 const huntNote = s => s?.boss ? `<p class="small" style="margin:0 0 6px"><b>Raid boss drop, not confirmed in Revived yet.</b> On the old servers ${esc(s.boss[0])} dropped it. Raids with that boss: ${bossRaids(s)}.</p><p class="dim small" style="margin:0">It hasn't been seen dropping in Revived yet and BF Revive is still collecting proof (bfrevive.net/bounty), so the app doesn't count it as something you can get.</p>`
   : s?.hunt ? ` BF Revive is still looking for where it dropped (bfrevive.net/bounty, ${esc(s.hunt)}).` : "";
 const getHtml = s => revGet(s).length ? `<ul class="get">${getLines(s)}</ul>`
-  : s?.later ? laterNote(s) : s?.boss ? huntNote(s) : s?.cr === 0 ? `<p class="dim small">${s.type ? "Forge Sphere" : "Synthesis"} makes it, but not in Revived right now: a material it needs has no confirmed way to get (see its crafting plan).</p>`
+  : s?.later ? laterNote(s) : s?.gqx ? gqxNote(s) : s?.boss ? huntNote(s) : s?.cr === 0 ? `<p class="dim small">${s.type ? "Forge Sphere" : "Synthesis"} makes it, but not in Revived right now: a material it needs has no confirmed way to get (see its crafting plan).</p>`
   : `<p class="dim small">${NOGET}: Revived has no quest drop, clear reward, shop, raid drop, Arena rank reward, achievement, gift, Synthesis or Forge Sphere recipe for it.${huntNote(s)}</p>`;
 const sphereCard = s => `<div class="item" style="margin:0 0 8px;cursor:default;align-items:flex-start"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1">
   <div class="t">${esc(s.name)} <span class="dim small">${s.type ? `${s.type} sphere` : "item"}${s.rarity ? ` · ${s.rarity}${STAR}` : ""}</span>${nogTag(s)}</div>
@@ -4154,6 +4156,7 @@ async function showUnit(id) {
       ? "Fuse this tablet into a unit to give it the Elgif (an extra skill) the tablet carries."
       : "Fuse this tablet into a unit to take its Elgif back out: the Elgif comes back to your Gift Box."}</p><button class="gbtn small blue" id="toelgifs">See all Elgifs</button></div>` : ""}
     <div class="sec"><h3 class="green">How to get</h3>${src}${gives(id)}${
+      D[id]?.gqx && !(src || clear || modes) ? `<p class="small" style="margin:0 0 8px"><b>Not possible in Revived yet:</b> Grand Quest X gives it (${D[id].gqx.map(t => esc(t.replace(/^Grand Quest: /, ""))).join("; ")}), and that isn't live in Revived yet.</p>` : ""}${
       src || clear || modes ? "" : back ? `<p class="small" style="margin:0 0 8px">Not given directly in Revived right now: get ${unitLink(back)} and evolve it${
         back !== from ? ` (${chain.indexOf(id) - chain.indexOf(back)} evolutions)` : ""}.</p>
         <p class="small dim" style="margin:0 0 6px">Where to get ${unitLink(back)} (this unit itself isn't on these):</p>${unitSrcHtml(USRC, back)}${gives(back)}`
@@ -4399,7 +4402,8 @@ const FRONTIERS = ["Frontier Hunter", "Frontier Gate", "Frontier Rift", "Frontie
 const xWays = e => (ELGX[e.id]?.w || []).filter(([k, t]) => !(k === "Frontier" && e.p?.length) && !(k === "Quest" && e.g?.length) && !(k === "Achievement" && e.a?.length) && !(e.ax && /^Achievement/.test(t)))
   .map(([k, t]) => [k === "Frontier" ? FRONTIERS.find(f => t.includes(f)) || "Frontier Gate" : k === "Quest" ? "Clear reward" : k, t]);
 // e.ax: an achievement that can't be done right now (it asks for spheres nobody can make yet)
-const elgifNo = e => e.ax ? `<div class="small dim egno">Not possible in Revived yet: the achievement "${esc(e.ax[0][0])}" asks for spheres that can't be made yet.</div>` : "";
+const elgifNo = e => e.ax ? `<div class="small dim egno">Not possible in Revived yet: the achievement "${esc(e.ax[0][0])}" asks for spheres that can't be made yet.</div>`
+  : e.px ? `<div class="small dim egno">Not possible in Revived yet: it's a Grand Quest X reward (${esc(e.px[0].slice(1).join(", "))}), and that isn't live yet.</div>` : "";
 const elgifGets = e => !!(e.g?.length || e.p?.length || e.a?.length || xWays(e).length);
 // a way's text without the name its tag already shows ("Event Bazaar: House of Valen" → "House of Valen", "Rare Summon Promotions: …")
 const xText = (k, t) => { for (const h of [k, "Rare Summon Promotions", "Event Bazaar"]) if (t.startsWith(h + ": ")) return t.slice(h.length + 2); return t; };  // a quest's first clear, a Frontier mode or Grand Quest reward, an achievement, or a way in elgifx.json
