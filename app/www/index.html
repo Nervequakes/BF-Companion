@@ -270,6 +270,11 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .sgw { grid-area: w; min-width: 0; font-size: 12.5px; line-height: 1.5; } .sgo::after { content: "\00a0▾"; color: var(--accent); } .sgr.on .sgo::after { content: "▴"; } .sgr.on .sgw > :not(.sgo) { display: none; }
 .sgr:not(.on) .sgm { display: none; } .sgm { grid-column: 1 / -1; cursor: default; font-size: 12.5px; } .sgm .get { margin: 4px 0 0; }
 .sgt { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; margin: 0 0 4px; } .sgt .epill { margin: 0; } .sgf { font-size: 12px; color: var(--accent); } .sgw .nog { margin: 0; } .gr { display: block; margin-top: 3px; } .sgr:not(.on) .gr { display: none; } .sga .sgs { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0 14px; } .sgs img { width: 26px; height: 26px; object-fit: contain; }
+/* a sphere's or Elgif's effects in a list: a small icon and the number, each in one piece where it fits */
+.fxs > .gr { grid-column: 1 / -1; font-style: normal; } .sgr:not(.on) .fxs.cut > .gr { display: none; } .fxs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap: 0 12px; text-align: left; } .fxs > span { min-width: 0; padding-left: 20px; text-indent: -20px; } .fxs > span > * { text-indent: 0; } .fxs small { font-size: .92em; color: var(--dim); }
+.fxs :is(i, img, u) { display: inline-block; vertical-align: -3px; margin-right: 4px; border-radius: 4px; } .fxs i { width: 22px; height: 22px; zoom: .7273; background: url(/static/fx_icons.png) no-repeat; background-size: 352px auto; margin-right: 6px; vertical-align: -4px; } .fxs img, html[lang] .fxs img { width: 16px; height: 16px; }
+.fxs u { width: 16px; height: 16px; background: radial-gradient(circle, #a2a9b1 0 2.5px, transparent 3px); } .s > .fxs { margin-top: 2px; } .sge .eff:has(> .fxs) { display: block; } .sgr:not(.on) .fxs.cut > span:nth-of-type(n+4), .sgr.on .fxm { display: none; } .fxs > .fxm { padding-left: 20px; }
+html[lang] .sfx .qd.bare { display: block; } .qd.bare > .qdh { display: none; } .lore + .fxl .sfx { max-width: 640px; margin-top: 9px; }
 .sgx { margin: 8px 0 0; } .sgx summary { cursor: pointer; font-size: 12.5px; } .sgx .sgr { margin-top: 7px; }
 @container (min-width: 620px) { .sgr { grid-template: "i n e w" auto / 44px 150px minmax(0, 1fr) 170px; align-items: center; } .sgr.on { align-items: start; } .sgr.on .sgn { align-self: start; } .sgr:not(.on) .solo + .eff { display: -webkit-box; } }
 .ni.no { border-color: #d0544a; } .ni .nix { flex: none; margin-left: auto; color: #ff8a7a; font-style: normal; font-weight: 700; } .blk { margin-top: 0; }
@@ -1387,8 +1392,8 @@ html.wk .wkstat td b { color: inherit; }
 html.wk .wkstat tbody th { white-space: nowrap; text-align: left; }
 html.wk .wkstat th img { width: 17px; height: 17px; margin: -3px 5px -3px 0; }
 html.wk .wkmp-btn { display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; }
-html.wk .wkmp-btn a { display: block; width: 25%; max-width: 150px; margin: 0; padding: 5px 4px 12px; text-align: center; font-weight: 700; line-height: 20px; }
-html.wk .wkmp-btn i { display: block; width: 94px; max-width: 100%; aspect-ratio: 1; margin: 0 auto 6px; background: url(/static/wiki_round.webp) 0 0 / 800% 100%; border-radius: 50%; }
+html.wk .wkmp-btn a { display: block; width: 20%; max-width: 150px; margin: 0; padding: 5px 4px 12px; text-align: center; font-weight: 700; line-height: 20px; }
+html.wk .wkmp-btn i { display: block; width: 94px; max-width: 100%; aspect-ratio: 1; margin: 0 auto 6px; background: url(/static/wiki_rounds.webp) 0 0 / 1000% 100%; border-radius: 50%; }
 html.wk .wkmp-btn a:hover i { filter: brightness(1.08); }
 html.wk .wktm { display: flex; justify-content: space-between; gap: 10px; margin-top: 7px; }
 html.wk .wktm b { white-space: nowrap; }
@@ -1404,6 +1409,7 @@ html.wk .wkmp-nav section h3 { margin: 0 0 9px; padding: 0 0 3px; border-bottom:
 html.wk .wkmp-nav ul { margin: 0; padding-left: 22px; }
 html.wk .wkmp-nav li { padding: 2px 0; }
 @media (max-width: 520px) {
+html.wk .wkmp-btn a { padding: 5px 2px 10px; font-size: 12px; line-height: 16px; } html.wk .wkmp-btn i { width: calc(100% - 6px); max-width: 84px; }
 html.wk .wkevb { flex-basis: 100%; }
 html.wk .wkevb .gbtn { width: calc(50% - 1px); }
 }
@@ -1472,6 +1478,7 @@ html.wk body.boxedit .wkunits tr.lu.got > td { background: #c9f5cf !important; }
 html.wk .wkst { display: inline-grid; grid-template-columns: auto auto; gap: 0 8px; line-height: 17px; text-align: right; }
 html.wk .wkst i { font-style: normal; font-weight: 700; text-align: left; }
 html.wk .wklist td:first-child { width: 76px; text-align: center; }
+html.wk .wkelg .ci6 { width: 40%; }
 html.wk .wklist td img { max-width: 64px; }
 html.wk .wklist .wki img { width: 60px; height: 60px; object-fit: contain; }
 html.wk .wklist .t { font: 400 12.55px/20.9px var(--sans); text-shadow: none; }
@@ -2076,6 +2083,9 @@ html.wk #tel .chip { min-width: 46px; justify-content: center; }
 @media (max-width: 400px) {
 html.wk #v-units .searchrow select { max-width: 116px; }
 }
+@media (max-width: 359px) {
+html.wk .wkbrand { padding: 0 2px; font-size: 17px; } html.wk .wkhb { padding: 0 2px; } html.wk .wkhb svg { width: 22px; height: 22px; } html.wk .wkmp-btn a { font-size: 11px; }
+}
 @media (max-width: 340px) {
 html.wk .wksk col.skn { width: 84px; }
 html.wk .phfil b { display: none; }
@@ -2106,7 +2116,13 @@ html.wk .wkitems .ci2, html.wk .wkelg .ci2 { width: 88px; }
 @media (max-width: 849px) {
 html.wk .top { position: sticky; top: calc(-1 * var(--barh, 97px)); transition: top .22s ease-out; } html.wk.barin .top, html.wk .top:has(:focus-visible) { top: 0; }
 html.wk .jumpw { transition: top .22s ease-out; } html.wk.barin .jumpw { top: var(--barh, 97px); }
+/* a unit's page: buttons to its sections, always at hand (the page is 7 to 10 screens long), in place of the Contents box */
+html.wk .wkpc { display: none; } html.wk .wkjump { min-height: 38px; margin: 0 0 10px; } html.wk .wkjump .jump { gap: 4px; padding: 4px 0; } html.wk .wkjump .jump button { min-height: 30px; margin: 0; padding: 0 8px; border: 1px solid #a2a9b1 !important; border-radius: 2px; }
+html.wk .wkjump .jump button.on { border-color: #36c !important; } html.wk #ubody > .sec { scroll-margin-top: 46px; }
 }
+@media (min-width: 850px) { html.wk .wkjump { display: none; } }
+/* the row of buttons has How to get: no second way to it under it */
+@media (max-width: 849px) { html.wk .wkjump ~ .getline { display: none; } }
 @media (max-width: 849px) and (prefers-reduced-motion: reduce) { html.wk .top, html.wk .jumpw { transition: none; } }
 /* a phone: each skill is a block of its own, its name on top and the whole width for what it does (the user, 2 Jan 2027) */
 @media (max-width: 599px) {
@@ -2293,8 +2309,8 @@ const day = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month
 const pts = t => t.replace(/\bABP\+ (\d+%) CBP\+/g, "ABP and $1 CBP").replace(/(^|[^(\w])ABP\b/g, "$1Arena points (ABP)").replace(/(^|[^(\w])CBP\b/g, "$1Colosseum points (CBP)");
 const hl = t => pts(esc(t)).replace(/\d+(?:,\d{3})*(?:[.,]\d+)?(?:\s*[~-]\s*\d+(?:,\d{3})*(?:[.,]\d+)?)?%?/g, m => `<b class="nb">${m}</b>`);
 // a sphere's or Elgif's effect: small slips in the game's text put right, big numbers written one way, and what only counts in guild raids on a line of its own
-const fxTidy = t => String(t ?? "").replace(/effectss\b/g, "effects").replace(/\)\((PvP modes only\))\)/g, " ($1)").replace(/,(?=[a-z])/gi, ", ").replace(/\b(\d+)k\b/g, "$1,000").replace(/\b\d{5,}\b/g, x => fmt(+x)).replace(/ {2,}/g, " ").trim();
-const hlFx = t => { const [a, g] = fxTidy(t).split(/\s+(?=Guild Raid:)/); return hl(a) + (g ? `<span class="gr">${hl(g)}</span>` : ""); };
+const fxTidy = t => String(t ?? "").replace(/<\/?br ?\/?>/g, " ").replace(/effectss\b/g, "effects").replace(/\)\((PvP modes only\))\)/g, " ($1)").replace(/,(?=[a-z])/gi, ", ").replace(/\b(\d+)k\b/g, "$1,000").replace(/\b\d{5,}\b/g, x => fmt(+x)).replace(/ {2,}/g, " ").trim();
+const hlFx = t => { const [a, g] = fxTidy(t).split(/\s+(?=Guild (?:Raid|Skill):)/); return hl(a) + (g ? `<span class="gr">${hl(g)}</span>` : ""); };
 // the chance to get a unit at least once in 10 pulls of p% each
 // the chance of at least one in n tries at p% each (10 pulls; or every copy of a unit in a quest, each rolling its own capture)
 const inN = (p, n) => { const v = 100 * (1 - (1 - p / 100) ** n); return v >= 99.95 ? ">99.9" : v < .1 ? "<0.1" : v < 10 ? v.toFixed(1) : Math.round(v); };
@@ -3276,6 +3292,15 @@ addEventListener("wheel", e => {
 }, { passive: true });
 // tabs (the unit page on a phone): a chip shows its section alone, "All" shows them all; the pick is kept for the next unit
 let UTAB = store.get("bf.utab", "");
+// a jump to a section. What's on the way can grow as it comes near (the suggested spheres, pictures): once it has come to
+// rest in another place it goes on to the right one, unless you scroll yourself
+let JUMP = 0; ["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, () => { JUMP++; }, { passive: true }));
+function jumpTo(s) {
+  const my = ++JUMP; let n = 0, last = NaN; s.scrollIntoView({ behavior: "smooth", block: "start" }); if (inPane(s)) return;
+  const look = () => { if (my !== JUMP || !s.isConnected || n++ > 25) return; 
+    if (scrollY === last && Math.abs(s.getBoundingClientRect().top - parseFloat(getComputedStyle(s).scrollMarginTop)) > 2) s.scrollIntoView({ block: "start" }); last = scrollY; setTimeout(look, 120); };
+  setTimeout(look, 120);
+}
 function jumpBar(container, secs, tabs = false) {
   if (secs.length < 3) return;
   tabs = tabs && !PANES.matches;
@@ -3283,9 +3308,9 @@ function jumpBar(container, secs, tabs = false) {
   let held = -1, cur = -1; const letGo = () => { held = -1; };
   const wrap = document.createElement("div"); wrap.className = "jumpw"; wrap.append(bar);
   const btns = secs.map(s => {
-    const b = document.createElement("button"); b.textContent = s.querySelector(":scope > h3")?.textContent || s.dataset.jump || "";
+    const b = document.createElement("button"); b.textContent = s.dataset.jump || s.querySelector(":scope > h3")?.textContent || "";
     b.onclick = () => { if (tabs) return pick(b.textContent);
-      s.scrollIntoView({ behavior: "smooth", block: "start" }); btns.forEach(x => x.classList.toggle("on", x === b));
+      jumpTo(s); btns.forEach(x => x.classList.toggle("on", x === b));
       // the tapped one stays lit (a section near the page's end can't scroll up to the bar) until you scroll yourself
       if (!inPane(s)) { held = btns.indexOf(b); cur = held; } };
     bar.append(b); return b;
@@ -3318,10 +3343,10 @@ function jumpBar(container, secs, tabs = false) {
     if (!bar.offsetParent || held >= 0) return;  // its tab is hidden, or a tapped chip holds the light
     // the section that last passed under the bar (in any column, on a PC; not the Team tab's right pane, which stays put)
     let i = -1, at = -Infinity; secs.forEach((s, k) => { const y = s.getBoundingClientRect().top; if (y < 150 && y > at && !inPane(s)) { at = y; i = k; } });
-    if (i < 0) i = 0;
+    if (i < 0 && !window.wkOn) i = 0;  // (the website's bar stands above the picture: nothing lit there)
     if (i === cur) return; cur = i;
     btns.forEach((b, k) => b.classList.toggle("on", k === i));
-    const b = btns[i];
+    const b = btns[Math.max(i, 0)];
     if (b.offsetLeft < bar.scrollLeft || b.offsetLeft + b.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - 10, behavior: "smooth" });
   };
   const onScroll = () => { raf ||= requestAnimationFrame(spy); };
@@ -3628,7 +3653,17 @@ let FXI = null, FX_CUR = null;
 // a failed read gives {} (see load): show no icons this time and read again next time, never fail the page
 const loadFx = async () => { if (FXI) return FXI; const x = await load("fxicons"); if (x?.u && x?.s) { for (const c of x.i) c[0] = c[0].replace(/([a-z])([A-Z])|([A-Z])([A-Z][a-z])/g, "$1$3 $2$4"); return FXI = x; } delete DB.fxicons; return { i: [], u: {}, s: {} }; };
 // each skill as a list of its effects (skfx.json, skill_fx.py): whom it reaches, strength, turns and icons; drawn by fxList
-let SKFX = null, SK_CUR = null; const WHO = ["All enemies", "One enemy", "Random enemies", "All allies", "One ally", "This unit", "Enemies in PvP"];
+let SKFX = null, SK_CUR = null; const WHO = ["All enemies", "One enemy", "Random enemies", "All allies", "One ally", "This unit", "Enemies in PvP", "The unit itself"];
+// spheres and Elgifs the same way (sphfx.json, sphere_fx.py): a list on a sphere's page, one line with an icon per effect in
+// the lists of spheres. Nothing known about one: the game's own text stands there
+let SPHNUM = null;
+const loadSphFx = async () => { await loadFx(); if (!SPHNUM) { const x = await load("sphfx"); if (x?.u && x?.t) SPHNUM = x; else delete DB.sphfx; } };
+const sphOf = (s, elg) => FXI?.i && SPHNUM?.[elg ? "e" : "u"]?.[s.id];
+const sphList = s => { const L = sphOf(s); return L ? fxList(L, { t: SPHNUM.t, who: WHO, one: 7 }) : ""; };
+// what only counts in guild raids isn't in the game's table: its own last line, in the game's words
+const sphGuild = s => { const g = fxTidy(s.desc).split(/\s*(?=Guild (?:Raid|Skill):)/)[1]; return g ? `<em class="gr">${hl(g)}</em>` : ""; };
+const sphLine = (s, text, elg, short) => { const L = sphOf(s, elg), cut = short && L?.length > 4; return L ? `<span class="fxs${cut ? " cut" : ""}">${L.map(([w, t, n, i, k]) => { const x = [n && fxTurns(n), w === 3 ? "all allies" : w === 1 && "one enemy", k !== undefined && SPHNUM.t[k]].filter(Boolean).join(", ");
+  return `<span>${i.length ? fxIc(i[0]) : ""}${hl(SPHNUM.t[t])}${x ? ` <small>(${x})</small>` : ""}</span>`; }).join(" ")}${cut ? `<small class="fxm">+${L.length - 3} more</small>` : ""}${sphGuild(s)}</span>` : text; };
 const loadSkFx = async id => { if (!SKFX) { const x = await load("skfx"); if (x?.u && x?.t) SKFX = x; else delete DB.skfx; } SK_CUR = SKFX?.u[id] && FXI ? { el: UMAP[id]?.e, k: SKFX.u[id] } : null; };
 // a Dual BB there: its effects (x), and the Elemental Synergy the two units' elements give it (y), which its text doesn't tell
 const bondOf = s => { const D = s.kind === "Dual BB" && SK_CUR?.k.dbb, n = String(s.partner || "").replace(/ \(Omni\)$/, ""), p = D && Object.keys(D).find(i => UMAP[i]?.n === n); return p ? { ...SKFX.b[D[p]], els: [SK_CUR.el, UMAP[p].e] } : null; };
@@ -4052,10 +4087,6 @@ async function sugGroups(id, kind, spK, own, types, has, alive) {
   const no = pick("no", all.filter(s => !got(s) && pc(s) > top), 2), full = L => L.filter(g => g[1].length);
   return { G: full([["es", es], ["fit", fit.map(x => [x.s, x.why, x.fit])]]), any: full(G), no };
 }
-// a few of the strongest say only "Grants a myriad of abilities": their numbers from the game's data
-const sugNums = s => { if (/\d/.test(s.desc || "")) return ""; const r = fxRole((s.fx || []).map(f => f.length > 2 ? [f[0], f[2]] : f), ""), n = [["atk", "Atk"], ["bbatk", "BB Atk"], ["critrate", "critical rate"], ["crit", "critical damage"], ["spark", "spark damage"]].filter(([k]) => r[k]).map(([k, t]) => `${Math.round(r[k])}% ${t}`);
-  const el = (s.fx || []).map(f => f.length > 2 ? [f[0], f[2]] : f).filter(f => f[0] === "50").map(f => +String(f[1]).split(",")[6] * 100)[0]; if (el) n.push(`${Math.round(el)}% elemental damage`); if (r.limit) n.push(`raises Atk limit to ${fmt(r.limit)}`);
-  return n.length ? `: ${n.join(", ")}` : ""; };
 // the first way to get one, in a few words, and how many more there are
 const sugWay = (s, elg) => {
   const W = elg ? elgifWays(s, USRC).map(([k, t]) => [k, xText(k, t)])
@@ -4063,7 +4094,7 @@ const sugWay = (s, elg) => {
   return W.length ? `<span><b>${esc(W[0][0])}:</b> ${esc(W[0][1].replace(/^Forge Sphere$/, "forge it"))}</span>${W.length > 1 ? `<span class="dim"> and ${W.length - 1} more way${W.length > 2 ? "s" : ""}</span>` : ""}` : `<span class="nog">not in Revived now</span>`; };
 const sugRow = ([s, why, fit], k, elg) => `<div class="sgr" data-sug="${s.id}" role="button" tabindex="0" aria-expanded="false"><div class="sgi">${elg ? `<span class="er">${elgifRarity(s.r)}</span>` : `<img src="${iImg(s.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`}</div>
   <div class="sgn"><b>${elg ? esc(s.name) : `<a href="#/item/${s.id}">${esc(s.name)}</a>`}</b>${elg ? "" : `<small>${esc(s.type)}${s.rarity ? ` · ${s.rarity}${STAR}` : ""}</small>`}</div>
-  <div class="sge">${why || fit ? `<div class="sgt${fit ? "" : " solo"}">${why ? `<span class="epill">${esc(why)}</span>` : ""}${fit ? `<span class="sgf">${esc(fit)}</span>` : ""}</div>` : ""}<div class="eff">${hlFx(s.desc + sugNums(s))}</div></div><div class="sgw">${sugWay(s, elg)}<span class="sgo"></span></div></div>`;
+  <div class="sge">${why || fit ? `<div class="sgt${fit ? "" : " solo"}">${why ? `<span class="epill">${esc(why)}</span>` : ""}${fit ? `<span class="sgf">${esc(fit)}</span>` : ""}</div>` : ""}<div class="eff">${sphLine(s, hlFx(s.desc), elg, true)}</div></div><div class="sgw">${sugWay(s, elg)}<span class="sgo"></span></div></div>`;
 const sugList = (G, elg) => `<div class="sg">${G.map(([k, L]) => `<div class="sgh"><b>${SUG_HEAD[k][0]}</b><span>${SUG_HEAD[k][1]}</span></div>${L.map(x => sugRow(x, k, elg)).join("")}`).join("")}</div>`;
 const sugHtml = (X, elg, note) => `${note}${X.G.length ? sugList(X.G, elg) : ""}
   <details class="sgx sga"${X.G.length ? "" : " open"}><summary><b>Strong on almost any unit</b> <span class="dim">damage, BB gauge, staying alive</span>${elg ? "" : `<span class="sgs">${X.any.flatMap(g => g[1]).map(([s]) => `<img src="${iImg(s.id)}" alt="" title="${esc(s.name)}" loading="lazy" onerror="this.remove()">`).join("")}</span>`}</summary>${sugList(X.any, elg)}</details>${
@@ -4428,7 +4459,7 @@ async function showUnit(id) {
   const modeNote = ms => `<div class="note" style="border-color:var(--gold2);margin:0 0 8px">In Revived, a reward in:<ul class="qlist" style="margin-top:4px">${ms.map(p => `<li><b>${esc(p)}</b></li>`).join("")}</ul></div>`;
   const gives = c => `${clearOf(c) ? clearNote(clearOf(c)) : ""}${modesOf(c) ? modeNote(modesOf(c)) : ""}`;
   const sugRun = async kind => { const box = $(`sug${kind}`); if (!box || box.dataset.run) return; box.dataset.run = 1;
-    const nav = NAV, elg = kind === "elg", X = await sugGroups(id, kind, sug.spK, elg ? [] : sug.own, elg ? [] : sug.types, sug.has, () => nav === NAV); if (!X || nav !== NAV) return;
+    const nav = NAV, elg = kind === "elg", X = await sugGroups(id, kind, sug.spK, elg ? [] : sug.own, elg ? [] : sug.types, sug.has, () => nav === NAV); await loadSphFx(); if (!X || nav !== NAV) return;
     const parts = elg ? ["A unit holds one Elgif."] : ["A unit holds two spheres, of two different types.",
       sug.types.length ? `Its extra skill gets a bonus with any <b>${sug.types.map(esc).join("</b> or <b>")}</b> sphere.` : "", esMates(d, id).length ? `Its extra skill also gets a bonus with <b>${[...new Set(esMates(d, id).map(esMateName))].map(esc).join("</b> or <b>")}</b> in the squad.` : ""];
     box.innerHTML = X.G.length || X.any.length ? sugHtml(X, elg, `<p class="small sgp">${parts.filter(Boolean).join(" ")}</p>`) : `<p class="small dim">Nothing in Revived that suits it better than the rest.</p>`;
@@ -4486,9 +4517,7 @@ async function showUnit(id) {
     const own = getShort(USRC, id, clear, modes), L = own.length ? own : back ? [["Evolve", UMAP[back].n], ...getShort(USRC, back, clearOf(back), modesOf(back))] : [], more = L.length - 2;
     const gl = document.createElement("button"); gl.className = "getline"; gl.id = "getline";
     gl.innerHTML = `<b>Get it</b><span>${L.length ? L.slice(0, 2).map(([k, t], i) => `<span><b>${k}:</b> ${esc(t)}${i === 1 && more > 0 ? ` <small>+${more} more</small>` : ""}</span>`).join("") : D[id]?.gqx ? "Not in Revived yet: only Grand Quest X gives it" : "Not in Revived now"}</span><i>▾</i>`;
-    // sections it scrolls past can still grow (Suggested is worked out when it comes near): once there, put right
-    gl.onclick = () => { const s = $("uhow"), to = smooth => s.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); let n = 0, last = -1; to(true);
-      const t = setInterval(() => { if (!s.isConnected || ++n > 40) return clearInterval(t); if (scrollY !== last) { last = scrollY; return; } clearInterval(t); to(false); }, 150); };
+    gl.onclick = () => jumpTo($("uhow"));
     $("ubody").prepend(gl);
   }
   if ($("toelgifs")) $("toelgifs").onclick = () => go("#/elgifs");
@@ -4638,7 +4667,7 @@ async function itemSearchHelp() {
   $("mbox").querySelectorAll("[data-sq]").forEach(b => b.onclick = () => { $("modal").hidden = true; setItemQuery(b.dataset.sq); });
 }
 async function renderSpheres() {
-  const [I, R] = await Promise.all([load("items"), load("recipes")]), q = $("sq").value.trim().toLowerCase();
+  const [I, R] = await Promise.all([load("items"), load("recipes"), loadSphFx()]), q = $("sq").value.trim().toLowerCase();
   const all = Object.values(I).filter(s => s.name);
   const types = ["All", "Spheres", "Items", "Craftable", ...[...new Set(all.filter(s => s.type).map(s => s.type))].sort()];
   if (!$("stype").children.length) {
@@ -4688,7 +4717,7 @@ async function renderSpheres() {
     : q ? `${res}${sType === "All" ? "" : ` in ${label}`}${only}`
     : `${n} ${sType === "Craftable" ? "you can make in town (items at Synthesis, spheres at Sphere)" : label}${only}${first}`;
   paged($("slist"), list, s => { const d = document.createElement("div"); d.className = "item"; d.dataset.i = s.id; d.onclick = () => go(`#/item/${s.id}`);
-    d.innerHTML = `<img loading="lazy" decoding="async" src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${ifavs.has(s.id) ? IFSTAR : ""}${esc(s.name)} <span class="dim small">${s.rarity ? `${s.rarity}${STAR}` : ""}</span>${craftable(s) ? `<span class="craft">craftable</span>` : nogTag(s)}</div><div class="s">${esc(s.type ? s.type + " · " : "Item · ")}${esc(fxTidy(s.desc))}</div></div>`;
+    d.innerHTML = `<img loading="lazy" decoding="async" src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${ifavs.has(s.id) ? IFSTAR : ""}${esc(s.name)} <span class="dim small">${s.rarity ? `${s.rarity}${STAR}` : ""}</span>${craftable(s) ? `<span class="craft">craftable</span>` : nogTag(s)}</div><div class="s">${sphOf(s) ? esc(s.type || "Item") : esc(s.type ? s.type + " · " : "Item · ")}${sphLine(s, esc(fxTidy(s.desc)))}</div></div>`;
     return d; }, "");
   if (sFav && !n && !q) $("slist").innerHTML = `<div class="empty"><b>No favorite ${label} yet</b>Open a sphere or item and tap the ${FAVSTAR} at the top to keep it here and on the ${FAVSTAR} tab.</div>`;
   if (q && !n) $("slist").innerHTML = fx ? `<div class="empty"><b>Nothing matches</b>Try another word, or turn the filters off.<button class="ulink" style="display:block;margin:8px auto 0" onclick="itemSearchHelp()">What can I search?</button></div>`
@@ -4751,7 +4780,7 @@ const elgifCatchHtml = S => {
     }</ul><span class="dim small">Capture chance, from Revived's live game data.</span>${z}` : "";
 };
 async function renderElgifs() {
-  const [E, S] = await Promise.all([load("elgifs"), load("usrc"), loadElgx()]), all = Array.isArray(E) ? E : [], q = $("eq").value.trim().toLowerCase();
+  const [E, S] = await Promise.all([load("elgifs"), load("usrc"), loadElgx(), loadSphFx()]), all = Array.isArray(E) ? E : [], q = $("eq").value.trim().toLowerCase();
   USRC = S;
   const ways = new Map(all.map(e => [e, elgifWays(e, S)])), has = (e, k) => ways.get(e).some(([w]) => w === k);
   if (!$("echips").children.length) {
@@ -4776,7 +4805,7 @@ async function renderElgifs() {
     q || one ? "" : elgifCatchHtml(S)}`;
   $("ecount").querySelectorAll("[data-unit]").forEach(b => b.onclick = () => go(`#/unit/${b.dataset.unit}`));
   paged($("elist"), list, e => { const d = document.createElement("div"); d.className = "item"; d.style.cursor = "default";
-    d.innerHTML = `<div class="er">${elgifRarity(e.r)}</div><div style="min-width:0;flex:1"><div class="t">${esc(e.name)}${elgifGets(e) ? `<span class="craft got">in Revived</span>` : ""}</div><div class="eff">${hlFx(e.desc)}</div>${
+    d.innerHTML = `<div class="er">${elgifRarity(e.r)}</div><div style="min-width:0;flex:1"><div class="t">${esc(e.name)}${elgifGets(e) ? `<span class="craft got">in Revived</span>` : ""}</div><div class="eff">${sphLine(e, hlFx(e.desc), 1)}</div>${
       elgifGetHtml(e, S) || elgifNo(e)}</div>`;
     return d; }, "");
 }
@@ -4881,9 +4910,11 @@ const bossTries = T => { T = [...T].sort((a, b) => b - a); const sure = T.filter
 // effects as a list (skfx.json for units, bossfx.json for bosses): whom they reach on the left, then each effect with its icon,
 // strength and turns. X: t the texts, el the unit's or boss's element, who the words for each target
 const fxPic = c => `<i title="${esc(FXI.i[c][1] || FXI.i[c][0])}" style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>`;
+const fxIc = (c, el) => c >= 0 ? fxPic(c) : c < -1 || el ? `<img src="/static/orb_${c < -1 ? ELS[-2 - c] : el}.png" alt="">` : "<u></u>";
+const fxTurns = n => n === 998 ? "rest of the battle" : n === 999 ? "until used" : `${n} turn${n > 1 ? "s" : ""}`;
 const fxList = (L, X) => { const G = new Map(); [...L].sort((a, b) => (a[4] !== undefined) - (b[4] !== undefined)).forEach(x => { const k = x[0] + "|" + (x[4] ?? ""); (G.get(k) || G.set(k, []).get(k)).push(x); });
-  const ic = c => c < 0 ? `<img src="/static/orb_${c < -1 ? ELS[-2 - c] : X.el}.png" alt="">` : fxPic(c), turns = n => n === 998 ? "rest of the battle" : n === 999 ? "until used" : n ? `${n} turn${n > 1 ? "s" : ""}` : "";
-  return `<div class="qt sfx">${[...G.values()].map(l => `<div class="qd"><div class="qdh"><div><b>${X.who[l[0][0]]}</b>${l[0][4] === undefined ? "" : `<small>${esc(X.t[l[0][4]] ?? l[0][4])}</small>`}</div></div><ul class="qdr">${l.map(([, t, n, i]) => `<li><span class="sfi">${i.map(ic).join("") || "<u></u>"}</span><span class="qn">${hl(X.t[t])}</span>${n ? `<span class="sfd">${turns(n)}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>`; };
+  const bare = G.size === 1 && G.has(`${X.one}|`);  // a sphere's: all for the unit that wears it, no need to say so
+  return `<div class="qt sfx">${[...G.values()].map(l => `<div class="qd${bare ? " bare" : ""}"><div class="qdh"><div><b>${X.who[l[0][0]]}</b>${l[0][4] === undefined ? "" : `<small>${esc(X.t[l[0][4]] ?? l[0][4])}</small>`}</div></div><ul class="qdr">${l.map(([, t, n, i]) => `<li><span class="sfi">${i.map(c => fxIc(c, X.el)).join("") || "<u></u>"}</span><span class="qn">${hl(X.t[t])}</span>${n ? `<span class="sfd">${fxTurns(n)}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>`; };
 // a boss's moves (bossfx.json, boss_fx.py): one table in the order of the fight. A heading for each moment, then a row for each
 // move: its name and when it's used on the left, whom it hits and what it does on the right; what follows a move sits under it
 let BOSSFX = null; const BOSS_WHO = ["All your units", "One of your units", "Random units of yours", "Itself and its allies", "One of its allies", "Itself"];
@@ -5029,7 +5060,7 @@ function drawPlan(id, qty, I, R) {
 }
 
 async function showItem(id) {
-  const nav = NAV, [I, R] = await Promise.all([load("items"), load("recipes"), loadRaids()]), s = I[id];
+  const nav = NAV, [I, R] = await Promise.all([load("items"), load("recipes"), loadRaids(), loadSphFx()]), s = I[id];
   if (nav !== NAV) return;  // left the page while it loaded
   if (!s) return showMissing();
   setTitle(s.name, true); $("share").hidden = true; remember("i", id);
@@ -5041,7 +5072,7 @@ async function showItem(id) {
   $("page").innerHTML = `<div class="cols"><div class="sec" style="display:flex;gap:12px;align-items:center"><img src="${iImg(id)}" alt="" style="width:72px;height:72px;object-fit:contain" onerror="this.style.visibility='hidden'">
       <div style="min-width:0"><h2 style="margin:0;font-size:20px;text-shadow:var(--ol)">${esc(s.name)}</h2><div class="badges">${s.type ? `<span class="badge">${esc(s.type)}${s.type === "LS Sphere" ? "" : " sphere"}</span>` : `<span class="badge">Item</span>`}${s.rarity ? `<span class="badge star">${s.rarity}${STAR}</span>` : ""}${nogTag(s)}</div></div>
       <button class="favbtn inl ${ifavs.has(id) ? "on" : ""}" id="ifavbtn" aria-label="Favorite"><img src="/static/star_fav.png" alt=""></button></div>
-    ${s.desc ? `<div class="sec"><h3 class="blue">Effect</h3><div class="lore">${hlFx(s.desc)}</div>${s.type === "LS Sphere" ? `<div class="small dim" style="margin-top:6px">An LS Sphere is worn by your Summoner, not by a unit: its effect is for all your units.</div>` : ""}</div>` : ""}
+    ${s.desc ? `<div class="sec"><h3 class="blue">Effect</h3><div class="lore">${hlFx(s.desc)}</div><div class="fxl">${sphList(s)}</div>${s.type === "LS Sphere" ? `<div class="small dim" style="margin-top:6px">An LS Sphere is worn by your Summoner, not by a unit: its effect is for all your units.</div>` : ""}</div>` : ""}
     <div class="sec"><h3 class="green">Where to get it</h3>${getHtml(s, R, I)}</div>
     ${R[id] ? `<div class="sec"><h3>Crafting plan</h3><div class="qty"><button class="gbtn small dark" id="cminus" aria-label="Fewer">−</button><b id="cq">1</b><button class="gbtn small dark" id="cplus" aria-label="More">+</button><span class="small dim">to craft</span></div>${
       s.cr === 0 ? `<p class="small" style="margin:0 0 8px;color:var(--warn)">${s.type ? "Forge Sphere" : "Synthesis"} can't make it in Revived yet: the materials marked <b>✕</b> can't be had.</p>${revGet(s).length ? blockHtml(s, I, R) : ""}` : ""}<div id="cplan"></div></div>` : ""}
@@ -5100,7 +5131,7 @@ function itemQuests(items, q) {
   const ways = s => revGet(s).filter(g => QUEST_WAYS.has(g.kind)), kinds = s => [...new Set(revGet(s).filter(g => !QUEST_WAYS.has(g.kind)).map(g => g.kind))];
   const pic = s => `<img src="${iImg(s.id)}" alt="" onerror="this.remove()">`, full = items.filter((s, i) => ways(s).length && (s.name.toLowerCase() === q || items.length < 4)), rest = items.filter(s => !full.includes(s));
   const more = s => `<a href="#/item/${s.id}">${kinds(s).length ? `Also from ${esc(kinds(s).join(", "))}` : `More about ${esc(s.name)}`} ›</a>`;
-  return full.map(s => `<div class="sec iq"><h3 class="purple">Quests that give ${esc(s.name)}</h3><div class="iqh">${pic(s)}<span>${esc(fxTidy(s.desc))}</span>${more(s)}</div><ul class="get">${getLines({ get: ways(s) })}</ul></div>`).join("")
+  return full.map(s => `<div class="sec iq"><h3 class="purple">Quests that give ${esc(s.name)}</h3><div class="iqh">${pic(s)}<span>${sphLine(s, esc(fxTidy(s.desc)))}</span>${more(s)}</div><ul class="get">${getLines({ get: ways(s) })}</ul></div>`).join("")
     + (rest.length ? `<div class="sec"><h3 class="purple">${full.length ? "Other items" : "Items"}</h3><div class="iqs">${rest.map(s => { const n = ways(s).reduce((t, g) => t + (g.total || 1), 0);
       return `<a class="ichip" ${n && s.ok !== 0 ? `href="#/drops" data-iq="${esc(s.name)}"` : `href="#/item/${s.id}"`}>${pic(s)}${esc(s.name)}<small>${s.ok === 0 ? "not in Revived now" : n ? `${fmt(n)} quest${n > 1 ? "s" : ""}` : kinds(s).length ? `not from quests: ${esc(kinds(s).join(", "))}` : "not from quests"}</small></a>`; }).join("")}</div></div>` : "");
 }
@@ -5108,7 +5139,7 @@ document.addEventListener("click", e => { const a = e.target.closest?.("[data-iq
 async function renderDrops() {
   const q = $("dq").value.trim().toLowerCase();
   if (q.length < 2) { DRP = await load("drops"); USRC = await load("usrc"); if (!$("dq").value.trim()) dropChips(); return; }
-  const [Dr, I, S, BQ, RA] = await Promise.all([load("drops"), load("items"), load("usrc"), loadBoss(), loadRaids()]), places = new Map(), revived = new Set();
+  const [Dr, I, S, BQ, RA] = await Promise.all([load("drops"), load("items"), load("usrc"), loadBoss(), loadRaids(), loadSphFx()]), places = new Map(), revived = new Set();
   if ($("dq").value.trim().toLowerCase() !== q) return;  // a newer search is on its way
   // rows: [item name, place (number into Dr.paths), 1 = Revived's own data, best chance % or null]
   for (const [name, at, onMap, chance] of Dr.index) {
@@ -6520,7 +6551,7 @@ function paradigm(team) {
 TEAMS.forEach((_, t) => { TTYPE[t] ??= Array(6).fill("lord"); TSPH[t] ??= Array.from({ length: 6 }, () => [null, null]); TELG[t] ??= Array(6).fill(null); TSPE[t] ??= Array(6).fill(null); TOMNI[t] ??= Array(6).fill(0); TCAST[t] ??= Array(6).fill(null); });  // teams added later
 // the Elgifs by id, once elgifs.json has loaded (the squad numbers count the stat boosts of the one a unit carries)
 let ELGMAP = null;
-const elgifMap = async () => { if (!ELGMAP) { const [E] = await Promise.all([load("elgifs"), loadElgx()]); ELGMAP = Object.fromEntries((Array.isArray(E) ? E : []).map(e => [e.id, e])); } return ELGMAP; };
+const elgifMap = async () => { if (!ELGMAP) { const [E] = await Promise.all([load("elgifs"), loadElgx(), loadSphFx()]); ELGMAP = Object.fromEntries((Array.isArray(E) ? E : []).map(e => [e.id, e])); } return ELGMAP; };
 // what counts in the numbers; like the game's squad screen by default: leader skill and extra skills, no friend
 let SQ = { imps: true, lead: true, friend: true, es: true, maxcost: "", ...store.get("bf.sq", {}) };
 // the friend's leader skill counts (the user, 2026-11-10: "Friend skill should always be on"; in battle it always works):
@@ -7589,7 +7620,7 @@ let sphRev = store.get("bf.sphrev", false);  // only spheres you can get in Revi
 // the roles that can make a sphere add damage in the battle check (its own numbers, or more units casting every turn)
 const SPH_DMG_ROLES = ["atk", "bbatk", "crit", "critrate", "spark", "elem", "bbf", "bbcut", "od", "twice"];
 async function showSpherePick(slot, n) {
-  const nav = NAV, id = TEAMS[TCUR][slot], u = UMAP[id], [I, D, w] = await Promise.all([load("items"), load("details"), u ? wiki(id) : {}]);
+  const nav = NAV, id = TEAMS[TCUR][slot], u = UMAP[id], [I, D, w] = await Promise.all([load("items"), load("details"), u ? wiki(id) : {}, loadSphFx()]);
   if (nav !== NAV) return;  // left the page while it loaded
   if (!u) return go("#/team");
   setTitle(`Sphere ${n + 1} · ${u.n}`, true); $("share").hidden = true;
@@ -7630,7 +7661,7 @@ async function showSpherePick(slot, n) {
   const row = s => { const b = boostText(statBoosts(s.desc)), no = clash(s);
     return `<div class="item${no ? " clash" : ""}" ${no ? "" : `data-pick="${s.id}"`}><img loading="lazy" src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1">
       <div class="t">${ifavs.has(s.id) ? IFSTAR : ""}${esc(s.name)} <span class="dim small">${s.rarity ? `${s.rarity}${STAR}` : ""} ${esc(s.type || "")}</span>${s.ok === 1 ? `<span class="craft got">in Revived</span>` : ""}</div>${
-      no ? `<div class="clashw">Can't go with ${esc(other.name)}: a unit can't hold two ${esc(s.type)} spheres</div>` : ""}${dmgTag(s)}${b ? `<div class="sb">${esc(b)}</div>` : ""}<div class="s">${esc(fxTidy(s.desc))}</div></div></div>`; };
+      no ? `<div class="clashw">Can't go with ${esc(other.name)}: a unit can't hold two ${esc(s.type)} spheres</div>` : ""}${dmgTag(s)}${b && !sphOf(s) ? `<div class="sb">${esc(b)}</div>` : ""}<div class="s">${sphLine(s, esc(fxTidy(s.desc)))}</div></div></div>`; };
   $("page").innerHTML = `<div id="sphpage"><div class="bar2"><div class="searchrow"><input id="spq" type="search" placeholder="Search spheres…" value="${esc(sphQ)}" autocomplete="off"></div>
       <div class="scroller"><button class="chip on" id="spnone">No sphere</button><button class="chip${sphDmg ? " on" : ""}" id="spdmg">Most damage</button><button class="chip rev${sphRev ? " on" : ""}" id="sprev">Can get in Revived (${Object.values(I).filter(s => unitSph(s) && s.name && s.ok === 1).length})</button>${[...ifavs].some(x => I[x]?.type) ? `<button class="chip${sphFav ? " on" : ""}" id="spfav">${FAVSTAR} Favorites</button>` : ""}</div></div>
     ${!best.length ? "" : esOn ? `<div class="count">${esc(other.name)} (sphere ${2 - n}) already switches on ${esc(u.n)}'s extra skill</div>`
@@ -7693,7 +7724,7 @@ async function showElgifPick(slot) {
     return Math.abs(p) < .05 ? `<div class="sdmg zero">No change to the team's damage</div>` : `<div class="sdmg">${p > 0 ? "+" : ""}${p.toFixed(1)}% team damage</div>`; };
   const row = e => { const b = boostText(statBoosts(e.desc));
     return `<div class="item" data-pick="${e.id}"><div class="er">${elgifRarity(e.r)}</div><div style="min-width:0;flex:1">
-      <div class="t">${esc(e.name)}${elgifGets(e) ? `<span class="craft got">in Revived</span>` : ""}</div>${dmgTag(e)}${b ? `<div class="sb">${esc(b)}</div>` : ""}<div class="eff">${hlFx(e.desc)}</div></div></div>`; };
+      <div class="t">${esc(e.name)}${elgifGets(e) ? `<span class="craft got">in Revived</span>` : ""}</div>${dmgTag(e)}${b && !sphOf(e, 1) ? `<div class="sb">${esc(b)}</div>` : ""}<div class="eff">${sphLine(e, hlFx(e.desc), 1)}</div></div></div>`; };
   $("page").innerHTML = `<div id="elgpage"><div class="bar2"><div class="searchrow"><input id="elq" type="search" placeholder="Search Elgifs: name or effect…" value="${esc(elgQ)}" autocomplete="off"></div>
       <div class="scroller"><button class="chip on" id="elnone">No Elgif</button><button class="chip${elgDmg ? " on" : ""}" id="eldmg">Most damage</button><button class="chip rev ${elgRev ? "on" : ""}" id="elrev">Can get in Revived (${all.filter(elgifGets).length})</button></div></div>
     ${cur ? `<div class="count">${esc(u.n)} has <b>${esc(cur.name)}</b>. A unit holds one Elgif: the one you pick replaces it.</div>` : ""}
@@ -8046,9 +8077,9 @@ async function showBuild(id) {
   const burl = `${window.BFApp ? "https://bfcompanion.app/" : location.origin + location.pathname}#/build/${id}`;
   // an Elgif: a window with where to get it (spheres are links to their own page)
   $("page").querySelectorAll("[data-elg]").forEach(btn => btn.onclick = async () => { const e = EG[btn.dataset.elg]; if (!e) return;
-    if (!USRC) USRC = await load("usrc");
+    if (!USRC) USRC = await load("usrc"); await loadSphFx();
     modal(`<div class="t" style="font-size:16px;margin-bottom:2px">${esc(e.name)}</div><div class="er" style="display:inline-block">${elgifRarity(e.r)}</div>
-      <div class="eff" style="margin:8px 0">${hlFx(e.desc)}</div><div class="bnh">Where to get it</div>
+      <div class="eff" style="margin:8px 0">${sphLine(e, hlFx(e.desc), 1)}</div><div class="bnh">Where to get it</div>
       ${elgifGetHtml(e, USRC) || elgifNo(e) || `<div class="small dim">No way to get it in Revived right now.</div>`}
       <div class="btnrow" style="justify-content:center;margin-top:10px"><button class="gbtn dark" id="mtoelg">All Elgifs</button><button class="gbtn mclose">Close</button></div>`);
     $("mtoelg").onclick = () => { $("modal").hidden = true; go("#/elgifs"); }; });
@@ -8696,7 +8727,7 @@ window.BFBack = () => {
   const LISTS = {
     slist: { cls: "wkitems", cols: [["c1", [["Icon"]]], ["ci2", [["Name", s => s.name], ["Rarity", s => -s.rarity || 0]], [["Type", "2.0"]]], ["ci3 wkh", [["Type", s => s.type || "Item"]]], ["", [["Effect"]], [["Obtain", "4.0"]]], ["ci5 wkh", [["Obtain", s => -(s.cr ? 2 : s.ok || 0)]]]],
       row: (s, d) => { const how = g(d, ".craft") ? "Craft" : g(d, ".nog") ? "Not in Revived" : s.get?.[0]?.kind ? esc(s.get[0].kind) : "In Revived", kind = esc(s.type || "Item");
-        return cells(d, [["wki", g(d, "img")], ["mid", g(d, ".t"), el("hr"), html(s.rarity ? `<b>${s.rarity}${STAR}</b>` : "–"), ph(kind)], ["mid wkh", html(kind)], ["", html(esc(s.desc)), ph(how, "Obtain")], ["mid wkh", html(how)]]); } },
+        return cells(d, [["wki", g(d, "img")], ["mid", g(d, ".t"), el("hr"), html(s.rarity ? `<b>${s.rarity}${STAR}</b>` : "–"), ph(kind)], ["mid wkh", html(kind)], ["", html(sphLine(s, esc(s.desc))), ph(how, "Obtain")], ["mid wkh", html(how)]]); } },
     elist: { cls: "wkelg", cols: [["c1", [["Rarity", e => -e.r]]], ["ci2", [["Name", e => e.name]]], ["", [["Effect"]], [["Obtain", "3.0"]]], ["ci6 wkh", [["Obtain", e => elgifGets(e) ? 0 : 1]]]],
       row: (e, d) => { const how = g(d, ".eget") || g(d, ".egno") || html("Not in Revived now", "dim"), too = el("div", "wkm"); too.append(how.cloneNode(true)); return cells(d, [["mid", g(d, ".er")], ["mid", g(d, ".t")], ["", g(d, ".eff"), too], ["wkh", how]]); } },
     blist: { cls: "wkgold", cols: [["c1", [["Icon"]]], ["ci2", [["Name", b => b[1][0]]]], ["ci3", [["Element", b => b[1][1]]]], ["ci3", [["HP", b => -b[1][3]]]], ["ci3 wkh", [["Quests", b => -(BOSS.a[b[0]] || []).length]]], ["wkh", [["Location"]]]],
@@ -8755,7 +8786,7 @@ window.BFBack = () => {
   const contents = (secs, before) => { if (secs.length < 3) return;
     const b = el("div", "wktoc", `<div><b>Contents</b><a role="button" tabindex="0">hide</a></div><ol></ol>`), a = qs("a", b);
     press(a, () => { a.textContent = b.classList.toggle("shut") ? "show" : "hide"; });
-    secs.forEach(s => { const li = el("li", "", `<a role="button" tabindex="0"></a>`), x = li.firstChild; x.textContent = s.dataset.jump || qs(":scope > h3", s)?.textContent || ""; press(x, () => s.scrollIntoView({ behavior: "smooth", block: "start" })); b.lastChild.append(li); });
+    secs.forEach(s => { const li = el("li", "", `<a role="button" tabindex="0"></a>`), x = li.firstChild; x.textContent = qs(":scope > h3", s)?.textContent || s.dataset.jump || ""; press(x, () => jumpTo(s)); b.lastChild.append(li); });
     before.before(b); };
   const title = s => qs(":scope > h3", s)?.textContent.trim() || "";
 
@@ -8771,8 +8802,8 @@ window.BFBack = () => {
       const pic = el("div", "wkart"); pic.append(art); art.removeAttribute("style");
       const info = facts("General Information", [["Rarity", u.r === 8 ? `${OMNI} Omni` : starFor(u).repeat(u.r)], ["Element", u.e && $("elbadge") ? (b => { b.className = "ulink"; return b; })($("elbadge")) : ""], ["Cost", u.c ? String(u.c) : ""]]);
       const two = el("div", "wktwo"), A = tabber("bf.wktab1", [[art.classList.contains("icon") ? "Picture" : "Art", pic]]), B = tabber("bf.wktab2", [["General Data", info]]); two.append(A, B); two.A = A; two.B = B; two.info = info;
-      const name = el("div", "wkname", `${orbOf(u.e, "")}<b>${esc(u.n)}</b>`), keep = el("span", "", ""); keep.id = "hmeta"; keep.hidden = true;
-      acts.replaceWith(btns); hero.replaceWith(name); $("ucopies").after(name, two, keep); return;
+      const name = el("div", "wkname", `${orbOf(u.e, "")}<b>${esc(u.n)}</b>`), jump = el("div", "jumpw wkjump", `<div class="jump"></div>`), keep = el("span", "", ""); keep.id = "hmeta"; keep.hidden = true;
+      acts.replaceWith(btns); hero.replaceWith(name); $("ucopies").after(name, jump, two, keep); return;
     }
     const ub = $("ubody"), two = qs(".wktwo", p); if (!ub || ub.dataset.wk || !two || !qs(":scope > .sec", ub)) return; ub.dataset.wk = 1;
     if ($("getline")) two.before($("getline"));
@@ -8797,7 +8828,11 @@ window.BFBack = () => {
     const S = secs.Story; if (S) { const lore = qs(".lore", S), qu = qa(".quote", S);
       if (lore) { const x = el("table", "wkt wkfull", `<thead><tr><th>Description</th></tr></thead><tbody><tr><td></td></tr></tbody>`); qs("td", x).append(lore); S.append(x); }
       if (qu.length) { const x = el("table", "wkt wkfull wkinfo", `<thead><tr><th colspan="2">Quotes</th></tr></thead><tbody></tbody>`); qu.forEach(y => { const k = qs("b", y); k.remove(); const r = el("tr", "", `<th scope="row">${k.textContent}</th><td></td>`); r.lastChild.append(...y.childNodes); x.tBodies[0].append(r); y.remove(); }); S.append(x); } }
-    const first = qs(":scope > .sec", ub); if (first) contents(qa(":scope > .sec", ub).filter(title), first);
+    const first = qs(":scope > .sec", ub), all = qa(":scope > .sec", ub).filter(title); if (first) contents(all, first);
+    // a phone has the jump bar instead: its place was kept from the start, so nothing moves when it fills
+    const SHORT = { Suggested: "Spheres", "SP Enhancements": "SP", "Similar units": "Similar", "Fights as an enemy": "As an enemy" }, bar = qs(".wkjump", p);
+    all.forEach(x => { if (SHORT[title(x)]) x.dataset.jump = SHORT[title(x)]; });
+    if (all.length > 2) { jumpBar(ub, all); const b = qs(":scope > .jumpw", ub); b.classList.add("wkjump"); bar.replaceWith(b); qs(".wktoc", ub)?.classList.add("wkpc"); } else bar.remove();
   }
   function itemPage() {
     const c = qs("#page > .cols"), s = c && qs(":scope > .sec:first-child:not([data-wk])", c); if (!s || !$("ifavbtn")) return; s.dataset.wk = 1;
@@ -8828,7 +8863,7 @@ window.BFBack = () => {
   const home = el("section", "view wkhome"); home.id = "v-home"; $("v-units").before(home);
   const btns = ls => `<div class="wkbs">${ls.filter(Boolean).map(([to, t, img]) => `<a class="gbtn" ${to.startsWith("http") ? `href="${to}" target="_blank" rel="noopener"` : to[0] === "#" ? `href="${to}"` : `href="#/units" data-do="${esc(to)}"`}>${img ? `<img src="${img}" alt="">` : ""}${t}</a>`).join("")}</div>`;
   const navSec = (t, h) => h && `<section><h3>${t}</h3>${h}</section>`;
-  const ROUND = [["#/units", "Units"], ["#/tiers", "Tier List"], ["#/spheres", "Spheres and Items"], ["#/elgifs", "Elgifs"], ["#/drops", "Quests"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"], ["#/team", "Team Builder"]];
+  const ROUND = [["#/units", "Units"], ["#/tiers", "Tier List"], ["#/spheres", "Spheres and Items"], ["#/elgifs", "Elgifs"], ["#/drops", "Quests"], ["#/raids", "Raids"], ["#/gates", "Summon Gates"], ["#/bosses", "Bosses"], ["#/sa", "Summoner Arc"], ["#/team", "Team Builder"]];
   const badge = (to, a, b, d) => `<a class="wkbadge" href="${to}" target="_blank" rel="noopener">${svg(d)}<span><small>${a}</small>${b}</span></a>`;
   home.innerHTML = `<img class="wkban" src="/static/wiki_home.webp" srcset="/static/wiki_home_s.webp 800w, /static/wiki_home.webp 1600w" sizes="(max-width: 850px) 100vw, 1100px" width="1600" height="412" alt="Brave Frontier: the fan-made guide to Brave Frontier Revived">
     <div class="wkget"><p><b>Play the game, and take the guide with you</b></p><p>${badge("https://bfrevive.net", "Play the game", "Brave Frontier Revived", `<path d="M17.500 1 8 10.500l1.500 1.500L19 2.500V1zM6.500 9 5 10.500l1.700 1.700L2 17l1 1 4.800-4.700L9.500 15l1.500-1.500z"/>`)}${badge(APK, "Works offline", "Android App", `<path d="M9 1h2v9l3.300-3.300 1.400 1.400L10 13.800 4.300 8.100l1.400-1.400L9 10zM2 15h2v2.500h12V15h2v4.500H2z"/>`)}</p><p class="wkfine">BF Companion is fan-made and not affiliated with gumi or the BF Revive team.</p></div>
