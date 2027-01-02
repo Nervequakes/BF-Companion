@@ -21,7 +21,7 @@ let zoom0 = null;
 try { zoom0 = JSON.parse(localStorage.getItem("bf.zoom")); } catch (e) {}
 try { document.querySelector("meta[name=viewport]").content = viewportFor(zoom0); } catch (e) {}
 </script>
-<title>BF Companion</title>
+<title>BF Companion: Brave Frontier Revived guide</title>
 <meta name="description" content="A guide to Brave Frontier Revived: every unit's stats, skills and SP builds, where to get units, spheres and items, Elgifs, quest drops and a team builder.">
 <meta name="theme-color" content="#161922">
 <!-- the website: its tab icon, and a phone's "Add to Home screen" -->
@@ -1925,7 +1925,7 @@ html.wk .wkhb span { display: inline; }
 html.wk .wkhb svg { width: 17px; height: 17px; }
 html.wk main { grid-area: m; margin-top: -13px; padding: 20px 27.2px 40.8px; background: rgba(255,255,255,.93); border: 1px solid #eaecf0; border-bottom-width: 2px; border-radius: 0 0 8px 8px; }
 html.wk .wkfoot { grid-area: f; margin: 60px calc(0px - var(--pad)) 0; padding: 18px calc(var(--pad) + 20px) 30px; }
-html.wk .wknote { display: block; margin: 0 0 15px; border: 1px solid #eaecf0; border-width: 1px 1px 0; background: #f8f9fa; text-align: center; font-size: 12.9px; line-height: 20.4px; }
+html.wk body.wkathome .wknote { display: block; margin: 0 0 15px; border: 1px solid #eaecf0; border-width: 1px 1px 0; background: #f8f9fa; text-align: center; font-size: 12.9px; line-height: 20.4px; }
 html.wk .wknote p { margin: 0; padding: 12px 20px; border-bottom: 2px solid #eaecf0; }
 html.wk .wkt.wkitem { width: auto; }
 html.wk .wkitem th, html.wk .wkitem td { padding-left: 16px; padding-right: 16px; }
@@ -4358,10 +4358,11 @@ async function renderSpheres() {
   // a search looks through the chip's own list; when that has none, through everything (said so)
   let list = all.filter(s => match(s) && pick(s)), wider = false;
   if (q && !list.length && sType !== "All") { list = all.filter(match); wider = list.length > 0; }
-  list.sort((a, b) => (b.rarity || 0) - (a.rarity || 0) || a.name.localeCompare(b.name) || (b.ok || 0) - (a.ok || 0));  // two of a name: Revived's first
+  list.sort((a, b) => (b.ok || 0) - (a.ok || 0) || (b.rarity || 0) - (a.rarity || 0) || a.name.localeCompare(b.name));  // what you can get in Revived first
   if (q && (!fx || canonItemQ(q) === q)) list.sort((a, b) => !a.name.toLowerCase().includes(q) - !b.name.toLowerCase().includes(q));  // name matches first (stable)
   const guess = !!q && !list.length;  // nothing anywhere: the closest names
   if (guess) list.push(...closeNames(q, all.filter(s => (!sRev || s.ok === 1) && (!sFav || ifavs.has(s.id)) && fromSrc(s, sSrc)), s => s.name, s => s.rarity || 0).slice(0, 12));
+  const can = list.filter(s => s.ok === 1).length, first = !guess && can && can < list.length ? `, the ${can} you can get in Revived first` : "";
   const n = list.length, typed = $("sq").value.trim(), asRead = fx && q && canonItemQ(q) !== q ? ` (read as “${canonItemQ(q)}”)` : "", res = `${n} result${n === 1 ? "" : "s"}${asRead}`;
   const srcL = { Craft: "you can craft", Shop: "from a shop", Raid: "from a raid", Frontier: "from Frontier", Arena: "from the Arena", Achievement: "from an achievement",
     "Grand Quest": "from a Grand Quest", "Clear reward": "as a quest reward", Drops: "dropped in quests" }[sSrc];
@@ -4369,7 +4370,7 @@ async function renderSpheres() {
   $("scount").textContent = guess && n ? `No exact match for “${typed}”${only}. Did you mean:`
     : wider ? `No ${label} with “${typed}”${only}: ${res} in all spheres and items`
     : q ? `${res}${sType === "All" ? "" : ` in ${label}`}${only}`
-    : `${n} ${sType === "Craftable" ? "you can make in town (items at Synthesis, spheres at Sphere)" : label}${only}`;
+    : `${n} ${sType === "Craftable" ? "you can make in town (items at Synthesis, spheres at Sphere)" : label}${only}${first}`;
   paged($("slist"), list, s => { const d = document.createElement("div"); d.className = "item"; d.dataset.i = s.id; d.onclick = () => go(`#/item/${s.id}`);
     d.innerHTML = `<img loading="lazy" decoding="async" src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${ifavs.has(s.id) ? IFSTAR : ""}${esc(s.name)} <span class="dim small">${s.rarity ? `${s.rarity}${STAR}` : ""}</span>${craftable(s) ? `<span class="craft">craftable</span>` : nogTag(s)}</div><div class="s">${esc(s.type ? s.type + " · " : "Item · ")}${esc(s.desc)}</div></div>`;
     return d; }, "");
@@ -7585,6 +7586,9 @@ function setTitle(t, sub) {
   $("viewmode").hidden = sub || !["units", "favs"].includes(tab); $("favtab").hidden = !!sub;
   if (!sub) $("share").hidden = true;
 }
+// the browser tab (and its history and bookmarks) carries the page's name
+const tabName = () => { const t = $("title").textContent.replace(/ \(beta\)$/, "").trim(); document.title = !t || t === "Main Page" ? "BF Companion: Brave Frontier Revived guide" : `${t} · BF Companion`; };
+new MutationObserver(tabName).observe($("title"), { childList: true, characterData: true, subtree: true });
 // a link to something that's gone (a unit taken out as a placeholder, an old gate): not under the last page's name
 function showMissing() { setTitle("Not found", true); $("page").innerHTML = `<div class="empty"><b>Not found</b><p class="small dim">It isn't in the app (any more).</p></div>`; }
 function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
