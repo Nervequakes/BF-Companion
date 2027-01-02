@@ -271,6 +271,7 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .sgr:not(.on) .sgm { display: none; } .sgm { grid-column: 1 / -1; cursor: default; font-size: 12.5px; } .sgm .get { margin: 4px 0 0; }
 .sgt { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; margin: 0 0 4px; } .sgt .epill { margin: 0; } .sgf { font-size: 12px; color: var(--accent); } .sgw .nog { margin: 0; } .gr { display: block; margin-top: 3px; } .sgr:not(.on) .gr { display: none; } .sga .sgs { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 0 14px; } .sgs img { width: 26px; height: 26px; object-fit: contain; }
 /* a sphere's or Elgif's effects in a list: a small icon and the number, each in one piece where it fits */
+.sgr.on .sge .sgtx, .sgr:not(.on) .sge .sgfx { display: none; } /* a suggested sphere: its text, and opened its effects */
 .fxs > .gr { grid-column: 1 / -1; font-style: normal; } .sgr:not(.on) .fxs.cut > .gr { display: none; } .fxs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 205px), 1fr)); gap: 0 12px; text-align: left; } .fxs > span { min-width: 0; padding-left: 20px; text-indent: -20px; } .fxs > span > * { text-indent: 0; } .fxs small { font-size: .92em; color: var(--dim); }
 .fxs :is(i, img, u) { display: inline-block; vertical-align: -3px; margin-right: 4px; border-radius: 4px; } .fxs i { width: 22px; height: 22px; zoom: .7273; background: url(/static/fx_icons.png) no-repeat; background-size: 352px auto; margin-right: 6px; vertical-align: -4px; } .fxs img, html[lang] .fxs img { width: 16px; height: 16px; }
 .fxs u { width: 16px; height: 16px; background: radial-gradient(circle, #a2a9b1 0 2.5px, transparent 3px); } .s > .fxs { margin-top: 2px; } .sge .eff:has(> .fxs) { display: block; } .sgr:not(.on) .fxs.cut > span:nth-of-type(n+4), .sgr.on .fxm { display: none; } .fxs > .fxm { padding-left: 20px; }
@@ -3654,8 +3655,8 @@ let FXI = null, FX_CUR = null;
 const loadFx = async () => { if (FXI) return FXI; const x = await load("fxicons"); if (x?.u && x?.s) { for (const c of x.i) c[0] = c[0].replace(/([a-z])([A-Z])|([A-Z])([A-Z][a-z])/g, "$1$3 $2$4"); return FXI = x; } delete DB.fxicons; return { i: [], u: {}, s: {} }; };
 // each skill as a list of its effects (skfx.json, skill_fx.py): whom it reaches, strength, turns and icons; drawn by fxList
 let SKFX = null, SK_CUR = null; const WHO = ["All enemies", "One enemy", "Random enemies", "All allies", "One ally", "This unit", "Enemies in PvP", "The unit itself"];
-// spheres and Elgifs the same way (sphfx.json, sphere_fx.py): a list on a sphere's page, one line with an icon per effect in
-// the lists of spheres. Nothing known about one: the game's own text stands there
+// spheres and Elgifs the same way (sphfx.json, sphere_fx.py): a list on a sphere's page and in an opened suggestion, one line
+// with an icon per effect for Elgifs. The lists of spheres keep the game's short text (numbers everywhere were too crowded)
 let SPHNUM = null;
 const loadSphFx = async () => { await loadFx(); if (!SPHNUM) { const x = await load("sphfx"); if (x?.u && x?.t) SPHNUM = x; else delete DB.sphfx; } };
 const sphOf = (s, elg) => FXI?.i && SPHNUM?.[elg ? "e" : "u"]?.[s.id];
@@ -4087,6 +4088,10 @@ async function sugGroups(id, kind, spK, own, types, has, alive) {
   const no = pick("no", all.filter(s => !got(s) && pc(s) > top), 2), full = L => L.filter(g => g[1].length);
   return { G: full([["es", es], ["fit", fit.map(x => [x.s, x.why, x.fit])]]), any: full(G), no };
 }
+// a few of the strongest say only "Grants a myriad of abilities": their numbers from the game's data
+const sugNums = s => { if (/\d/.test(s.desc || "")) return ""; const r = fxRole((s.fx || []).map(f => f.length > 2 ? [f[0], f[2]] : f), ""), n = [["atk", "Atk"], ["bbatk", "BB Atk"], ["critrate", "critical rate"], ["crit", "critical damage"], ["spark", "spark damage"]].filter(([k]) => r[k]).map(([k, t]) => `${Math.round(r[k])}% ${t}`);
+  const el = (s.fx || []).map(f => f.length > 2 ? [f[0], f[2]] : f).filter(f => f[0] === "50").map(f => +String(f[1]).split(",")[6] * 100)[0]; if (el) n.push(`${Math.round(el)}% elemental damage`); if (r.limit) n.push(`raises Atk limit to ${fmt(r.limit)}`);
+  return n.length ? `: ${n.join(", ")}` : ""; };
 // the first way to get one, in a few words, and how many more there are
 const sugWay = (s, elg) => {
   const W = elg ? elgifWays(s, USRC).map(([k, t]) => [k, xText(k, t)])
@@ -4094,7 +4099,7 @@ const sugWay = (s, elg) => {
   return W.length ? `<span><b>${esc(W[0][0])}:</b> ${esc(W[0][1].replace(/^Forge Sphere$/, "forge it"))}</span>${W.length > 1 ? `<span class="dim"> and ${W.length - 1} more way${W.length > 2 ? "s" : ""}</span>` : ""}` : `<span class="nog">not in Revived now</span>`; };
 const sugRow = ([s, why, fit], k, elg) => `<div class="sgr" data-sug="${s.id}" role="button" tabindex="0" aria-expanded="false"><div class="sgi">${elg ? `<span class="er">${elgifRarity(s.r)}</span>` : `<img src="${iImg(s.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`}</div>
   <div class="sgn"><b>${elg ? esc(s.name) : `<a href="#/item/${s.id}">${esc(s.name)}</a>`}</b>${elg ? "" : `<small>${esc(s.type)}${s.rarity ? ` · ${s.rarity}${STAR}` : ""}</small>`}</div>
-  <div class="sge">${why || fit ? `<div class="sgt${fit ? "" : " solo"}">${why ? `<span class="epill">${esc(why)}</span>` : ""}${fit ? `<span class="sgf">${esc(fit)}</span>` : ""}</div>` : ""}<div class="eff">${sphLine(s, hlFx(s.desc), elg, true)}</div></div><div class="sgw">${sugWay(s, elg)}<span class="sgo"></span></div></div>`;
+  <div class="sge">${why || fit ? `<div class="sgt${fit ? "" : " solo"}">${why ? `<span class="epill">${esc(why)}</span>` : ""}${fit ? `<span class="sgf">${esc(fit)}</span>` : ""}</div>` : ""}${elg || !sphOf(s) ? `<div class="eff">${sphLine(s, hlFx(s.desc + (elg ? "" : sugNums(s))), elg, true)}</div>` : `<div class="eff sgtx">${hlFx(s.desc + sugNums(s))}</div><div class="eff sgfx">${sphLine(s, "")}</div>`}</div><div class="sgw">${sugWay(s, elg)}<span class="sgo"></span></div></div>`;
 const sugList = (G, elg) => `<div class="sg">${G.map(([k, L]) => `<div class="sgh"><b>${SUG_HEAD[k][0]}</b><span>${SUG_HEAD[k][1]}</span></div>${L.map(x => sugRow(x, k, elg)).join("")}`).join("")}</div>`;
 const sugHtml = (X, elg, note) => `${note}${X.G.length ? sugList(X.G, elg) : ""}
   <details class="sgx sga"${X.G.length ? "" : " open"}><summary><b>Strong on almost any unit</b> <span class="dim">damage, BB gauge, staying alive</span>${elg ? "" : `<span class="sgs">${X.any.flatMap(g => g[1]).map(([s]) => `<img src="${iImg(s.id)}" alt="" title="${esc(s.name)}" loading="lazy" onerror="this.remove()">`).join("")}</span>`}</summary>${sugList(X.any, elg)}</details>${
@@ -4667,7 +4672,7 @@ async function itemSearchHelp() {
   $("mbox").querySelectorAll("[data-sq]").forEach(b => b.onclick = () => { $("modal").hidden = true; setItemQuery(b.dataset.sq); });
 }
 async function renderSpheres() {
-  const [I, R] = await Promise.all([load("items"), load("recipes"), loadSphFx()]), q = $("sq").value.trim().toLowerCase();
+  const [I, R] = await Promise.all([load("items"), load("recipes")]), q = $("sq").value.trim().toLowerCase();
   const all = Object.values(I).filter(s => s.name);
   const types = ["All", "Spheres", "Items", "Craftable", ...[...new Set(all.filter(s => s.type).map(s => s.type))].sort()];
   if (!$("stype").children.length) {
@@ -4717,7 +4722,7 @@ async function renderSpheres() {
     : q ? `${res}${sType === "All" ? "" : ` in ${label}`}${only}`
     : `${n} ${sType === "Craftable" ? "you can make in town (items at Synthesis, spheres at Sphere)" : label}${only}${first}`;
   paged($("slist"), list, s => { const d = document.createElement("div"); d.className = "item"; d.dataset.i = s.id; d.onclick = () => go(`#/item/${s.id}`);
-    d.innerHTML = `<img loading="lazy" decoding="async" src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${ifavs.has(s.id) ? IFSTAR : ""}${esc(s.name)} <span class="dim small">${s.rarity ? `${s.rarity}${STAR}` : ""}</span>${craftable(s) ? `<span class="craft">craftable</span>` : nogTag(s)}</div><div class="s">${sphOf(s) ? esc(s.type || "Item") : esc(s.type ? s.type + " · " : "Item · ")}${sphLine(s, esc(fxTidy(s.desc)))}</div></div>`;
+    d.innerHTML = `<img loading="lazy" decoding="async" src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1"><div class="t">${ifavs.has(s.id) ? IFSTAR : ""}${esc(s.name)} <span class="dim small">${s.rarity ? `${s.rarity}${STAR}` : ""}</span>${craftable(s) ? `<span class="craft">craftable</span>` : nogTag(s)}</div><div class="s">${esc(s.type ? s.type + " · " : "Item · ")}${esc(fxTidy(s.desc))}</div></div>`;
     return d; }, "");
   if (sFav && !n && !q) $("slist").innerHTML = `<div class="empty"><b>No favorite ${label} yet</b>Open a sphere or item and tap the ${FAVSTAR} at the top to keep it here and on the ${FAVSTAR} tab.</div>`;
   if (q && !n) $("slist").innerHTML = fx ? `<div class="empty"><b>Nothing matches</b>Try another word, or turn the filters off.<button class="ulink" style="display:block;margin:8px auto 0" onclick="itemSearchHelp()">What can I search?</button></div>`
@@ -5131,7 +5136,7 @@ function itemQuests(items, q) {
   const ways = s => revGet(s).filter(g => QUEST_WAYS.has(g.kind)), kinds = s => [...new Set(revGet(s).filter(g => !QUEST_WAYS.has(g.kind)).map(g => g.kind))];
   const pic = s => `<img src="${iImg(s.id)}" alt="" onerror="this.remove()">`, full = items.filter((s, i) => ways(s).length && (s.name.toLowerCase() === q || items.length < 4)), rest = items.filter(s => !full.includes(s));
   const more = s => `<a href="#/item/${s.id}">${kinds(s).length ? `Also from ${esc(kinds(s).join(", "))}` : `More about ${esc(s.name)}`} ›</a>`;
-  return full.map(s => `<div class="sec iq"><h3 class="purple">Quests that give ${esc(s.name)}</h3><div class="iqh">${pic(s)}<span>${sphLine(s, esc(fxTidy(s.desc)))}</span>${more(s)}</div><ul class="get">${getLines({ get: ways(s) })}</ul></div>`).join("")
+  return full.map(s => `<div class="sec iq"><h3 class="purple">Quests that give ${esc(s.name)}</h3><div class="iqh">${pic(s)}<span>${esc(fxTidy(s.desc))}</span>${more(s)}</div><ul class="get">${getLines({ get: ways(s) })}</ul></div>`).join("")
     + (rest.length ? `<div class="sec"><h3 class="purple">${full.length ? "Other items" : "Items"}</h3><div class="iqs">${rest.map(s => { const n = ways(s).reduce((t, g) => t + (g.total || 1), 0);
       return `<a class="ichip" ${n && s.ok !== 0 ? `href="#/drops" data-iq="${esc(s.name)}"` : `href="#/item/${s.id}"`}>${pic(s)}${esc(s.name)}<small>${s.ok === 0 ? "not in Revived now" : n ? `${fmt(n)} quest${n > 1 ? "s" : ""}` : kinds(s).length ? `not from quests: ${esc(kinds(s).join(", "))}` : "not from quests"}</small></a>`; }).join("")}</div></div>` : "");
 }
@@ -5139,7 +5144,7 @@ document.addEventListener("click", e => { const a = e.target.closest?.("[data-iq
 async function renderDrops() {
   const q = $("dq").value.trim().toLowerCase();
   if (q.length < 2) { DRP = await load("drops"); USRC = await load("usrc"); if (!$("dq").value.trim()) dropChips(); return; }
-  const [Dr, I, S, BQ, RA] = await Promise.all([load("drops"), load("items"), load("usrc"), loadBoss(), loadRaids(), loadSphFx()]), places = new Map(), revived = new Set();
+  const [Dr, I, S, BQ, RA] = await Promise.all([load("drops"), load("items"), load("usrc"), loadBoss(), loadRaids()]), places = new Map(), revived = new Set();
   if ($("dq").value.trim().toLowerCase() !== q) return;  // a newer search is on its way
   // rows: [item name, place (number into Dr.paths), 1 = Revived's own data, best chance % or null]
   for (const [name, at, onMap, chance] of Dr.index) {
@@ -7620,7 +7625,7 @@ let sphRev = store.get("bf.sphrev", false);  // only spheres you can get in Revi
 // the roles that can make a sphere add damage in the battle check (its own numbers, or more units casting every turn)
 const SPH_DMG_ROLES = ["atk", "bbatk", "crit", "critrate", "spark", "elem", "bbf", "bbcut", "od", "twice"];
 async function showSpherePick(slot, n) {
-  const nav = NAV, id = TEAMS[TCUR][slot], u = UMAP[id], [I, D, w] = await Promise.all([load("items"), load("details"), u ? wiki(id) : {}, loadSphFx()]);
+  const nav = NAV, id = TEAMS[TCUR][slot], u = UMAP[id], [I, D, w] = await Promise.all([load("items"), load("details"), u ? wiki(id) : {}]);
   if (nav !== NAV) return;  // left the page while it loaded
   if (!u) return go("#/team");
   setTitle(`Sphere ${n + 1} · ${u.n}`, true); $("share").hidden = true;
@@ -7661,7 +7666,7 @@ async function showSpherePick(slot, n) {
   const row = s => { const b = boostText(statBoosts(s.desc)), no = clash(s);
     return `<div class="item${no ? " clash" : ""}" ${no ? "" : `data-pick="${s.id}"`}><img loading="lazy" src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1">
       <div class="t">${ifavs.has(s.id) ? IFSTAR : ""}${esc(s.name)} <span class="dim small">${s.rarity ? `${s.rarity}${STAR}` : ""} ${esc(s.type || "")}</span>${s.ok === 1 ? `<span class="craft got">in Revived</span>` : ""}</div>${
-      no ? `<div class="clashw">Can't go with ${esc(other.name)}: a unit can't hold two ${esc(s.type)} spheres</div>` : ""}${dmgTag(s)}${b && !sphOf(s) ? `<div class="sb">${esc(b)}</div>` : ""}<div class="s">${sphLine(s, esc(fxTidy(s.desc)))}</div></div></div>`; };
+      no ? `<div class="clashw">Can't go with ${esc(other.name)}: a unit can't hold two ${esc(s.type)} spheres</div>` : ""}${dmgTag(s)}${b ? `<div class="sb">${esc(b)}</div>` : ""}<div class="s">${esc(fxTidy(s.desc))}</div></div></div>`; };
   $("page").innerHTML = `<div id="sphpage"><div class="bar2"><div class="searchrow"><input id="spq" type="search" placeholder="Search spheres…" value="${esc(sphQ)}" autocomplete="off"></div>
       <div class="scroller"><button class="chip on" id="spnone">No sphere</button><button class="chip${sphDmg ? " on" : ""}" id="spdmg">Most damage</button><button class="chip rev${sphRev ? " on" : ""}" id="sprev">Can get in Revived (${Object.values(I).filter(s => unitSph(s) && s.name && s.ok === 1).length})</button>${[...ifavs].some(x => I[x]?.type) ? `<button class="chip${sphFav ? " on" : ""}" id="spfav">${FAVSTAR} Favorites</button>` : ""}</div></div>
     ${!best.length ? "" : esOn ? `<div class="count">${esc(other.name)} (sphere ${2 - n}) already switches on ${esc(u.n)}'s extra skill</div>`
@@ -8727,7 +8732,7 @@ window.BFBack = () => {
   const LISTS = {
     slist: { cls: "wkitems", cols: [["c1", [["Icon"]]], ["ci2", [["Name", s => s.name], ["Rarity", s => -s.rarity || 0]], [["Type", "2.0"]]], ["ci3 wkh", [["Type", s => s.type || "Item"]]], ["", [["Effect"]], [["Obtain", "4.0"]]], ["ci5 wkh", [["Obtain", s => -(s.cr ? 2 : s.ok || 0)]]]],
       row: (s, d) => { const how = g(d, ".craft") ? "Craft" : g(d, ".nog") ? "Not in Revived" : s.get?.[0]?.kind ? esc(s.get[0].kind) : "In Revived", kind = esc(s.type || "Item");
-        return cells(d, [["wki", g(d, "img")], ["mid", g(d, ".t"), el("hr"), html(s.rarity ? `<b>${s.rarity}${STAR}</b>` : "–"), ph(kind)], ["mid wkh", html(kind)], ["", html(sphLine(s, esc(s.desc))), ph(how, "Obtain")], ["mid wkh", html(how)]]); } },
+        return cells(d, [["wki", g(d, "img")], ["mid", g(d, ".t"), el("hr"), html(s.rarity ? `<b>${s.rarity}${STAR}</b>` : "–"), ph(kind)], ["mid wkh", html(kind)], ["", html(esc(fxTidy(s.desc))), ph(how, "Obtain")], ["mid wkh", html(how)]]); } },
     elist: { cls: "wkelg", cols: [["c1", [["Rarity", e => -e.r]]], ["ci2", [["Name", e => e.name]]], ["", [["Effect"]], [["Obtain", "3.0"]]], ["ci6 wkh", [["Obtain", e => elgifGets(e) ? 0 : 1]]]],
       row: (e, d) => { const how = g(d, ".eget") || g(d, ".egno") || html("Not in Revived now", "dim"), too = el("div", "wkm"); too.append(how.cloneNode(true)); return cells(d, [["mid", g(d, ".er")], ["mid", g(d, ".t")], ["", g(d, ".eff"), too], ["wkh", how]]); } },
     blist: { cls: "wkgold", cols: [["c1", [["Icon"]]], ["ci2", [["Name", b => b[1][0]]]], ["ci3", [["Element", b => b[1][1]]]], ["ci3", [["HP", b => -b[1][3]]]], ["ci3 wkh", [["Quests", b => -(BOSS.a[b[0]] || []).length]]], ["wkh", [["Location"]]]],
