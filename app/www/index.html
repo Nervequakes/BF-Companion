@@ -461,7 +461,7 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 .qlist.drops li { padding: 4px 0; } .qlist.drops li + li { border-top: 1px solid rgba(255,255,255,.06); }
 .chance { font-size: 10.5px; padding: 0 7px; border-radius: 999px; line-height: 17px; background: linear-gradient(#7ad67a, #2a8f3a); font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); }
 .rot { font-size: 10px; padding: 0 6px; border-radius: 999px; line-height: 16px; margin-left: 4px; white-space: nowrap; vertical-align: 1px; cursor: help; background: linear-gradient(#7fd3ff, #2a6fb8); color: #fff; font-family: Rodin, Arial, sans-serif; font-weight: normal; text-shadow: var(--ol); }
-.rot.wk { background: linear-gradient(#8fe27a, #2f8a36); }  /* on now: this week's featured event, a Vortex dungeon open today */
+.rot.shut { background: linear-gradient(#ff8f7d, #a8301f); } .rot.wk { background: linear-gradient(#8fe27a, #2f8a36); }  /* on now: this week's featured event, a Vortex dungeon open today */
 .gate .when { font-size: 11px; color: var(--gold); } .gate.shut .when { color: var(--dim); }
 .wkq { cursor: pointer; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 2px; }
 /* on a computer, the explanation shows while the pointer is on the tag */
@@ -1035,7 +1035,7 @@ details > summary { font-weight: 600; font-family: var(--sans); }
 .qlist.drops li + li { border-top: 1px solid rgba(0,20,60,0.08); }
 .chance { background: linear-gradient(#298429, #278335); font-weight: 600; font-family: var(--sans); color: #fff; }
 .rot { background: linear-gradient(#0078b7, #2a6fb8); font-weight: 600; font-family: var(--sans); }
-.rot.wk { background: linear-gradient(#31831d, #2c8233); color: #fff; }
+.rot.wk { background: linear-gradient(#31831d, #2c8233); color: #fff; } .rot.shut { background: linear-gradient(#b32424, #a02020); color: #fff; }
 @media (hover: hover) and (pointer: fine) {
 .rot:hover::after { background: #f8f9fa; color: #202122; }
 }
@@ -1490,7 +1490,7 @@ html.wk .fxm { gap: 2px 7px; margin-top: 1px; }
 html.wk .chance { color: #000; font-weight: 700; }
 html.wk .boss { color: #b32424; font-weight: 700; }
 html.wk .fxd { color: #000; font-weight: 700; }
-html.wk .rot, html.wk .rot.wk { background: none; color: #14866d; font-weight: 700; }
+html.wk .rot, html.wk .rot.wk { background: none; color: #14866d; font-weight: 700; } html.wk .rot.shut { background: none; color: #b32424; font-weight: 700; }
 html.wk .rot:hover::after { border: 1px solid #a2a9b1; border-radius: 0; background: #fff; color: #000; box-shadow: 0 1px 4px rgba(0,0,0,.3); font: 400 12.55px/18px var(--sans); }
 html.wk .ichip { margin: 0 4px 4px 0; cursor: pointer; }
 html.wk .ichip small { color: #54595d; font: inherit; }
@@ -3535,7 +3535,8 @@ const shortNote = short => short.length ? `<div class="note short">Not enough to
 // [[item, clears it dropped in, least, most, clears that count for it], …], clears with every part broken]]; R.by: item -> raid -> its spots; R.boss: item -> [[raid, its row], …]
 let RAIDS = null;
 const loadRaids = async () => { if (RAIDS) return RAIDS; const R = await load("raids"); if (!R?.m) { delete DB.raids; return null; }
-  R.by = {}; R.m.forEach((m, k) => m[12].forEach(([spot, , L]) => L.forEach(([i, p, a, b]) => { const M = R.by[i] ||= new Map(); (M.get(k) || M.set(k, []).get(k)).push([spot, p, a, b]); })));
+  R.shut ||= [];  // Raid Classes whose raids don't work in Revived yet: no way to get anything
+  R.by = {}; R.m.forEach((m, k) => R.shut.includes(m[1]) || m[12].forEach(([spot, , L]) => L.forEach(([i, p, a, b]) => { const M = R.by[i] ||= new Map(); (M.get(k) || M.set(k, []).get(k)).push([spot, p, a, b]); })));
   R.boss = {}; R.m.forEach(m => m[13] && m[13][1].forEach(d => (R.boss[d[0]] ||= []).push([m, d])));
   return RAIDS = R; };
 const raidQty = (a, b) => b > 1 ? ` ×${a === b ? a : `${a}–${b}`}` : "";
@@ -3597,7 +3598,7 @@ function raidsHtml(R, I, q, page) {  // page: the Raids page, which also finds t
   const gift = c => R.rc[c] && words.every(w => `raids rc${c} raid class ${c}`.includes(w)) ? dungeonRow(`For reaching Raid Class ${c}`, "", R.rc[c].map(([t, id, n]) => t === "g" ? `<span class="ichip" style="padding-left:10px;cursor:default">${n} Gem${n > 1 ? "s" : ""}</span>`
     : t === "u" ? `<span class="ichip" onclick="go('#/unit/${id}')">${pic("u", id)}${esc(UMAP[id]?.n || `Unit ${id}`)}${n > 1 ? `<small>×${n}</small>` : ""}</span>` : chip(id, n > 1 ? `<small>×${n}</small>` : "")).join("")) : "";
   return `<div class="sec">${page ? "" : `<h3 class="green">Raids</h3>`}<div class="src">What you can pick up on each raid's map, from the game's raid tables, and what its bosses dropped, counted over real runs ("2 of 7 runs": the raid was beaten 7 times and it dropped in 2 of them). Break every part of a boss: some drops were only seen that way. A raid takes up to 30 minutes and 4 players unless it says otherwise.</div>${!page && all.length > 30 ? classChips() : ""}${
-    G.map(([d, L]) => dungeonBox(d, "", L.map(([, m]) => row(m)).join("") + gift(d.slice(11)))).join("")}${shown < all.length ? `<div class="src dgmore">Showing ${shown} of ${all.length} raids: choose a Raid Class above, or type a raid's name.</div>` : ""}</div>`;
+    G.map(([d, L]) => dungeonBox(d, "", L.map(([, m]) => row(m)).join("") + gift(d.slice(11)), R.shut.includes(+d.slice(11)) ? rotPill(" shut", "Not working in Revived yet", `Raid Class ${R.shut.join(" and ")} raids can't be played in Revived yet, so what they give doesn't count as something you can get. The list is what the game's files hold for them.`) : "")).join("")}${shown < all.length ? `<div class="src dgmore">Showing ${shown} of ${all.length} raids: choose a Raid Class above, or type a raid's name.</div>` : ""}</div>`;
 }
 const classChips = () => `<div class="chipwrap rcs">${[1, 2, 3, 4, 5, 6, 7].map(c => `<button class="chip on" data-rq="RC${c}">Raid Class ${c}</button>`).join("")}</div>`;
 const getLine = g => { const short = g.mats ? craftShort(g) : [];
@@ -3623,11 +3624,14 @@ const NOGET = "No way to get it in Revived right now";
 const nogTag = s => s?.ok === 0 ? `<span class="nog">not in Revived now</span>` : "";
 // a raid material BF Revive is still looking for (only gumi's server knew where it dropped)
 // s.boss: the raid boss that dropped it on the old servers, and the raids with that boss here
-const bossRaids = (s, n = 9) => s.boss[1].slice(0, n).map(([r, c]) => `<a href="#/drops" data-rq="${esc(r)}">${esc(r)}</a> (class ${c})`).join(", ") + (s.boss[1].length > n ? ` and ${s.boss[1].length - n} more` : "");
+const raidLinks = (L, n = 9) => L.slice(0, n).map(([r, c]) => `<a href="#/drops" data-rq="${esc(r)}">${esc(r)}</a> (class ${c})`).join(", ") + (L.length > n ? ` and ${L.length - n} more` : "");
+const bossRaids = s => raidLinks(s.boss[1]);
+// s.later: only raids of a Raid Class that doesn't work in Revived yet give it
+const laterNote = s => `<p class="small" style="margin:0 0 6px"><b>Not possible in Revived yet.</b> Only Raid Class ${[...new Set(s.later.map(x => x[1]))].join(" and ")} raids give it, and those don't work in Revived yet.</p><p class="dim small" style="margin:0">Raids: ${raidLinks(s.later)}.</p>`;
 const huntNote = s => s?.boss ? `<p class="small" style="margin:0 0 6px"><b>Raid boss drop, not confirmed in Revived yet.</b> On the old servers ${esc(s.boss[0])} dropped it. Raids with that boss: ${bossRaids(s)}.</p><p class="dim small" style="margin:0">It hasn't been seen dropping in Revived yet and BF Revive is still collecting proof (bfrevive.net/bounty), so the app doesn't count it as something you can get.</p>`
   : s?.hunt ? ` BF Revive is still looking for where it dropped (bfrevive.net/bounty, ${esc(s.hunt)}).` : "";
 const getHtml = s => revGet(s).length ? `<ul class="get">${getLines(s)}</ul>`
-  : s?.boss ? huntNote(s) : s?.cr === 0 ? `<p class="dim small">${s.type ? "Forge Sphere" : "Synthesis"} makes it, but not in Revived right now: a material it needs has no confirmed way to get (see its crafting plan).</p>`
+  : s?.later ? laterNote(s) : s?.boss ? huntNote(s) : s?.cr === 0 ? `<p class="dim small">${s.type ? "Forge Sphere" : "Synthesis"} makes it, but not in Revived right now: a material it needs has no confirmed way to get (see its crafting plan).</p>`
   : `<p class="dim small">${NOGET}: Revived has no quest drop, clear reward, shop, raid drop, Arena rank reward, achievement, gift, Synthesis or Forge Sphere recipe for it.${huntNote(s)}</p>`;
 const sphereCard = s => `<div class="item" style="margin:0 0 8px;cursor:default;align-items:flex-start"><img src="${iImg(s.id)}" alt="" onerror="this.style.visibility='hidden'"><div style="min-width:0;flex:1">
   <div class="t">${esc(s.name)} <span class="dim small">${s.type ? `${s.type} sphere` : "item"}${s.rarity ? ` · ${s.rarity}${STAR}` : ""}</span>${nogTag(s)}</div>
@@ -4124,7 +4128,7 @@ async function showUnit(id) {
     // a card: tap for where to get it (again to fold it)
     $("belglist").onclick = ev => { const c = ev.target.closest("[data-eg]"); if (!c) return; const w = c.querySelector(".egw"), e = EG[c.dataset.eg];
       if (w.dataset.open) { w.dataset.open = ""; w.className = "egw small dim"; w.innerHTML = "▾ Where to get it"; return; }
-      w.dataset.open = 1; w.className = "egw"; w.innerHTML = elgifGetHtml(e, USRC) || `<div class="small dim">No way to get it in Revived right now.</div>`; };
+      w.dataset.open = 1; w.className = "egw"; w.innerHTML = elgifGetHtml(e, USRC) || elgifNo(e) || `<div class="small dim">No way to get it in Revived right now.</div>`; };
     show("dmg"); };
   // (after the page below is drawn: the switch's buttons are in it)
   setTimeout(() => {
@@ -4391,8 +4395,10 @@ let eType = store.get("bf.etype", "All");  // "All", "Get" (only the Elgifs Revi
 let ELGX = {};
 const loadElgx = async () => { const x = await load("elgifx"); ELGX = x?.e || {}; return ELGX; };
 const FRONTIERS = ["Frontier Hunter", "Frontier Gate", "Frontier Rift", "Frontier Spire"];
-const xWays = e => (ELGX[e.id]?.w || []).filter(([k]) => !(k === "Frontier" && e.p?.length) && !(k === "Quest" && e.g?.length) && !(k === "Achievement" && e.a?.length))
+const xWays = e => (ELGX[e.id]?.w || []).filter(([k, t]) => !(k === "Frontier" && e.p?.length) && !(k === "Quest" && e.g?.length) && !(k === "Achievement" && e.a?.length) && !(e.ax && /^Achievement/.test(t)))
   .map(([k, t]) => [k === "Frontier" ? FRONTIERS.find(f => t.includes(f)) || "Frontier Gate" : k === "Quest" ? "Clear reward" : k, t]);
+// e.ax: an achievement that can't be done right now (it asks for spheres nobody can make yet)
+const elgifNo = e => e.ax ? `<div class="small dim egno">Not possible in Revived yet: the achievement "${esc(e.ax[0][0])}" asks for spheres that can't be made yet.</div>` : "";
 const elgifGets = e => !!(e.g?.length || e.p?.length || e.a?.length || xWays(e).length);
 // a way's text without the name its tag already shows ("Event Bazaar: House of Valen" → "House of Valen", "Rare Summon Promotions: …")
 const xText = (k, t) => { for (const h of [k, "Rare Summon Promotions", "Event Bazaar"]) if (t.startsWith(h + ": ")) return t.slice(h.length + 2); return t; };  // a quest's first clear, a Frontier mode or Grand Quest reward, an achievement, or a way in elgifx.json
@@ -4450,7 +4456,7 @@ async function renderElgifs() {
   $("ecount").querySelectorAll("[data-unit]").forEach(b => b.onclick = () => go(`#/unit/${b.dataset.unit}`));
   paged($("elist"), list, e => { const d = document.createElement("div"); d.className = "item"; d.style.cursor = "default";
     d.innerHTML = `<div class="er">${elgifRarity(e.r)}</div><div style="min-width:0;flex:1"><div class="t">${esc(e.name)}${elgifGets(e) ? `<span class="craft got">in Revived</span>` : ""}</div><div class="eff">${hl(e.desc)}</div>${
-      elgifGetHtml(e, S)}</div>`;
+      elgifGetHtml(e, S) || elgifNo(e)}</div>`;
     return d; }, "");
 }
 // ---------------- Bosses tab: every boss you can fight in Revived, its quests, stats and AI in the game's order (bosses.json, bosses_extra.py) ----------------
@@ -4763,8 +4769,8 @@ function questOrder(B) {
 }
 // a Vortex dungeon's own banner by its name, else the picture the boss data names, else its event's
 const banQuest = (d, id) => { if (!d.startsWith("Vortex › ")) return banOf(d) || id || ""; const P = d.split(" › ").slice(1); return banNamed(P.join(" › ")) || id || banNamed(P[0]); };
-const dungeonBox = (d, ban, rows) => { const P = d.split(" › "), n = P.pop();
-  return `<div class="dg"><div class="dgh">${ban ? `<img class="qban" src="/thumbs/b/${ban}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div>${P.length ? `<small>${esc(P.join(" › "))}</small>` : ""}<b>${esc(n)}</b>${rotTag(d)}</div></div>${rows}</div>`; };
+const dungeonBox = (d, ban, rows, tag = "") => { const P = d.split(" › "), n = P.pop();
+  return `<div class="dg"><div class="dgh">${ban ? `<img class="qban" src="/thumbs/b/${ban}.webp" alt="" loading="lazy" onerror="this.remove()">` : ""}<div>${P.length ? `<small>${esc(P.join(" › "))}</small>` : ""}<b>${esc(n)}</b>${rotTag(d)}${tag}</div></div>${rows}</div>`; };
 const moreNote = (G, all, what) => { const n = G.reduce((k, g) => k + g[1].length, 0); return n < all ? `<div class="src dgmore">Showing ${n} of ${fmt(all)} ${what}: type more of the name to narrow it down.</div>` : ""; };
 const dungeonRow = (name, facts, chips) => `<div class="place${facts ? "" : " dglist"}"><div class="dgq"><b>${esc(name)}</b>${facts}</div><div class="dgc">${chips}</div></div>`;
 // the Quests page is about places, Spheres and items about the things: an item typed here shows the quests that give it
@@ -7720,7 +7726,7 @@ async function showBuild(id) {
     if (!USRC) USRC = await load("usrc");
     modal(`<div class="t" style="font-size:16px;margin-bottom:2px">${esc(e.name)}</div><div class="er" style="display:inline-block">${elgifRarity(e.r)}</div>
       <div class="eff" style="margin:8px 0">${hl(e.desc || "")}</div><div class="bnh">Where to get it</div>
-      ${elgifGetHtml(e, USRC) || `<div class="small dim">No way to get it in Revived right now.</div>`}
+      ${elgifGetHtml(e, USRC) || elgifNo(e) || `<div class="small dim">No way to get it in Revived right now.</div>`}
       <div class="btnrow" style="justify-content:center;margin-top:10px"><button class="gbtn dark" id="mtoelg">All Elgifs</button><button class="gbtn mclose">Close</button></div>`);
     $("mtoelg").onclick = () => { $("modal").hidden = true; go("#/elgifs"); }; });
   $("bcopy").onclick = async () => { if (window.BFApp) { window.BFApp.copyText(burl); toast("Link copied: paste it anywhere"); return; } try { await navigator.clipboard.writeText(burl); toast("Link copied: paste it anywhere"); } catch { prompt("Copy this link:", burl); } };
@@ -8353,7 +8359,7 @@ window.BFBack = () => {
       row: (s, d) => { const how = g(d, ".craft") ? "Craft" : g(d, ".nog") ? "Not in Revived" : s.get?.[0]?.kind ? esc(s.get[0].kind) : "In Revived", kind = esc(s.type || "Item");
         return cells(d, [["wki", g(d, "img")], ["mid", g(d, ".t"), el("hr"), html(s.rarity ? `<b>${s.rarity}${STAR}</b>` : "–"), ph(kind)], ["mid wkh", html(kind)], ["", html(esc(s.desc)), ph(how, "Obtain")], ["mid wkh", html(how)]]); } },
     elist: { cls: "wkelg", cols: [["c1", [["Rarity", e => -e.r]]], ["ci2", [["Name", e => e.name]]], ["", [["Effect"]], [["Obtain", "3.0"]]], ["ci6 wkh", [["Obtain", e => elgifGets(e) ? 0 : 1]]]],
-      row: (e, d) => { const how = g(d, ".eget") || html("Not in Revived now", "dim"), too = el("div", "wkm"); too.append(how.cloneNode(true)); return cells(d, [["mid", g(d, ".er")], ["mid", g(d, ".t")], ["", g(d, ".eff"), too], ["wkh", how]]); } },
+      row: (e, d) => { const how = g(d, ".eget") || g(d, ".egno") || html("Not in Revived now", "dim"), too = el("div", "wkm"); too.append(how.cloneNode(true)); return cells(d, [["mid", g(d, ".er")], ["mid", g(d, ".t")], ["", g(d, ".eff"), too], ["wkh", how]]); } },
     blist: { cls: "wkgold", cols: [["c1", [["Icon"]]], ["ci2", [["Name", b => b[1][0]]]], ["ci3", [["Element", b => b[1][1]]]], ["ci3", [["HP", b => -b[1][3]]]], ["ci3 wkh", [["Quests", b => -(BOSS.a[b[0]] || []).length]]], ["wkh", [["Location"]]]],
       row: ([i, b], d) => cells(d, [["wki", g(d, "img")], ["mid", html(esc(b[0]), "t"), ph(g(d, ".s").innerHTML)], ["mid", html(b[1] ? `<img class="orb" src="/static/orb_${b[1]}.png" alt="${b[1]}" title="${b[1]}">` : "–")], ["mid", html(fmt(b[3]))], ["mid wkh", html(String((BOSS.a[i] || []).length))], ["wkh", g(d, ".s")]]) },
     salist: { cls: "", cols: [["ci2", [["Name", a => a.n]]], ["c1", [["Rarity", a => -a.r]]], ["ci3", [["Max Lv", a => -a.max]]], ["c1", [["UBB", a => a.sk.Fire?.[2] ? 0 : 1]]], ["", [["Obtain"]]]],
