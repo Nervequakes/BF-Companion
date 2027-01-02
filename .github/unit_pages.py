@@ -131,7 +131,8 @@ def missing(i):
                 continue
             why = ("only from Grand Quest X, which isn't live in Revived yet" if s.get("gqx")
                    else f"only from Raid Class {' and '.join(str(c) for c in sorted({c for _, c in s['later']}))} raids, which don't work in Revived yet" if s.get("later")
-                   else "a raid boss drop that isn't confirmed in Revived yet" if s.get("boss") else "no known way to get it in Revived right now")
+                   else "a raid boss drop that isn't confirmed in Revived yet" if s.get("boss")
+                   else f"only from {esc(s['off'][0].split(' › ')[0])}, which isn't open in Revived" if s.get("off") else "no known way to get it in Revived right now")
             if m not in out.setdefault(why, []):
                 out[why].append(m)
     if i in R:
@@ -187,6 +188,12 @@ def unit_ways(i):
     return out
 
 
+def off_note(paths):
+    """Only quests nobody can enter in Revived give it (notlive.py)."""
+    many = len(paths) > 1
+    return f"<p>Not in Revived now: only {'these quests give' if many else 'this quest gives'} it, and Revived doesn't have {'them' if many else 'it'} open.</p>" + bullets([esc(p) for p in paths])
+
+
 def unit_get(i):
     ways = unit_ways(i)
     if ways:
@@ -199,6 +206,8 @@ def unit_get(i):
             return f"<p>Get {ulink(f)} and evolve it: this form isn't given directly in Revived right now.</p>"
         seen.add(f)
         f = EVO[f].get("from")
+    if (S["u"].get(i) or {}).get("x"):
+        return off_note(S["u"][i]["x"])
     return "<p>No way to get it in Revived right now.</p>"
 
 
@@ -257,6 +266,8 @@ def item_page(i, x):
         get = "<p>A raid boss drop that isn't confirmed in Revived yet.</p>"
     elif x.get("cr") == 0 and i in R:
         get = "<p>It can be crafted, but not in Revived yet. What's missing:</p>" + bullets([f"{both([ilink(m) for m in L])}: {w}" for w, L in missing(i).items()])
+    elif x.get("off"):
+        get = off_note(x["off"])
     else:
         get = "<p>No way to get it in Revived right now.</p>"
     rows = [("Type", esc(kind)), ("Rarity", f"{x['rarity']}★" if x.get("rarity") else ""), ("In Revived", "Yes, you can get it" if x.get("ok") else "Not right now")]
