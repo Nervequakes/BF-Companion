@@ -2034,6 +2034,7 @@ html.wk .searchrow #usort { order: 2; }
 html.wk .filable .searchrow { flex-wrap: nowrap; }
 html.wk #v-units.filon .searchrow { flex-wrap: wrap; }
 html.wk .view.filable .searchrow > .qwrap, html.wk #v-units.filable .searchrow > .qwrap { flex: 1 1 0; min-width: 0; max-width: none; }
+html.wk .bar2.filable .searchrow > .qwrap, html.wk .bar2.filable .searchrow > input { flex: 1 1 0; min-width: 0; max-width: none; }
 html.wk .searchrow .phfil { order: 2; flex: none; display: inline-flex; align-items: center; gap: 5px; width: auto; height: 36px; margin-left: -1px; padding: 0 10px; border-radius: 0; color: #222; font: 700 12.55px/18px var(--sans); cursor: pointer; }
 html.wk .phfil.on { background: #d3d3d3; }
 html.wk .phfil b { display: inline; }
@@ -2045,6 +2046,10 @@ html.wk .wksk th { padding-left: 2px; padding-right: 2px; font-size: 11.5px; }
 html.wk .wkbtns .gbtn { padding: 5px 8px; }
 html.wk .tier .tl { place-items: start center; padding-top: 34px; }
 html.wk .mbox { margin: 10px; }
+}
+@media (max-width: 560px) {
+html.wk #tel .chip:not(.on) .eln { display: none; }
+html.wk #tel .chip { min-width: 46px; justify-content: center; }
 }
 @media (max-width: 400px) {
 html.wk #v-units .searchrow select { max-width: 116px; }
@@ -2227,7 +2232,7 @@ const unitSph = s => !!s.type && s.type !== "LS Sphere";
 const ESTAR = `<img class="sti" src="/static/star_elgif.png" alt="★">`, starFor = u => u.id === "50792" ? ESTAR : STAR;
 const OMNI = `<img class="sti omi" src="/static/omni.png" alt="">`;  // the game's Omni rarity mark
 const SEX = { M: ["m", "Male"], F: ["f", "Female"] };
-const uImg = id => `/thumbs/u/${id}.webp`, iImg = id => `/thumbs/i/${id}.webp`, aImg = id => `/thumbs/a/${id}.webp`;
+const uImg = id => `/thumbs/u/${id}.webp`, bImg = b => b[4] ? uImg(b[4]) : b[6] ? `/static/boss/${b[6]}.webp` : "", iImg = id => `/thumbs/i/${id}.webp`, aImg = id => `/thumbs/a/${id}.webp`;
 // the website has sharper artwork (720 px, the APK's is 300) and Vortex banners (640 px, the APK's 480) in thumbs/ahd and
 // thumbs/bhd (site/site_art.py); the app and the PC guide only the APK's. A unit without one keeps the APK's picture.
 const HD = /(^|\.)bfcompanion\.app$/.test(location.hostname);
@@ -2235,7 +2240,17 @@ const artImg = async id => (HD && await loadImg(`/thumbs/ahd/${id}.webp`)) || lo
 const sImg = id => `/thumbs/s/${id}.webp`;  // the game's animated battle sprite (idle loop)
 // "no-cache": ask for the newest copy every time (the PC guide's server lets a browser keep files for an hour, so an
 // update could show old data); unchanged files come back as a quick "not modified"
-const DB = {}, load = n => DB[n] ??= fetch(`/data/${n}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const DB = {}, load = n => DB[n] ??= fetch(`/data/${n}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => n === "usrc" ? gateTwins(j) : j);
+// summon gates with the same name (three "Tales of Link" at once, 2 Jan 2027) get the units only they have added: "Tales of Link (Arche, Cress, Stahn)"
+async function gateTwins(S) {
+  const by = {}; Object.entries(S.g || {}).forEach(([g, v]) => (by[v[0]] ||= []).push(g));
+  for (const gs of Object.values(by)) { if (gs.length < 2) continue;
+    const U = await load("units"), has = gs.map(g => Object.entries(S.u || {}).filter(([id]) => U[id]).flatMap(([id, x]) => (x.g || []).filter(y => y[0] == g).map(y => [U[id][0], y[1], x.g.length, U[id][1]])));
+    gs.forEach((g, i) => { const other = new Set(has.flatMap((l, k) => k === i ? [] : l.map(x => x[0])));
+      const own = [...new Set(has[i].filter(x => x[2] < 4 && !other.has(x[0])).sort((a, b) => b[1] - a[1] || b[3] - a[3] || a[0].localeCompare(b[0])).map(x => x[0]))].slice(0, 3).sort();
+      S.g[g][0] += ` (${own.join(", ") || `${has[i].length} units`})`; }); }
+  return S;
+}
 const wiki = id => load(`w/${id}`);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 // the text size chosen in About (viewportFor, in <head>); again after turning the phone, which changes its width
@@ -2761,10 +2776,12 @@ async function showTiers() {
     b.onclick = () => { pick(k); $(id).querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c === b)); draw(); };
     $(id).append(b);
   });
-  row("tel", ELS.map(e => [e, `${orb(e)}${e}`]), () => tierEl, e => { tierEl = e; store.set("bf.tierel", e); });
+  row("tel", ELS.map(e => [e, `${orb(e)}<span class="eln">${e}</span>`]), () => tierEl, e => { tierEl = e; store.set("bf.tierel", e); });
   row("trole", [["all", "All roles"], ...TIER_ROLES.map(([r, l]) => [r, esc(l)])], () => tierRole, r => { tierRole = r; store.set("bf.tierrole", r); });
   row("tget", [["all", "All units"], ["rv", "Can get in Revived"], ["box", "My box"]], () => tierGet, g => { tierGet = g; store.set("bf.tierget", g); });
   $("tq").oninput = e => { clearTimeout(showTiers.t); showTiers.t = setTimeout(() => { tierQ = e.target.value; draw(); }, 200); };
+  $("tel").querySelectorAll(".chip").forEach(c => { c.title = c.dataset.k; c.setAttribute("aria-label", c.dataset.k); });
+  if (window.wkOn) foldFilters($("page").querySelector(".bar2"), [$("trole"), $("tget")], { one: true });  // (in the game look each row is one line that scrolls)
   scrollHints();
   window.scrollTo(0, 0);
   await draw();
@@ -3123,7 +3140,7 @@ $("ufbtn").onclick = $("usum").onclick = () => { uState.showFilters = !uState.sh
 // own [words, how many filters]; else the lit buttons, with a Clear. A PC shows every row, as before (the CSS)
 const PHONE = matchMedia("(max-width: 849px)");
 function foldFilters(view, rows, { one = false, what = null } = {}) {
-  const v = $(view), row = v.querySelector(".searchrow"), b = document.createElement("button"), sum = document.createElement("div");
+  const v = view.nodeType ? view : $(view), row = v.querySelector(".searchrow"), b = document.createElement("button"), sum = document.createElement("div");
   b.className = "iconbtn fbtn phfil"; b.title = "Filters"; b.innerHTML = `${$("ufbtn").querySelector("svg").outerHTML}<b>Filters</b><span></span>`;
   if (PHONE.matches) { const i = row.querySelector("input"); i.placeholder = i.placeholder.replace(/^Search [^:]+: (.)/, (_, c) => c.toUpperCase()); }  // "Name, effect or where…": the button takes some of its room
   sum.className = "filsum"; v.classList.add("filable"); rows.forEach(r => r.classList.add("fchips")); row.append(b); row.after(sum);
@@ -4679,7 +4696,7 @@ const loadBoss = async () => { if (BOSS) return BOSS; const B = await load("boss
     ...Object.values(B.p[i] || {}).flat().map(r => B.s[r[4]]?.[0] || "")].join(" ").toLowerCase();
   return B; };
 const hpShort = n => n >= 1e9 ? `${+(n / 1e9).toFixed(1)}B` : n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1e4 ? `${Math.round(n / 1e3)}K` : fmt(n);
-const bossIcon = (i, b) => b[4] ? `<img src="${uImg(b[4])}" alt="" onerror="this.style.visibility='hidden'">` : `<img src="/static/nav_boss.png" alt="" style="opacity:.35">`;
+const bossIcon = (i, b) => bImg(b) ? `<img src="${bImg(b)}" alt="" onerror="this.style.visibility='hidden'">` : `<img src="/static/nav_boss.png" alt="" style="opacity:.35">`;
 async function renderBosses() {
   const B = await loadBoss();
   if (!B) { $("bcount").textContent = "The boss list isn't in this version of the app."; return; }
@@ -5033,7 +5050,7 @@ const questFirst = (Q, I) => (Q[7] || []).map(([t, nm, amt, tid]) => { const to 
 function questBosses(B, id) {  // its bosses, the biggest first, each to its page
   if (!B.qboss) { B.qboss = {}; for (const [b, A] of Object.entries(B.a)) for (const x of A) (B.qboss[x[0]] ||= new Set()).add(b); }
   return [...(B.qboss[id] || [])].filter(b => B.b[b]).sort((a, b) => B.b[b][3] - B.b[a][3]).slice(0, 8)
-    .map(b => `<a class="dgb" href="#/boss/${b}">${questFace(B.b[b][4] ? uImg(B.b[b][4]) : "", `<span>${esc(B.b[b][0])}<em>${hpShort(B.b[b][3])} HP</em></span>`)}</a>`).join("");
+    .map(b => `<a class="dgb" href="#/boss/${b}">${questFace(bImg(B.b[b]), `<span>${esc(B.b[b][0])}<em>${hpShort(B.b[b][3])} HP</em></span>`)}</a>`).join("");
 }
 function questsHtml(B, I, q) {
   if (!B?.q) return "";
@@ -8486,7 +8503,7 @@ window.BFBack = () => {
     goto = pagesIdx(IT, R || {}, B || {}, E, S);
     return idx = [...UNITS.filter(u => !u.f).map(u => [plain(u.n), u.n, `#/unit/${u.id}`, uImg(u.id), u.r === 8 ? "Omni unit" : `${u.r}★ unit`, u.r, `${u.e || ""} unit units ${u.r === 8 ? "omni" : u.r}`.toLowerCase().split(" ")]),
       ...Object.values(IT).filter(i => i.name).map(i => [plain(i.name), i.name, `#/item/${i.id}`, iImg(i.id), i.type ? "Sphere" : "Item", 0, i.type ? ["sphere"] : ["item"]]),
-      ...Object.entries(B?.b || {}).map(([id, b]) => [plain(b[0]), b[0], `#/boss/${id}`, uImg(b[4] || id), "Boss", 0, ["boss", (b[1] || "").toLowerCase()]]),
+      ...Object.entries(B?.b || {}).map(([id, b]) => [plain(b[0]), b[0], `#/boss/${id}`, bImg(b) || "/static/nav_boss.png", "Boss", 0, ["boss", (b[1] || "").toLowerCase()]]),
       ...(RAIDS?.m || []).map(m => [plain(m[0]), m[0], "#/raids", "/static/nav_quest.png", `Raid, class ${m[1]}`, 0, ["raid", "raids", `rc${m[1]}`], m[0]]),
       ...Object.entries(S?.g || {}).map(([g, v]) => [gateName(v[0]), g, gateFaces(S, g, 1)[0]]).filter(x => x[2]).map(([n, g, u]) => [plain(n), n, `#/gate/${g}`, uImg(u.id), "Summon gate", 0, ["gate", "summon"]])];
   };
