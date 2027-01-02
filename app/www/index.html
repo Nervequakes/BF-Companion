@@ -272,8 +272,6 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .bdrop { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 7px 2px 3px; border-radius: 7px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.12); cursor: pointer; }
 .bdrop em.hp { background: rgba(255,255,255,.14); }
 .bdrop img { width: 20px; height: 20px; object-fit: contain; } .bdrop em { font-style: normal; font-size: 10px; padding: 0 5px; border-radius: 999px; background: linear-gradient(#7ad67a, #2a8f3a); text-shadow: var(--ol); }
-.bqc { padding: 8px; margin: 6px 0 0; border-radius: 9px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); } .bqc > .qban { display: block; height: 34px; margin-bottom: 5px; }
-.bqt { font-size: 12.5px; } .bqt .dim { font-size: 11px; } .bqm { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; } .bqm span { font-size: 10.5px; padding: 0 6px; border-radius: 5px; background: rgba(255,255,255,.08); color: var(--dim); }
 .bmore > summary, .bhow > summary { cursor: pointer; font-size: 12px; color: var(--gold); margin: 8px 0 2px; }
 .bmoves { margin: 12px 0 0; padding-top: 8px; border-top: 2px solid rgba(255,215,106,.35); }
 .bmh { display: flex; align-items: center; gap: 8px; } .bmh > b { font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); font-size: 15px; }
@@ -502,7 +500,9 @@ details > summary::before { content: "▸ "; } details[open] > summary::before {
 @container (min-width: 560px) { .dg > .place { grid-template-columns: 250px minmax(0, 1fr); } .dg > .place.dglist { grid-template-columns: minmax(130px, 27%) minmax(0, 1fr); } .dgm, .dgf { flex: 0 0 100%; } .dg > .place.dglist b { padding-top: 3px; } }
 .dg > .place:has(.rspots) { align-items: start; } .rics { display: flex; flex-wrap: wrap; gap: 3px; flex: 0 0 100%; } .rics a, .rics img { display: block; width: 26px; height: 26px; } .rics img, .rspots td img { object-fit: contain; }
 .rspots { flex: 0 0 100%; min-width: 0; margin: 0; } .rspots .tbl { width: 100%; margin: 4px 0 2px; font-size: 12px; } .rspots .tbl th, .rspots .tbl td { text-align: left !important; vertical-align: top; font-weight: normal; } .rspots .tbl tr > :nth-child(2) { text-align: center !important; } .rspots td:last-child { padding: 3px 6px; }
-.rspots td a { display: inline-flex; align-items: center; gap: 4px; margin: 1px 12px 1px 0; color: inherit; text-decoration: none; } .rspots td a b { font-weight: normal; color: #9ff09f; margin: 0; } .rspots td img { width: 20px; height: 20px; }
+.rdl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(165px, 100%), 1fr)); gap: 0 26px; } .rdl.rdb { grid-template-columns: repeat(auto-fill, minmax(min(225px, 100%), 1fr)); }
+.rdl a { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 0 7px; min-height: 26px; color: inherit; text-decoration: none; } .rdb a { min-height: 29px; border-top: 1px solid rgba(150,150,150,.28); margin-top: -1px; } .rdb { overflow: hidden; }
+.rdl span { min-width: 0; } .rdl small { font-size: inherit; opacity: .8; white-space: nowrap; } .rdl b { font-weight: normal; color: #9ff09f; margin: 0; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; } .rspots .tbl:not(:has(.rdb)) td:last-child { width: 72%; } .rspots td img { width: 20px; height: 20px; }
 .iqh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 8px; font-size: 13px; } .iqh img { width: 36px; height: 36px; object-fit: contain; } .iqh a { white-space: nowrap; } .iqs { display: flex; flex-wrap: wrap; gap: 4px; } .iqs .ichip { text-decoration: none; margin: 0; } .rcs { margin: 6px 0; } .rics .hit { outline: 2px solid var(--gold); border-radius: 4px; } .rspots td .hit { outline: 1px solid var(--gold); outline-offset: 1px; border-radius: 3px; }
 .place { padding: 10px 0; border-top: 1px dashed var(--gold3); } .place b { display: block; margin-bottom: 6px; font-family: Rodin, Arial, sans-serif; text-shadow: var(--ol); font-size: 13px; }
 .ichip { display: inline-flex; align-items: center; gap: 5px; margin: 0 6px 6px 0; padding: 3px 10px 3px 4px; border-radius: 999px; border: 2px solid var(--gold2); background: linear-gradient(#0a1020, #121a36); font-size: 12.5px; text-shadow: var(--ol); }
@@ -688,14 +688,9 @@ h1, h2, h3, .t, .gname { text-wrap: balance; } p, li, .small, .hint, .eff, .lore
 /* Summoner Arc tab */
 .sact { margin: 0 10px 10px; } .sact p { margin: 0 0 6px; }
 .saland { font-family: Rodin, Arial, sans-serif; font-size: 15px; margin: 14px 10px 4px; text-shadow: var(--ol); color: var(--orange); }
-.sabb { padding: 8px; margin: 6px 0 0; border-radius: 9px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); }
-.sabb .tag { margin-right: 6px; } .sabb .bc { float: right; font-size: 11px; color: var(--orange); text-shadow: var(--ol); }
-.sabb .safx { font-size: 12.5px; margin-top: 5px; line-height: 1.4; }
-.salv { display: grid; grid-template-columns: 44px 1fr; gap: 0 8px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.07); font-size: 12.5px; }
-.salv > b { font-family: Rodin, Arial, sans-serif; color: var(--orange); text-shadow: var(--ol); font-weight: normal; }
-.salv .safx { color: #cfd6e6; font-size: 11.5px; margin-top: 2px; } .salv .safx i { color: #fff; font-style: normal; }
-.saab { padding: 8px; margin: 6px 0 0; border-radius: 9px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); }
-.saab summary { cursor: pointer; } .saab .tbl td:last-child { text-align: left; white-space: normal; }
+.sabox { margin: 0 10px; } .sach { display: flex; flex: 1; flex-wrap: wrap; gap: 4px; min-width: 0; } .sabox .brow { align-items: flex-start; } .sabox .brow > b { padding-top: 4px; } .saful td:last-child, .saful th:last-child { text-align: left; white-space: normal; } .salvt th:not(:first-child), .salvt td:not(:first-child) { text-align: center; }
+.saab { padding: 7px 9px; margin: 6px 0 0; border-radius: 9px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); }
+.saab > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; color: inherit; font: inherit; font-size: 12.5px; } .saab > summary::before { flex: none; margin: 0; } .saab .sfi { flex: 0 0 46px; justify-content: center; } .sabn { flex: 1; min-width: 0; } .sabn b, .sabn span { display: block; } .sabn b { color: #fff; font-size: 13px; } .saab small { flex: none; color: var(--dim); font-size: 11px; line-height: 1.35; text-align: right; } .saab .tbl { margin-top: 8px; }
 .sa-get { font-size: 12px; } .sa-get .no { color: #ff9a8a; }
 .saw { font-size: 11px; color: #ff9a8a; text-shadow: var(--ol); }
 .bhero { border-top: 3px solid var(--bel, var(--gold2)); } .bhtitle { font-family: Rodin, Arial, sans-serif; font-size: 19px; text-shadow: var(--ol); line-height: 1.25; }
@@ -967,8 +962,6 @@ input, select { background: linear-gradient(#f8f9fa, #f8f9fa); box-shadow: none;
 .bdrop { background: rgba(40,80,140,0.05); border: 1px solid rgba(0,20,60,0.08); }
 .bdrop em.hp { background: rgba(40,80,140,0.084); }
 .bdrop em { background: linear-gradient(#298429, #278335); color: #fff; }
-.bqc { background: rgba(40,80,140,0.028); border: 1px solid rgba(0,20,60,0.08); }
-.bqm span { background: rgba(40,80,140,0.048); }
 .bmh > b { font-weight: 600; font-family: var(--sans); }
 .bacts { background: rgba(40,80,140,0.055); }
 .bgh { font: 600 12.5px var(--sans); }
@@ -1124,12 +1117,7 @@ details > summary { font-weight: 600; font-family: var(--sans); }
 .bic em.fr { background: linear-gradient(#007bb2, #1978bc); color: #fff; }
 .bnote { color: #54595d; }
 .saland { font-weight: 600; font-family: var(--sans); }
-.sabb { background: rgba(40,80,140,0.028); border: 1px solid rgba(0,20,60,0.08); }
-.salv { border-top: 1px solid rgba(0,20,60,0.08); }
-.salv > b { font-weight: 600; font-family: var(--sans); }
-.salv .safx { color: #202122; }
-.salv .safx i { color: #202122; }
-.saab { background: rgba(40,80,140,0.028); border: 1px solid rgba(0,20,60,0.08); }
+.saab { background: rgba(40,80,140,0.028); border: 1px solid rgba(0,20,60,0.08); } .sabn b { color: inherit; }
 .sa-get .no { color: #ae2913; }
 .saw { color: #ae2913; }
 .bhtitle { font-weight: 600; font-family: var(--sans); }
@@ -1226,7 +1214,7 @@ html.wk .lu:hover, html.wk .item:hover, html.wk .gate:hover { filter: none; }
 }
 html.wk .lu:active, html.wk .item:active, html.wk .gate:active, html.wk .ni:active, html.wk .tpick:active, html.wk .gbtn:active:not(:disabled), html.wk .chip:active, html.wk .bcard:active, html.wk .bfbanner:active { filter: none; transform: none; }
 html.wk .top { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) repeat(4, auto); align-items: center; gap: 0 4px; padding: 0 6px 5px; border: 0; background: #fff; box-shadow: none; z-index: 30; }
-html.wk .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #b32424; }
+html.wk .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; --pic-bar: linear-gradient(#8a5a12, #ffe08a 30%, #e3ab2f 60%, #7a4e0e); background: var(--pic-bar); }
 html.wk .top { position: relative; }
 html.wk .wkbrand { padding: 0 6px; font: 400 20.4px/1 var(--serif); font-variant: small-caps; color: #000; white-space: nowrap; }
 html.wk .wkbrand:hover { text-decoration: none; }
@@ -1730,17 +1718,11 @@ html.wk .bwarn .gbtn { width: auto; margin: 0; }
 html.wk .bwarn span, html.wk .bwarn > div:not(.small) { margin: 0; padding: 1px 5px; border: 1px solid #808080; border-radius: 0; background: #ffc9c9; color: #000; font: 400 12px/17px var(--sans); text-shadow: none; }
 html.wk .dg { margin: 0 0 12px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .dgh { padding: 7px 9px; border-bottom: 1px solid #a2a9b1; background: #e7e7e7; color: #000; } html.wk .dgh small { color: #54595d; font-size: 12px; } html.wk .dgh b { color: #000; font-size: 14.5px; font-weight: 700; }
 html.wk .dg > .place { padding: 8px 9px; border-top: 1px solid #c8ccd1; } html.wk .dgh + .place { border-top: 0 !important; } html.wk .dgq b { color: #000; font-size: 13.3px; } html.wk .dgm, html.wk .dgf { color: #54595d; font-size: 12.55px; line-height: 18px; } html.wk .dgf em { color: #54595d; } html.wk .dgf > span { color: #000; } html.wk .dgf a { color: #36c; }
-html.wk .rspots td a { color: #36c; } html.wk .rspots td a b { color: #54595d; } html.wk .rspots td a:hover span { text-decoration: underline; }
+html.wk .rspots .tbl { width: 100%; } html.wk .rdl a { color: #36c; } html.wk .rdl b { color: #54595d; } html.wk .rdl small { color: #54595d; opacity: 1; } html.wk .rdl a:hover span { text-decoration: underline; } html.wk .rspots tr:has(.rdb) > td { background: #fff; font-weight: 400; }
 html.wk .dgb { padding: 2px 8px 2px 2px; border: 1px solid #a2a9b1; border-radius: 0; background: #f8f9fa; color: #36c; font-size: 12.55px; } html.wk .dgb:hover span { text-decoration: underline; } html.wk .dgb em { color: #54595d; font-size: 12px; }
 html.wk .qt { margin: 4px 0 6px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .qd + .qd { border-top: 1px solid #aaa; } html.wk .qdh { padding: 5px 8px; background: #f0f1f3; } html.wk .qdh small { color: #54595d; font-size: 11.5px; } html.wk .qdh b { color: #000; font-size: 13px; font-weight: 700; }
 html.wk .get:has(.qt) { width: 100%; } html.wk .dgv { color: #54595d; font-size: 12px; } html.wk .bqs .dgh small { font-size: 13px; }
 html.wk .qdr > li { padding: 3px 8px; } html.wk .qdr > li + li { border-top: 1px dashed #c8ccd1; } html.wk .qdr .qn { color: #000; } html.wk .dgs { color: #000; font-size: 12.92px; } html.wk .dgs em { color: #54595d; }
-html.wk .bqc { margin: 0 0 8px; padding: 9px 11px; border: 1px solid #000; border-radius: 0; background: #fff; font-size: 12.92px; }
-html.wk .bqt { font-size: 13.6px; }
-html.wk .bqt b { color: #000; }
-html.wk .bqt b.ulink { color: #36c; }
-html.wk .bqm { gap: 2px 12px; }
-html.wk .bqm span { padding: 0; border-radius: 0; background: none; color: #54595d; font-size: 12.55px; }
 html.wk .brow > b { color: #000; font: 700 12.55px/18px var(--sans); text-shadow: none; }
 html.wk .bst { gap: 0; }
 html.wk .bst > div, html.wk .bst.big > div { padding: 0 0 3px; border: 1px solid #aaa; border-radius: 0; margin: 0 0 0 -1px; background: #fff; text-align: center; font: 400 12.55px/18px var(--sans); color: #000; text-shadow: none; }
@@ -1813,16 +1795,10 @@ html.wk .qty b { font: 700 16px var(--sans); text-shadow: none; }
 html.wk .qty .gbtn { width: 34px; }
 html.wk .wkinfo .sa-get { margin: 0 !important; font: inherit; }
 html.wk .grates { padding: 8px 12px; border: 1px solid #c8ccd1; border-radius: 0; background: #f8f9fa; }
-html.wk .sabb { border: 1px solid #aaa; border-radius: 0; background: #fff; }
-html.wk .sabb .bc { color: #54595d; text-shadow: none; }
-html.wk .salv { grid-template-columns: 62px 1fr; gap: 0; padding: 0; border: 1px solid #aaa; border-top: 0; background: #fff; }
-html.wk h3 + .salv { border-top: 1px solid #aaa; }
-html.wk .salv > b { padding: 4px 7px; border-right: 2px solid #626262; background: #e7e7e7; color: #000; font: 700 12.55px/18px var(--sans); text-align: right; text-shadow: none; }
-html.wk .salv > div { padding: 4px 9px; }
-html.wk .salv .safx { color: #54595d; }
-html.wk .saab { margin: 0 0 -1px; padding: 5px 10px; border: 1px solid #aaa; border-radius: 0; background: #fff; }
-html.wk .saab > summary b { color: #36c; }
-html.wk .saab > summary div { color: #000; }
+html.wk .sabox { margin: 0; } html.wk .saful, html.wk .sanum, html.wk .salvt { width: 100%; } html.wk .saful tr > :last-child { text-align: left; } html.wk .saful tr > :first-child:not(th) { text-align: center; } html.wk .saful tr > :not(:last-child) { width: 76px; } html.wk .salvt td:first-child, html.wk .salvt th:first-child { width: 84px; }
+html.wk .saab { margin: 0 0 -1px; padding: 6px 10px; border: 1px solid #aaa; border-radius: 0; background: #fff; } html.wk .saab:nth-child(odd) { background: #f3f3f3; }
+html.wk .saab > summary { padding: 0; color: #000; font-size: 12.92px; line-height: 18px; } html.wk .saab > summary:hover { text-decoration: none; } html.wk .saab > summary:hover b { text-decoration: underline; } html.wk .saab > summary::before { color: #36c; }
+html.wk .sabn b { color: #36c; font: 700 13.6px/19px var(--sans); } html.wk .saab small { color: #54595d; font-size: 12px; } html.wk .saab .tbl { margin: 8px 0 4px; }
 html.wk #sabody > div[style], html.wk #saq, html.wk #sarQ { margin: 0 !important; }
 html.wk #v-favs.on { display: block; }
 html.wk .wkdup { display: none !important; }
@@ -1970,7 +1946,6 @@ html.wk #v-units .bar2 { position: sticky; top: calc(var(--toph) - 118px); z-ind
 html.wk { --pad: max(14px, calc((100vw - 1551px) / 2)); }
 html.wk body { grid-template: "l m" 1fr "f f" auto / 177px minmax(0, 1fr); column-gap: 13px; }
 html.wk .top { grid-template-columns: 177px minmax(0, 1fr) auto auto auto; gap: 0 6px; }
-html.wk .top::after { background: linear-gradient(90deg, #b32424 0 calc(var(--pad) + 183px), #2a4b8d 0); }
 html.wk .wkb-menu, html.wk .wkb-tools { display: none; }
 html.wk .wkbrand { padding: 0; }
 html.wk .wksq { grid-column: 2; margin: 0; }
@@ -1988,7 +1963,6 @@ html.wk .wkr h3 { padding-left: 6.5px; }
 }
 @media (min-width: 1340px) {
 html.wk body { grid-template: "l m r" 1fr "f f f" auto / 177px minmax(0, 1fr) 204px; }
-html.wk .top::after { background: linear-gradient(90deg, #b32424 0 calc(var(--pad) + 183px), #2a4b8d 0 calc(100% - var(--pad) - 210px), #14866d 0); }
 
 }
 @media (max-width: 849px) {
@@ -2125,6 +2099,8 @@ if (wkOn) {
   <section class="view" id="v-elgifs">
     <div class="bar2"><div class="searchrow"><input id="eq" type="search" placeholder="Search Elgifs: name, effect or where…" autocomplete="off"></div></div><div class="scroller wrap" id="echips"></div>
     <div class="count" id="ecount"></div><div id="elist" style="padding-top:10px"></div>
+    <!-- the one credit for the ways to get Elgifs, under the whole list (the user, 2027-01-02): KayzX, their YouTube channel (the handle with its dot: @KayzX without it is someone else) -->
+    <p class="ecredit small dim" style="margin:14px 10px 6px;font-size:11.5px;text-align:center">Thanks to <a class="ulink" href="https://www.youtube.com/@KayzX." target="_blank" rel="noopener">KayzX</a> for the ways to get Elgifs</p>
   </section>
   <section class="view" id="v-spheres">
     <div class="bar2"><div class="searchrow"><input id="sq" type="search" placeholder="Search spheres and items…" autocomplete="off"></div><div class="scroller sug" id="ssug"></div><div class="scroller" id="stype"></div><div class="scroller" id="sel"></div><div class="scroller" id="sget"></div></div>
@@ -3466,7 +3442,7 @@ function skillBlock(s) {
   const pid = s.partner && unitIdByName(s.partner), bond = bondOf(s);
   return `<div class="sk"><div class="kn"><span class="tag ${cls}">${s.kind}</span><span class="nm">${esc(s.name)}</span></div>
     ${s.partner ? `<a class="dbbp" href="${pid ? `#/unit/${pid}` : "#"}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span>with <b>${esc(s.partner)}</b></span></a>` : ""}
-    ${fxChips(bond ? [...new Set(bond.x.flatMap(r => r[3]))].filter(c => c >= 0) : FX_CUR?.[s.kind])}<p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${bond ? bondSyn(bond) : ""}${pills.length ? `<div class="pills">${pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div>` : ""}
+    ${s.list ? "" : fxChips(bond ? [...new Set(bond.x.flatMap(r => r[3]))].filter(c => c >= 0) : FX_CUR?.[s.kind])}<p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${s.list || ""}${bond ? bondSyn(bond) : ""}${pills.length ? `<div class="pills">${pills.map(p => `<span class="pill">${esc(p)}</span>`).join("")}</div>` : ""}
     ${s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, g, r, u]) => `<span class="pill ${rvBetter([l, g, r]) ? "up" : "down"}">${esc(l)} ${g}${u} → ${r}${u}</span>`).join("")}</div>` : ""}
     ${s.item ? `<div class="note" style="border-color:#b382ff">Needs: ${esc(s.item)}</div>` : ""}
     ${s.fx?.length ? `<details><summary>Numbers</summary><ul class="fx">${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? `<span class="fxm">${e.d ? `<span class="fxd">${esc(/^9{3,}\s*turns?$/i.test(e.d.trim()) ? (/\bko\b/i.test(e.p) ? "until used" : "whole battle") : e.d)}</span>` : ""}${e.t ? `<span class="fxt">${esc(e.t)}</span>` : ""}</span>` : ""}</li>`).join("")}</ul></details>`
@@ -3556,7 +3532,7 @@ const shortNote = short => short.length ? `<div class="note short">Not enough to
   `it needs ${m.count} ${esc(m.name)}, and the ways listed give only ${n} (once each)`).join("; ")}.</div>` : "";
 // raids (raids.json, raid_harvest.py): R.m rows [name, class, map, element, Zel, Karma, Brave Medals, minutes, players, target,
 // [bosses], 1 = raises your class, [[spot, picks, [[item, % per pick, least, most], …]], …], 0 or boss drops [clears seen,
-// [[item, clears it dropped in, least, most], …]]]; R.by: item -> raid -> its spots; R.boss: item -> [[raid, its row], …]
+// [[item, clears it dropped in, least, most, clears that count for it], …], clears with every part broken]]; R.by: item -> raid -> its spots; R.boss: item -> [[raid, its row], …]
 let RAIDS = null;
 const loadRaids = async () => { if (RAIDS) return RAIDS; const R = await load("raids"); if (!R?.m) { delete DB.raids; return null; }
   R.by = {}; R.m.forEach((m, k) => m[12].forEach(([spot, , L]) => L.forEach(([i, p, a, b]) => { const M = R.by[i] ||= new Map(); (M.get(k) || M.set(k, []).get(k)).push([spot, p, a, b]); })));
@@ -3580,13 +3556,14 @@ async function renderRaids() {
 }
 $("rq").oninput = () => { rQ = $("rq").value; renderRaids(); };
 // every raid whose bosses dropped an item in the clears seen: how often first, then by Raid Class
-const clearsOf = (k, n) => n > 1 ? `dropped in ${k} of ${n} runs` : "dropped in the only run";
+const seenIn = (m, d) => d[4] ?? m[13][0], allParts = (m, d) => seenIn(m, d) < m[13][0];  // counted over the runs that broke every part of the boss only
+const clearsOf = (m, d) => (seenIn(m, d) > 1 ? `dropped in ${d[1]} of ${seenIn(m, d)} runs` : "dropped in the only run") + (allParts(m, d) ? " with every part broken" : "");
 function bossWays(id) {
-  const rows = [...RAIDS.boss[id]].sort(([a, x], [b, y]) => y[1] / b[13][0] - x[1] / a[13][0] || b[13][0] - a[13][0] || a[1] - b[1] || a[0].localeCompare(b[0]));
-  const ul = L => `<ul class="qdr">${L.map(([m, d]) => `<li><span class="qn"><a href="#/drops" data-rq="${esc(m[0])}">${esc(m[0])}</a> <small class="dim">class ${m[1]}</small></span><div><span class="fxm"><span class="chance">${clearsOf(d[1], m[13][0])}</span>${raidQty(d[2], d[3]) ? `<span class="fxt"><b>${raidQty(d[2], d[3]).trim()}</b></span>` : ""}</span></div></li>`).join("")}</ul>`;
+  const rows = [...RAIDS.boss[id]].sort(([a, x], [b, y]) => y[1] / seenIn(b, y) - x[1] / seenIn(a, x) || seenIn(b, y) - seenIn(a, x) || a[1] - b[1] || a[0].localeCompare(b[0]));
+  const ul = L => `<ul class="qdr">${L.map(([m, d]) => `<li><span class="qn"><a href="#/drops" data-rq="${esc(m[0])}">${esc(m[0])}</a> <small class="dim">class ${m[1]}</small></span><div><span class="fxm"><span class="chance">${clearsOf(m, d)}</span>${raidQty(d[2], d[3]) ? `<span class="fxt"><b>${raidQty(d[2], d[3]).trim()}</b></span>` : ""}</span></div></li>`).join("")}</ul>`;
   const box = L => `<div class="qt"><div class="qd"><div class="qdh"><div><small>Raids</small><b>Boss drops</b></div></div>${ul(L)}</div></div>`;
   const n = rows.length > 8 ? 6 : 8, rest = rows.slice(n);
-  return `<div class="src">The bosses of these raids drop it, counted over real runs: "2 of 7 runs" means the raid was beaten 7 times and it dropped in 2 of them. The game doesn't show the real chance.</div>${box(rows.slice(0, n))}${rest.length ? `<details><summary>${rest.length} more raids</summary>${box(rest)}</details>` : ""}`;
+  return `<div class="src">The bosses of these raids drop it, counted over real runs: "2 of 7 runs" means the raid was beaten 7 times and it dropped in 2 of them. Break every part of the boss: some drops were only seen that way. The game doesn't show the real chance.</div>${box(rows.slice(0, n))}${rest.length ? `<details><summary>${rest.length} more raids</summary>${box(rest)}</details>` : ""}`;
 }
 // every raid whose map gives an item: the best chance first, the rest by Raid Class
 function raidWays(id) {
@@ -3607,17 +3584,19 @@ function raidsHtml(R, I, q, page) {  // page: the Raids page, which also finds t
   if (!all.length) return "";
   const pic = (t, id) => `<img src="${t === "u" ? uImg(id) : iImg(id)}" alt="" loading="lazy" onerror="this.remove()">`, short = n => n >= 1e4 ? hpShort(n) : fmt(n), open = all.length <= 3;
   const chip = (id, more) => `<span class="ichip" onclick="go('#/item/${id}')">${pic("i", id)}${esc(nm(id))}${more}</span>`;
+  // drops under each other (side by side where there's room): name and amount, and how often at the right edge
+  const dropList = (cls, L) => `<div class="rdl ${cls}">${L.map(([i, a, b, often]) => `<a href="#/item/${i}"${hit(i)}>${pic("i", i)}<span>${esc(nm(i))}${raidQty(a, b) && `<small>${raidQty(a, b)}</small>`}</span><b>${often}</b></a>`).join("")}</div>`;
   const row = m => {
     const best = new Map(); for (const [, , L] of m[12]) for (const [i, p] of L) best.set(i, Math.max(best.get(i) || 0, p));
     const meta = [m[2], m[4] ? `${short(m[4])} Zel` : "", m[5] ? `${short(m[5])} Karma` : "", m[6] ? `${m[6]} Brave Medal${m[6] > 1 ? "s" : ""}` : "", m[7] !== 30 ? `${m[7]} minutes` : "", m[8] === 1 ? "1 player" : m[8] !== 4 ? `up to ${m[8]} players` : ""].filter(Boolean);
     return dungeonRow(m[0], `<p class="dgm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</p><p class="dgf"><em>${m[10].length > 1 ? "Bosses" : m[10].length ? "Boss" : "Target"}</em><span>${esc(m[10].join(", ") || m[9])}</span></p>${m[11] ? `<p class="dgf"><em>Raises your Raid Class to ${m[1] + 1}</em></p>` : ""}`,
-      (b => p => open ? b + p : p + b)(m[13] && m[13][1].length ? `<details class="rspots"${open ? " open" : ""}><summary>${m[13][1].length} boss drop${m[13][1].length > 1 ? "s" : ""}, counted over ${m[13][0]} run${m[13][0] > 1 ? "s" : ""}</summary><table class="tbl"><tr><td>${
-        m[13][1].map(([i, k, a, b]) => `<a href="#/item/${i}"${hit(i)}>${pic("i", i)}<span>${esc(nm(i))}${raidQty(a, b)}</span>${m[13][0] > 1 ? ` <b>${k} of ${m[13][0]} runs</b>` : ""}</a>`).join("")}</td></tr></table></details>` : "")(!best.size ? `<span class="small dim">Nothing to pick up on its map</span>` : `${open ? "" : `<div class="rics">${[...best].sort((a, b) => b[1] - a[1]).map(([i, p]) => `<a href="#/item/${i}"${hit(i)} title="${esc(nm(i))} ${p}%">${pic("i", i)}</a>`).join("")}</div>`}<details class="rspots"${open ? " open" : ""}><summary>${best.size} item${best.size > 1 ? "s" : ""}, spot by spot</summary><table class="tbl"><tr><th>Spot on the map</th><th>Picks</th><th>Chance for each pick</th></tr>${
-        m[12].map(([s, n, L]) => `<tr><td>${esc(s)}</td><td>${n}</td><td>${L.map(([i, p, a, b]) => `<a href="#/item/${i}"${hit(i)}>${pic("i", i)}<span>${esc(nm(i))}${raidQty(a, b)}</span> <b>${p}%</b></a>`).join("")}</td></tr>`).join("")}</table></details>`)); };
+      (b => p => open ? b + p : p + b)(m[13] && m[13][1].length ? `<details class="rspots"${open ? " open" : ""}><summary>${m[13][1].length} boss drop${m[13][1].length > 1 ? "s" : ""}, counted over ${m[13][0]} run${m[13][0] > 1 ? "s" : ""}</summary><table class="tbl">${[false, true].map(all => [all, m[13][1].filter(d => allParts(m, d) === all)]).filter(([, L]) => L.length).map(([all, L]) => `${all ? `<tr><th>Only seen with every part broken (${seenIn(m, L[0])} run${seenIn(m, L[0]) > 1 ? "s" : ""})</th></tr>` : ""}<tr><td>${
+        dropList("rdb", L.map(d => [d[0], d[2], d[3], seenIn(m, d) > 1 ? `${d[1]} of ${seenIn(m, d)} runs` : ""]))}</td></tr>`).join("")}</table></details>` : "")(!best.size ? `<span class="small dim">Nothing to pick up on its map</span>` : `${open ? "" : `<div class="rics">${[...best].sort((a, b) => b[1] - a[1]).map(([i, p]) => `<a href="#/item/${i}"${hit(i)} title="${esc(nm(i))} ${p}%">${pic("i", i)}</a>`).join("")}</div>`}<details class="rspots"${open ? " open" : ""}><summary>${best.size} item${best.size > 1 ? "s" : ""}, spot by spot</summary><table class="tbl"><tr><th>Spot on the map</th><th>Picks</th><th>Chance for each pick</th></tr>${
+        m[12].map(([s, n, L]) => `<tr><td>${esc(s)}</td><td>${n}</td><td>${dropList("", L.map(([i, p, a, b]) => [i, a, b, `${p}%`]))}</td></tr>`).join("")}</table></details>`)); };
   const G = byDungeon(all, m => `Raid Class ${m[1]} › ${m[0]}`, page ? q ? 40 : 1e9 : 25), shown = G.reduce((k, g) => k + g[1].length, 0);
   const gift = c => R.rc[c] && words.every(w => `raids rc${c} raid class ${c}`.includes(w)) ? dungeonRow(`For reaching Raid Class ${c}`, "", R.rc[c].map(([t, id, n]) => t === "g" ? `<span class="ichip" style="padding-left:10px;cursor:default">${n} Gem${n > 1 ? "s" : ""}</span>`
     : t === "u" ? `<span class="ichip" onclick="go('#/unit/${id}')">${pic("u", id)}${esc(UMAP[id]?.n || `Unit ${id}`)}${n > 1 ? `<small>×${n}</small>` : ""}</span>` : chip(id, n > 1 ? `<small>×${n}</small>` : "")).join("")) : "";
-  return `<div class="sec">${page ? "" : `<h3 class="green">Raids</h3>`}<div class="src">What you can pick up on each raid's map, from the game's raid tables, and what its bosses dropped, counted over real runs ("2 of 7 runs": the raid was beaten 7 times and it dropped in 2 of them). A raid takes up to 30 minutes and 4 players unless it says otherwise.</div>${!page && all.length > 30 ? classChips() : ""}${
+  return `<div class="sec">${page ? "" : `<h3 class="green">Raids</h3>`}<div class="src">What you can pick up on each raid's map, from the game's raid tables, and what its bosses dropped, counted over real runs ("2 of 7 runs": the raid was beaten 7 times and it dropped in 2 of them). Break every part of a boss: some drops were only seen that way. A raid takes up to 30 minutes and 4 players unless it says otherwise.</div>${!page && all.length > 30 ? classChips() : ""}${
     G.map(([d, L]) => dungeonBox(d, "", L.map(([, m]) => row(m)).join("") + gift(d.slice(11)))).join("")}${shown < all.length ? `<div class="src dgmore">Showing ${shown} of ${all.length} raids: choose a Raid Class above, or type a raid's name.</div>` : ""}</div>`;
 }
 const classChips = () => `<div class="chipwrap rcs">${[1, 2, 3, 4, 5, 6, 7].map(c => `<button class="chip on" data-rq="RC${c}">Raid Class ${c}</button>`).join("")}</div>`;
@@ -4410,8 +4389,6 @@ let eType = store.get("bf.etype", "All");  // "All", "Get" (only the Elgifs Revi
 // text]], n: note, l: limited}}; a Frontier, quest-clear or achievement way the game's data already gives isn't repeated,
 // a Frontier one goes under its mode's own chip
 let ELGX = {};
-// the one credit for the ways to get Elgifs (the user, 2026-11-09): KayzX, a link to their YouTube channel (the handle with its dot: @KayzX without it is someone else)
-const ELGX_CREDIT = `<p class="ecredit" style="margin:8px 0 2px;font-size:15px">Thanks to <a class="ulink" href="https://www.youtube.com/@KayzX." target="_blank" rel="noopener">KayzX</a> for the ways to get Elgifs!</p>`;
 const loadElgx = async () => { const x = await load("elgifx"); ELGX = x?.e || {}; return ELGX; };
 const FRONTIERS = ["Frontier Hunter", "Frontier Gate", "Frontier Rift", "Frontier Spire"];
 const xWays = e => (ELGX[e.id]?.w || []).filter(([k]) => !(k === "Frontier" && e.p?.length) && !(k === "Quest" && e.g?.length) && !(k === "Achievement" && e.a?.length))
@@ -4468,7 +4445,7 @@ async function renderElgifs() {
     const key = e => ways.get(e).filter(([w]) => w === eType).map(([, t]) => t).sort(cmpNum)[0] || "";
     list.sort((a, b) => cmpNum(key(a), key(b)));
   }
-  $("ecount").innerHTML = `${list.length} Elgif${list.length === 1 ? "" : "s"}${q ? ` matching “${esc($("eq").value.trim())}”` : one ? ` from ${esc(eType)}, in order` : ", the rarest first"}${elgifWhy()}${ELGX_CREDIT}${
+  $("ecount").innerHTML = `${list.length} Elgif${list.length === 1 ? "" : "s"}${q ? ` matching “${esc($("eq").value.trim())}”` : one ? ` from ${esc(eType)}, in order` : ", the rarest first"}${elgifWhy()}${
     q || one ? "" : elgifCatchHtml(S)}`;
   $("ecount").querySelectorAll("[data-unit]").forEach(b => b.onclick = () => go(`#/unit/${b.dataset.unit}`));
   paged($("elist"), list, e => { const d = document.createElement("div"); d.className = "item"; d.style.cursor = "default";
@@ -4576,8 +4553,9 @@ const bossTries = T => { T = [...T].sort((a, b) => b - a); const sure = T.filter
     : `Up to ${T.length} times: ${list}`; };
 // effects as a list (skfx.json for units, bossfx.json for bosses): whom they reach on the left, then each effect with its icon,
 // strength and turns. X: t the texts, el the unit's or boss's element, who the words for each target
+const fxPic = c => `<i title="${esc(FXI.i[c][1] || FXI.i[c][0])}" style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>`;
 const fxList = (L, X) => { const G = new Map(); [...L].sort((a, b) => (a[4] !== undefined) - (b[4] !== undefined)).forEach(x => { const k = x[0] + "|" + (x[4] ?? ""); (G.get(k) || G.set(k, []).get(k)).push(x); });
-  const ic = c => c < 0 ? `<img src="/static/orb_${c < -1 ? ELS[-2 - c] : X.el}.png" alt="">` : `<i title="${esc(FXI.i[c][1] || FXI.i[c][0])}" style="background-position:${-(c % 16) * 22}px ${-Math.floor(c / 16) * 22}px"></i>`, turns = n => n === 998 ? "rest of the battle" : n === 999 ? "until used" : n ? `${n} turn${n > 1 ? "s" : ""}` : "";
+  const ic = c => c < 0 ? `<img src="/static/orb_${c < -1 ? ELS[-2 - c] : X.el}.png" alt="">` : fxPic(c), turns = n => n === 998 ? "rest of the battle" : n === 999 ? "until used" : n ? `${n} turn${n > 1 ? "s" : ""}` : "";
   return `<div class="qt sfx">${[...G.values()].map(l => `<div class="qd"><div class="qdh"><div><b>${X.who[l[0][0]]}</b>${l[0][4] === undefined ? "" : `<small>${esc(X.t[l[0][4]] ?? l[0][4])}</small>`}</div></div><ul class="qdr">${l.map(([, t, n, i]) => `<li><span class="sfi">${i.map(ic).join("") || "<u></u>"}</span><span class="qn">${hl(X.t[t])}</span>${n ? `<span class="sfd">${turns(n)}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>`; };
 // a boss's moves (bossfx.json, boss_fx.py): one table in the order of the fight. A heading for each moment, then a row for each
 // move: its name and when it's used on the left, whom it hits and what it does on the right; what follows a move sits under it
@@ -4833,19 +4811,23 @@ async function renderDrops() {
 
 // the quests that match a Quests search, from the boss data (Revived's server, 26 Dec 2026): energy, battles, EXP, Zel,
 // Karma, first-clear rewards and the bosses you fight there (each opens its boss page)
+const questFace = (src, more) => `${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ""}${more}`;
+const questFirst = (Q, I) => (Q[7] || []).map(([t, nm, amt, tid]) => { const to = t === "Summoner Arm" ? "arm" : t === "Unit" && UMAP[tid] ? "unit" : I[tid] ? "item" : "", x = questFace(to === "unit" ? uImg(tid) : to === "item" ? iImg(tid) : "", esc(nm) + (amt > 1 ? ` ×${fmt(amt)}` : "")); return to ? `<a href="#/${to}/${tid}">${x}</a>` : `<span>${x}</span>`; });
+function questBosses(B, id) {  // its bosses, the biggest first, each to its page
+  if (!B.qboss) { B.qboss = {}; for (const [b, A] of Object.entries(B.a)) for (const x of A) (B.qboss[x[0]] ||= new Set()).add(b); }
+  return [...(B.qboss[id] || [])].filter(b => B.b[b]).sort((a, b) => B.b[b][3] - B.b[a][3]).slice(0, 8)
+    .map(b => `<a class="dgb" href="#/boss/${b}">${questFace(B.b[b][4] ? uImg(B.b[b][4]) : "", `<span>${esc(B.b[b][0])}<em>${hpShort(B.b[b][3])} HP</em></span>`)}</a>`).join("");
+}
 function questsHtml(B, I, q) {
   if (!B?.q) return "";
-  if (!B.qboss) { B.qboss = {}; for (const [b, A] of Object.entries(B.a)) for (const x of A) (B.qboss[x[0]] ||= new Set()).add(b); }
   const words = q.split(/\s+/).filter(Boolean), short = n => n >= 1e4 ? hpShort(n) : fmt(n);
   const all = Object.entries(B.q).filter(([, Q]) => { const s = Q[0].toLowerCase(); return words.every(w => s.includes(w)); }), G = byDungeon(all, ([, Q]) => Q[0], 25);
   if (!all.length) return "";
-  const face = (src, more) => `${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ""}${more}`;
   return `<div class="sec"><h3 class="green">Quests</h3><div class="src">From Revived's game server: what each quest costs and gives, and its bosses. Tap a boss for its moves.</div>${G.map(([d, L]) => dungeonBox(d, banQuest(d, L[0][1][1][2]), L.map(([name, [id, Q]]) => {
-    const bosses = [...(B.qboss[id] || [])].filter(b => B.b[b]).sort((a, b) => B.b[b][3] - B.b[a][3]).slice(0, 8);
     const meta = [Q[1] ? `${Q[1]} energy` : "", Q[3] ? `${Q[3]} battle${Q[3] > 1 ? "s" : ""}` : "", Q[4] ? `${fmt(Q[4])} EXP` : "", Q[5] ? `${short(Q[5])} Zel` : "", Q[6] ? `${short(Q[6])} Karma` : ""].filter(Boolean);
-    const first = (Q[7] || []).map(([t, nm, amt, tid]) => { const to = t === "Summoner Arm" ? "arm" : t === "Unit" && UMAP[tid] ? "unit" : I[tid] ? "item" : "", x = face(to === "unit" ? uImg(tid) : to === "item" ? iImg(tid) : "", esc(nm) + (amt > 1 ? ` ×${fmt(amt)}` : "")); return to ? `<a href="#/${to}/${tid}">${x}</a>` : `<span>${x}</span>`; });
+    const first = questFirst(Q, I);
     return dungeonRow(name, `${meta.length ? `<p class="dgm">${meta.map(x => `<span>${esc(x)}</span>`).join("")}</p>` : ""}${first.length ? `<p class="dgf"><em>First clear</em>${first.join("")}</p>` : ""}`,
-      bosses.map(b => `<a class="dgb" href="#/boss/${b}">${face(B.b[b][4] ? uImg(B.b[b][4]) : "", `<span>${esc(B.b[b][0])}<em>${hpShort(B.b[b][3])} HP</em></span>`)}</a>`).join("")); }).join(""))).join("")}${moreNote(G, all.length, "quests")}</div>`;
+      questBosses(B, id)); }).join(""))).join("")}${moreNote(G, all.length, "quests")}</div>`;
 }
 // ---------------- Summoner Arc: the summoner's weapons (arms), story quests, ability tree and levels ----------------
 // from the user's research workbook (BF_Revive_Complete.xlsx, its SA sheets: the game's own Summoner Arc tables); sa_extra.py
@@ -4860,9 +4842,29 @@ const saChips = (box, list, cur, set) => { box.innerHTML = ""; for (const [k, l]
   c.onclick = () => { set(k); [...box.children].forEach(x => x.classList.toggle("on", x === c)); }; box.append(c); } };
 // a quest in the Quests tab, where its bosses and more are
 const saQuest = name => { $("dq").value = name; saveDropSearch(); tabsDrawn.delete("drops"); go("#/drops"); };
-// an unlock line with the effect of each weapon skill and EX skill it names
-const saUnlock = (D, t) => { const fx = [...t.matchAll(/"([^"]+)" (Weapon|EX) Skill/g)].filter(m => D.wsk[m[1]]).map(m => `<div class="safx"><i>${esc(m[1])}</i> (${m[2] === "EX" ? "EX skill" : "weapon skill"}): ${esc(D.wsk[m[1]])}</div>`).join("");
-  return `<div>${esc(t)}${fx}</div>`; };
+// the effects of an arm's skills and the abilities, listed like the units' (safx.json, sa_fx.py): t the texts, k by BB, SBB or UBB,
+// w by weapon or EX skill, a each ability's icons and strength, p the weapon skills an arm has from each level and whose place they take
+let SAFX = null; const SA_WHO = WHO.map(w => w === "This unit" ? "Your summoner" : w);
+const loadSaFx = async () => { if (!SAFX) { const x = await load("safx"); if (x?.k && x?.t) SAFX = x; else delete DB.safx; } };
+const saList = L => L && FXI ? fxList(L, { t: SAFX.t, el: saEl, who: SA_WHO }) : "";
+// an arm's BB, SBB or UBB, for skillList: its hits from the text, whom it hits and its multiplier from the list
+const saSkill = (kind, [name, desc, bc], L) => { const at = (L || []).filter(x => x[0] < 3 && !x[2]).map(x => [SA_WHO[x[0]], SAFX.t[x[1]].match(/^[\d,–]+% damage/)?.[0].split(" ")[0]]).filter(x => x[1]);
+  return { kind, name, desc, bc, type: [...new Set(at.map(x => x[0]))].join(", "), mult: at.map(x => x[1]).join(" + "), list: saList(L),
+    hits: [...desc.matchAll(/(?:(\d+) combo )?(?:(?:random|powerful|massive) )*\w+ attack on /g)].map(m => m[1] || 1).join("+") }; };
+// its weapon skills and EX skills: from which arm level, and whose place a stronger one takes
+function saWeapon(D, A) {
+  const said = A.lv.flatMap(([lv, t]) => [...(t || "").matchAll(/"([^"]+)" (Weapon|EX) Skill/g)].map(m => [lv, m[1], "", m[2]]));
+  const row = ([lv, n, was], k, all) => { const next = all.find(x => x[2] === n);
+    return `<div class="bro"><div class="brn"><div><b>${esc(n)}</b></div><ul><li>${next ? `Arm level ${lv}${next[0] - 1 > lv ? ` to ${next[0] - 1}` : ""}` : `From arm level ${lv}`}</li>${was ? `<li>Takes the place of ${esc(was)}</li>` : ""}</ul></div><div class="bre">${D.wsk[n] ? `<p class="bno1">${hl(D.wsk[n])}</p>` : ""}${saList(SAFX?.w[n])}</div></div>`; };
+  const part = (t, L) => L.length ? `<div class="bph"><b>${t}</b></div>${L.map(row).join("")}` : "";
+  return `<div class="bt sawt">${part("Weapon skills", SAFX?.p[A.id] || said.filter(x => x[3] === "Weapon"))}${part("EX skills", said.filter(x => x[3] === "EX"))}</div>`;
+}
+// the arm level that gives each level of its BB, SBB and UBB
+function saSkillLv(A) {
+  const T = {}; for (const [lv, t] of A.lv) for (const m of (t || "").matchAll(/\b(U?S?BB) (?:Lv\. ?(\d+)|Available)/g)) (T[m[1]] ||= {})[m[2] || 1] = lv;
+  const n = Math.max(...Object.values(T).flatMap(x => Object.keys(x).map(Number))), cols = Array.from({ length: n }, (_, k) => k + 1);
+  return `<table class="tbl salvt"><tr><th>Skill level</th>${cols.map(k => `<th>${k}</th>`).join("")}</tr>${["BB", "SBB", "UBB"].filter(k => T[k]).map(k => `<tr><td>${k}</td>${cols.map(c => `<td>${T[k][c] ?? ""}</td>`).join("")}</tr>`).join("")}</table>`;
+}
 // one Summoner Arc row, card or table, shared by the sections and the search
 const saArmItem = (A, why) => { const d = document.createElement("div"); d.className = "item";
   d.innerHTML = `<div style="min-width:0;flex:1"><div class="t">${esc(A.n)}</div><div class="badges" style="margin-top:3px"><span class="badge">${saStars(A.r)}</span><span class="badge">Max Lv ${A.max}</span>${A.sk.Fire?.[2] ? `<span class="badge">UBB</span>` : ""}</div>
@@ -4871,22 +4873,21 @@ const saArmItem = (A, why) => { const d = document.createElement("div"); d.class
 const saDrop = (I, [k, id, amt, pct]) => k === "u" ? (UMAP[id] ? `<span class="bdrop" data-unit="${id}"><img src="${uImg(id)}" alt="" onerror="this.remove()">${esc(UMAP[id].n)}${pct != null ? `<em>${pct}%</em>` : ""}</span>` : "")
   : k === "i" ? `<span class="bdrop" data-item="${id}"><img src="${iImg(id)}" alt="" onerror="this.remove()">${esc(I[id]?.name || `Item ${id}`)}${amt > 1 ? ` ×${amt}` : ""}${pct != null ? `<em>${pct}%</em>` : ""}</span>`
   : `<span class="bdrop">${k === "z" ? "Zel" : "Karma"}${amt > 1 ? ` ×${fmt(amt)}` : ""}${pct != null ? `<em>${pct}%</em>` : ""}</span>`;
-const saQCard = (I, [id, n, land, d, e, first, ok, drops], where) => {
-  const units = drops.filter(x => x[0] === "u").map(x => saDrop(I, x)).filter(Boolean), items = drops.filter(x => x[0] !== "u").map(x => saDrop(I, x));
-  return `<div class="bqc"><div class="bqt">${where ? `<span class="dim">${esc([land, d].filter(Boolean).join(" › "))} ›</span> ` : ""}<b class="ulink" data-sq="${esc(n)}">${esc(n)}</b>${ok ? "" : ` <span class="saw">not in Revived now</span>`}</div>
-    ${e ? `<div class="bqm"><span>${e} energy</span></div>` : ""}
-    ${first.length ? `<div class="brow"><b>First clear</b>${first.map(f => `<span class="bdrop">${esc(f)}</span>`).join("")}</div>` : ""}
-    ${items.length ? `<div class="brow"><b>Drops</b>${items.join("")}</div>` : ""}
-    ${units.length ? `<div class="brow"><b>Units</b>${units.join("")}</div>` : ""}</div>`; };
-const saQLinks = box => { box.querySelectorAll("[data-sq]").forEach(x => x.onclick = () => saQuest(x.dataset.sq));
-  box.querySelectorAll("[data-unit]").forEach(x => x.onclick = () => go(`#/unit/${x.dataset.unit}`));
+// its quests, dungeon by dungeon like the Quests page: cost and first clear on the left, bosses and drops on the right
+const saQBoxes = (I, B, list) => byDungeon(list, q => [q[2], q[3], q[1]].filter(Boolean).join(" › "), 1e9).map(([d, L]) => dungeonBox(d, banOf(d), L.map(([name, [id, , , , e, first, ok, drops]]) => {
+  const Q = B?.q?.[id] || [], part = (t, l) => l ? `<div class="brow"><b>${t}</b><div class="sach">${l}</div></div>` : "", pick = u => drops.filter(x => (x[0] === "u") === u).map(x => saDrop(I, x)).join("");
+  const got = Q[7]?.length ? questFirst(Q, I) : first.map(f => `<span>${esc(f)}</span>`), meta = [e ? `${e} energy` : "", Q[3] ? `${Q[3]} battle${Q[3] > 1 ? "s" : ""}` : ""].filter(Boolean);
+  return `<div class="place bqr"><div class="dgq"><b>${esc(name)}</b>${ok ? "" : `<span class="saw">not in Revived now</span>`}${meta.length ? `<p class="dgm">${meta.map(x => `<span>${x}</span>`).join("")}</p>` : ""}${got.length ? `<p class="dgf"><em>First clear</em>${got.join("")}</p>` : ""}</div>
+    <div class="dgc">${part("Bosses", B?.q ? questBosses(B, id) : "")}${part("Drops", pick(false))}${part("Units", pick(true))}</div></div>`; }).join(""))).join("");
+const saQLinks = box => { box.querySelectorAll("[data-unit]").forEach(x => x.onclick = () => go(`#/unit/${x.dataset.unit}`));
   box.querySelectorAll("[data-item]").forEach(x => x.onclick = () => go(`#/item/${x.dataset.item}`)); };
-const saTx = t => esc(t).replace(/&lt;br&gt;/g, ". ");
-const saAbCard = ([n, L]) => { const last = L[L.length - 1];
-  return `<details class="saab"><summary><b>${esc(n)}</b> <span class="dim small">· ${L.length} level${L.length > 1 ? "s" : ""}</span><div class="small" style="margin-top:3px">Max: ${saTx(last[2])}</div></summary>
-    <table class="tbl" style="margin-top:6px"><tr><th>Lv</th><th>SP</th><th style="text-align:left">Effect</th></tr>${L.map(([lv, c, t]) => `<tr><td>${lv}</td><td>${fmt(c)}</td><td>${saTx(t)}</td></tr>`).join("")}</table></details>`; };
+const saTx = t => esc(t).replace(/&lt;br&gt;/g, ". ").replace(/\b\d{5,}\b/g, n => fmt(+n));
+// an ability: its icon, what it gives at its last level and what that costs in all; a tap shows every level
+const saAbCard = (x, D) => { const [n, L] = x, [ic = [], much] = SAFX?.a[D.ab.indexOf(x)] || [];
+  return `<details class="saab"><summary><span class="sfi">${FXI ? ic.slice(0, 2).map(fxPic).join("") || "<u></u>" : ""}</span><span class="sabn"><b>${esc(n)}</b><span>${saTx(L[L.length - 1][2])}${much ? `: ${esc(much[0].toLowerCase() + much.slice(1))}` : ""}</span></span><small>${L.length} level${L.length > 1 ? "s" : ""}<br>${fmt(L.reduce((a, l) => a + l[1], 0))} SP in all</small></summary>
+    <table class="tbl saful"><tr><th>Lv</th><th>SP</th><th>Effect</th></tr>${L.map(([lv, c, t]) => `<tr><td>${lv}</td><td>${fmt(c)}</td><td>${saTx(t)}</td></tr>`).join("")}</table></details>`; };
 // the search: every word must be found (arms: name, skills and what they do; quests: name, place, rewards, drops, units)
-function saSearch(D, I, q) {
+function saSearch(D, I, B, q) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean), has = t => { t = t.toLowerCase(); return words.every(w => t.includes(w)); };
   const any = t => words.some(w => t.toLowerCase().includes(w));
   if (!D.find) { D.find = {};
@@ -4905,21 +4906,21 @@ function saSearch(D, I, q) {
   const n = arms.length + quests.length + abs.length + els.length;
   $("sabody").innerHTML = `<div class="count">${n ? `${n} result${n > 1 ? "s" : ""} for “${esc(q)}”` : `Nothing in the Summoner Arc matches “${esc(q)}”`}</div>
     ${arms.length ? `<div class="saland">Arms (${arms.length})</div><div id="sarA"></div>` : ""}
-    ${quests.length ? `<div class="saland">Quests (${quests.length})</div><div id="sarQ" style="margin:0 10px">${quests.slice(0, 30).map(Q => saQCard(I, Q, true)).join("")}${quests.length > 30 ? `<div class="src">Showing the first 30: type more to narrow it down.</div>` : ""}</div>` : ""}
-    ${abs.length ? `<div class="saland">Abilities (${abs.length})</div><div style="margin:0 10px">${abs.map(saAbCard).join("")}</div>` : ""}
-    ${els.length ? `<div class="saland">Element levels (${els.length})</div><div style="margin:0 10px"><table class="tbl"><tr><th>Element</th><th>Lv</th><th style="text-align:left">Unlocks</th></tr>${
-      els.slice(0, 60).map(([e, lv, , t]) => `<tr><td>${orb(e).replace("<img", '<img class="sti"')}${e}</td><td>${lv}</td><td style="text-align:left">${esc(t)}</td></tr>`).join("")}</table>${els.length > 60 ? `<div class="src">Showing the first 60: type more to narrow it down.</div>` : ""}</div>` : ""}`;
+    ${quests.length ? `<div class="saland">Quests (${quests.length})</div><div id="sarQ" class="sabox">${saQBoxes(I, B, quests.slice(0, 30))}${quests.length > 30 ? `<div class="src">Showing the first 30: type more to narrow it down.</div>` : ""}</div>` : ""}
+    ${abs.length ? `<div class="saland">Abilities (${abs.length})</div><div class="sabox">${abs.map(x => saAbCard(x, D)).join("")}</div>` : ""}
+    ${els.length ? `<div class="saland">Element levels (${els.length})</div><div class="sabox"><table class="tbl saful"><tr><th>Element</th><th>Lv</th><th>Unlocks</th></tr>${
+      els.slice(0, 60).map(([e, lv, , t]) => `<tr><td>${orb(e).replace("<img", '<img class="sti"')}${e}</td><td>${lv}</td><td>${esc(t)}</td></tr>`).join("")}</table>${els.length > 60 ? `<div class="src">Showing the first 60: type more to narrow it down.</div>` : ""}</div>` : ""}`;
   if (arms.length) for (const A of arms) $("sarA").append(saArmItem(A, why(A)));
   if ($("sarQ")) saQLinks($("sarQ"));
 }
 async function renderSA() {
-  const nav = NAV, [D, I] = await Promise.all([load("summoner"), load("items")]); if (nav !== NAV && tab !== "sa") return;
+  const nav = NAV, [D, I, B] = await Promise.all([load("summoner"), load("items"), $("saqin").value.trim() || saSec === "quests" ? loadBoss() : null, loadFx(), loadSaFx()]); if (nav !== NAV && tab !== "sa") return;
   const body = $("sabody");
   if (!D?.arms) { body.innerHTML = `<p class="dim small" style="margin:10px">The Summoner Arc isn't in this version of the app.</p>`; return; }
   if (!SA_SECS.some(([k]) => k === saSec)) saSec = "arms";
   const q = $("saqin").value.trim();
   saChips($("sachips"), SA_SECS, q ? "" : saSec, k => { saSec = k; store.set("bf.sasec", k); $("saqin").value = ""; renderSA(); });
-  if (q) return saSearch(D, I, q);
+  if (q) return saSearch(D, I, B, q);
   if (saSec === "arms") {
     body.innerHTML = `<div class="sact small"><p>Summoner Arms are the weapons your summoner fights with in the Summoner Arc. Each one has a BB, an SBB and (the strongest) a UBB in every element, and learns weapon skills and EX skills as it levels up.</p>${SA_SRC}</div><div id="salist"></div>`;
     paged($("salist"), D.arms, A => saArmItem(A), "list");
@@ -4927,42 +4928,40 @@ async function renderSA() {
     const lands = [...new Set(D.q.filter(q => q[6]).map(q => q[2]))];  // a land with only quests Revived took out (CH3 Trials, Neo New York) isn't listed
     if (!lands.includes(saLand)) saLand = lands[0];
     const Q = D.q.filter(q => q[2] === saLand), en = Q.reduce((a, q) => a + q[4], 0);
-    body.innerHTML = `<div class="sact small"><p>The Summoner Arc story, land by land. A % is the chance to get at least one in a run (each enemy's chest chance and what's in it). Tap a quest for its bosses in the Quests tab.</p>${SA_SRC}</div>
-      <div class="scroller wrap" id="salands" style="margin:0 0 6px"></div><div class="count">${Q.length} quests${en ? ` · ${fmt(en)} energy in all` : ""}</div><div id="saq" style="margin:0 10px"></div>`;
+    body.innerHTML = `<div class="sact small"><p>The Summoner Arc story, land by land. A % is the chance to get at least one in a run (each enemy's chest chance and what's in it). Tap a boss for its moves.</p>${SA_SRC}</div>
+      <div class="scroller wrap" id="salands" style="margin:0 0 6px"></div><div class="count">${Q.length} quests${en ? ` · ${fmt(en)} energy in all` : ""}</div><div id="saq" class="sabox">${saQBoxes(I, B, Q)}</div>`;
     saChips($("salands"), lands.map(l => [l, `${esc(l)} (${D.q.filter(q => q[2] === l).length})`]), saLand, k => { saLand = k; store.set("bf.saland", k); renderSA(); });
-    let dun = "";
-    $("saq").innerHTML = Q.map(x => { const d = x[3], head = d && d !== dun ? `<div class="saland" style="margin:12px 0 2px;font-size:13px">${esc(d)}</div>` : ""; if (d) dun = d;
-      return head + saQCard(I, x); }).join("");
     saQLinks($("saq"));
   } else if (saSec === "abilities") {
-    body.innerHTML = `<div class="sact small"><p>Your summoner's ability tree: each level of an ability costs Summoner SP (some quests give SP on their first clear).</p>${SA_SRC}</div><div style="margin:0 10px">${D.ab.map(saAbCard).join("")}</div>`;
+    body.innerHTML = `<div class="sact small"><p>Your summoner's ability tree: each level of an ability costs Summoner SP (some quests give SP on their first clear). What each one gives at its last level is shown; tap it for every level.</p>${SA_SRC}</div><div class="sabox">${D.ab.map(x => saAbCard(x, D)).join("")}</div>`;
   } else if (saSec === "elements") {
     const L = D.el[saEl] || [];
     body.innerHTML = `<div class="sact small"><p>Each element has its own level (1 to 100). Leveling it lets you summon rarer units of that element and unlocks more of their BB levels and stats.</p>${SA_SRC}</div>
-      <div class="scroller wrap" id="saels" style="margin:0 0 6px"></div><div style="margin:0 10px"><table class="tbl"><tr><th>Lv</th><th>EXP</th><th style="text-align:left">Unlocks</th></tr>${
-      L.map(([lv, x, t]) => `<tr><td>${lv}</td><td>${fmt(x)}</td><td style="text-align:left">${esc(t)}</td></tr>`).join("")}</table></div>`;
+      <div class="scroller wrap" id="saels" style="margin:0 0 6px"></div><div class="sabox"><table class="tbl saful"><tr><th>Lv</th><th>EXP</th><th>Unlocks</th></tr>${
+      L.map(([lv, x, t]) => `<tr><td>${lv}</td><td>${fmt(x)}</td><td>${esc(t)}</td></tr>`).join("")}</table></div>`;
     saChips($("saels"), ELS.filter(e => D.el[e]).map(e => [e, `${orb(e)}${e}`]), saEl, k => { saEl = k; store.set("bf.sael", k); renderSA(); });
   } else {
     const L = D.sl.filter(r => r[0] === 1 || r[0] % 10 === 0);
-    body.innerHTML = `<div class="sact small"><p>Your summoner's base stats by level (up to ${D.sl.length}), before the arm's stats are added.</p>${SA_SRC}</div><div style="margin:0 10px"><table class="tbl"><tr><th>Lv</th><th>EXP</th><th>HP</th><th>ATK</th><th>DEF</th><th>REC</th></tr>${
+    body.innerHTML = `<div class="sact small"><p>Your summoner's base stats by level (up to ${D.sl.length}), before the arm's stats are added.</p>${SA_SRC}</div><div class="sabox"><table class="tbl sanum"><tr><th>Lv</th><th>EXP</th><th>HP</th><th>ATK</th><th>DEF</th><th>REC</th></tr>${
       L.map(([lv, x, hp, a, d, r]) => `<tr><td>${lv}</td><td>${fmt(x)}</td><td>${fmt(hp)}</td><td>${fmt(a)}</td><td>${fmt(d)}</td><td>${fmt(r)}</td></tr>`).join("")}</table></div>`;
   }
 }
 async function showArm(id) {
-  const nav = NAV, D = await load("summoner"); if (nav !== NAV) return;
+  const nav = NAV, [D] = await Promise.all([load("summoner"), loadFx(), loadSaFx()]); if (nav !== NAV) return;
   const A = D?.arms?.find(a => a.id === id); if (!A) return showMissing();
   setTitle(A.n, true);
   const lo = A.lv[0], hi = A.lv[A.lv.length - 1];
-  const skills = el => [["BB", ""], ["SBB", " sbb"], ["UBB", " ubb"]].map(([t, c], k) => { const S = D.sk[A.sk[el]?.[k]]; if (!S) return "";
-    return `<div class="sabb"><span class="tag${c}">${t}</span><b>${esc(S[0])}</b>${S[2] ? `<span class="bc">${S[2]} BC</span>` : ""}<div class="safx">${esc(S[1])}</div></div>`; }).join("");
+  SK_CUR = FX_CUR = null;  // the last unit's
+  const skills = el => skillList(["BB", "SBB", "UBB"].flatMap((t, k) => { const id = A.sk[el]?.[k], S = D.sk[id]; return S ? [saSkill(t, S, SAFX?.k[id])] : []; }), "Target");
   $("page").innerHTML = `<div class="sec bhero"><h3 class="purple" style="margin:0 0 4px">${esc(A.n)}</h3>
       <div class="badges"><span class="badge">${saStars(A.r)}</span><span class="badge">Max Lv ${A.max}</span></div>
       <div class="bst big" style="margin-top:8px"><div><span>HP</span>${fmt(hi[2])}</div><div><span>ATK</span>${fmt(hi[3])}</div><div><span>DEF</span>${fmt(hi[4])}</div><div><span>REC</span>${fmt(hi[5])}</div></div>
       <p class="small dim" style="margin:4px 0 0">Stats at Lv ${hi[0]} (Lv ${lo[0]}: ${fmt(lo[2])} HP, ${fmt(lo[3])} ATK, ${fmt(lo[4])} DEF, ${fmt(lo[5])} REC)</p>
       <p class="sa-get" style="margin:8px 0 0"><b>How to get it:</b> ${saGet(A)}</p>
       ${A.d ? `<p class="small" style="margin:8px 0 0;line-height:1.45">${esc(A.d)}</p>` : ""}${SA_SRC}</div>
-    <div class="sec"><h3 class="blue">Skills</h3><p class="small dim" style="margin:0 0 4px">They take your summoner's element: pick one.</p><div class="scroller wrap" id="armels"></div><div id="armsk"></div></div>
-    <div class="sec"><h3 class="green">Level by level</h3>${A.lv.filter(x => x[1]).map(([lv, t]) => `<div class="salv"><b>Lv ${lv}</b>${saUnlock(D, t)}</div>`).join("")}</div>`;
+    <div class="sec"><h3 class="blue">Skills</h3><p class="small dim" style="margin:0 0 4px">They take your summoner's element: pick one. The numbers are for the highest skill level.</p><div class="scroller wrap" id="armels" style="margin:0 0 8px"></div><div id="armsk"></div></div>
+    <div class="sec"><h3 class="purple">Weapon skills and EX skills</h3>${saWeapon(D, A)}</div>
+    <div class="sec"><h3 class="green">Skill levels</h3><p class="small dim" style="margin:0 0 4px">The arm level you need for each level of its ${A.sk.Fire?.[2] ? "BB, SBB and UBB" : "BB and SBB"}.</p>${saSkillLv(A)}</div>`;
   const draw = () => $("armsk").innerHTML = skills(saEl);
   saChips($("armels"), ELS.filter(e => A.sk[e]?.some(Boolean)).map(e => [e, `${orb(e)}${e}`]), saEl, k => { saEl = k; store.set("bf.sael", k); draw(); });
   draw();
@@ -8382,19 +8381,19 @@ window.BFBack = () => {
   // a BB/SBB/UBB as a list (skfx.json, skill_fx.py): who gets it on the left, then each effect with its icon, strength and turns
   const skRow = (s, at = "") => {
     const cls = { "Leader Skill": "ls", "Extra Skill": "es", "Dual BB": "dbb", UBB: "ubb", SBB: "sbb", BB: "bb" }[s.kind] || "", bond = bondOf(s), fx = bond ? bond.x : SK_CUR?.k[s.kind], pid = s.partner && unitIdByName(s.partner), mod = fullMod(s);
-    const facts = [s.type, s.hits, s.kind === "Dual BB" ? "" : s.bc, mod ? `${fmt(mod)}%` : ""], has = facts.some(Boolean);
+    const facts = [s.type, s.hits, s.kind === "Dual BB" ? "" : s.bc, s.mult || (mod ? `${fmt(mod)}%` : "")], has = facts.some(Boolean);
     const name = `<td class="skn"${has ? ` rowspan="2"` : ""}><span class="tag ${cls}">${s.kind}</span><span class="nm">${esc(s.name)}</span>${s.partner ? `<a class="dbbp" href="${pid ? `#/unit/${pid}` : "#"}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span>with <b>${esc(s.partner)}</b></span></a>` : ""}</td>`;
-    const dur = d => /^9{3,}\s*turns?$/i.test(d.trim()), text = `<td colspan="4" class="skt"><p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${fx ? skList(fx) : fxChips(FX_CUR?.[s.kind])}${bond ? bondSyn(bond) : ""}${
+    const dur = d => /^9{3,}\s*turns?$/i.test(d.trim()), text = `<td colspan="4" class="skt"><p>${s.rv?.length ? rvMark(s.desc, s.rv) : hl(s.desc)}</p>${s.list || (fx ? skList(fx) : fxChips(FX_CUR?.[s.kind]))}${bond ? bondSyn(bond) : ""}${
       s.rvn?.length ? `<div class="pills rvnums">${s.rvn.map(([l, a, r, u]) => `<span class="pill ${rvBetter([l, a, r]) ? "up" : "down"}">${esc(l)} ${a}${u} → ${r}${u}</span>`).join("")}</div>` : ""}${s.item && !fx?.some(x => /\bwith /.test(SKFX.t[x[4]] || "")) ? `<p><b>Needs:</b> ${esc(s.item)}</p>` : ""}${
       fx ? "" : s.fx?.length ? `<details><summary>Numbers</summary><ul>${s.fx.map(e => `<li>${esc(e.p)}${e.d || e.t ? ` <span class="dim">(${[e.d && esc(dur(e.d) ? /\bko\b/i.test(e.p) ? "until used" : "whole battle" : e.d), e.t && esc(e.t)].filter(Boolean).join(", ")})</span>` : ""}</li>`).join("")}</ul></details>`
         : s.note ? `<details><summary>Numbers</summary><ul>${String(s.note).split(/\n+/).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</td>`;
     return has ? `<tr class="ska"${at}>${name}${facts.map(v => `<td>${v ? esc(String(v)) : "–"}</td>`).join("")}</tr><tr class="skb"${at}>${text}</tr>` : `<tr class="skb"${at}>${name}${text}</tr>`;
   };
-  window.skillList = ls => {
+  window.skillList = (ls, type = "Type") => {
     const dbb = ls.filter(s => s.kind === "Dual BB"), one = s => `<tbody>${skRow(s)}</tbody>`, many = () => `<tbody class="dbbsw"><tr><td colspan="5"><b>Dual BB: ${dbb.length} bonds, pick a partner</b><div class="dbbtabs">${dbb.map((s, i) => { const pid = unitIdByName(s.partner);
       return `<button class="dbbtab${i ? "" : " on"}" data-dbbi="${i}">${pid ? `<img src="${uImg(pid)}" alt="">` : ""}<span><b>${esc(s.name)}</b><small>with ${esc(s.partner || "?")}</small></span></button>`; }).join("")}</div></td></tr>${dbb.map((s, i) => skRow(s, ` data-dbbi="${i}"${i ? " hidden" : ""}`).replace(/class="sk([ab])"/g, `class="sk$1 dbbone"`)).join("")}</tbody>`;
     let done = false; const parts = ls.map(s => s.kind !== "Dual BB" || dbb.length < 2 ? one(s) : done ? "" : (done = true, many()));
-    return `<table class="wkt wkfull wksk"><colgroup><col class="skn"><col span="4"></colgroup><thead><tr><th rowspan="2">Skill Name</th><th>Type</th><th>Hits</th><th>BC</th><th>Multiplier</th></tr><tr><th colspan="4">Description</th></tr></thead>${parts.join("")}</table>`;
+    return `<table class="wkt wkfull wksk"><colgroup><col class="skn"><col span="4"></colgroup><thead><tr><th rowspan="2">Skill Name</th><th>${type}</th><th>Hits</th><th>BC</th><th>Multiplier</th></tr><tr><th colspan="4">Description</th></tr></thead>${parts.join("")}</table>`;
   };
 
   // ---------------- the wiki's tabs, contents box and table of facts ----------------
