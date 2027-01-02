@@ -105,6 +105,17 @@ main { padding-bottom: calc(var(--navh) + 20px); }
 .fsum { margin-top: 8px; font-size: 12px; color: var(--dim); text-shadow: var(--ol); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .fsum b { color: var(--accent); }
 .fbtn { position: relative; flex: none; } .fbtn span { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: #e8531a; font: 11px/18px Rodin, Arial, sans-serif; text-shadow: var(--ol); }
 .fbtn span:empty { display: none; }
+/* a phone: the rows of filter buttons behind one Filters button (foldFilters) */
+.phfil, .filsum { display: none; }
+@media (max-width: 849px) {
+.phfil { display: grid; } .phfil b { display: none; }
+.filable:not(.filon) .fchips { display: none !important; }
+.filable:not(.filon) .filsum:not([hidden]) { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--dim); text-shadow: var(--ol); cursor: pointer; }
+.filsum > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .filsum b { color: var(--accent); }
+}
+/* the short answer to "how do I get it?" near the top of a unit's page */
+.getline { display: flex; align-items: center; gap: 10px; width: calc(100% - 20px); margin: 10px 10px 0; padding: 7px 10px; border: 1px solid var(--gold3); border-radius: 8px; background: rgba(0,0,0,.45); color: inherit; font: 12.5px/18px Arial, sans-serif; text-align: left; cursor: pointer; }
+.getline > b { flex: none; color: var(--accent); } .getline > span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .getline > span > span { display: block; } .getline > i { flex: none; font: normal 17px/1 Arial, sans-serif; color: var(--gold); }
 .ghead { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; margin: 8px 0 -2px; padding: 0 2px 4px; border-bottom: 2px solid color-mix(in srgb, var(--el, #888) 60%, transparent); }
 .ghead:first-child { margin-top: 0; } .ghead img { width: 24px; height: 24px; filter: drop-shadow(0 1px 1px #000); }
 .ghead b { font-family: Rodin, Arial, sans-serif; font-weight: normal; font-size: 15px; color: var(--el, #fff); text-shadow: var(--ol); } .ghead span { margin-left: auto; font-size: 11.5px; color: var(--dim); text-shadow: var(--ol); }
@@ -1581,6 +1592,10 @@ html.wk #uel .chip:last-child { width: 30px; font-size: 14px; }
 html.wk #uel .chip:not(.on), html.wk #sel .chip:not(.on) { opacity: .5; }
 html.wk #uel .chip img, html.wk #sel .chip img { width: 24px; height: 24px; }
 html.wk #ufbtn, html.wk #usum { display: none !important; }
+html.wk .getline { width: 100%; margin: 0 0 12px; padding: 7px 12px; border: 1px solid #a2a9b1; border-radius: 0; background: #f8f9fa; color: #000; font: 400 13px/19px var(--sans); }
+html.wk .getline > b { color: #000; font-weight: 700; }
+html.wk .getline > i { color: #36c; }
+html.wk .getline small { color: #54595d; }
 html.wk #ufilters, html.wk #ufilters[hidden] { display: block !important; }
 html.wk #ufilters .scroller, html.wk #ufilters .scroller[hidden] { display: flex !important; }
 html.wk #ufilters .scroller.wkoff { display: none !important; }
@@ -2016,6 +2031,15 @@ html.wk .wkitems .c1, html.wk .wkelg .c1, html.wk .wkgold .c1 { width: 60px; }
 html.wk .searchrow > .qwrap { flex: 1 1 170px; max-width: 250px; }
 html.wk .view:not(#v-units) .searchrow > .qwrap { flex: 1 1 100%; max-width: 360px; }
 html.wk .searchrow #usort { order: 2; }
+html.wk .filable .searchrow { flex-wrap: nowrap; }
+html.wk #v-units.filon .searchrow { flex-wrap: wrap; }
+html.wk .view.filable .searchrow > .qwrap, html.wk #v-units.filable .searchrow > .qwrap { flex: 1 1 0; min-width: 0; max-width: none; }
+html.wk .searchrow .phfil { order: 2; flex: none; display: inline-flex; align-items: center; gap: 5px; width: auto; height: 36px; margin-left: -1px; padding: 0 10px; border-radius: 0; color: #222; font: 700 12.55px/18px var(--sans); cursor: pointer; }
+html.wk .phfil.on { background: #d3d3d3; }
+html.wk .phfil b { display: inline; }
+html.wk .phfil span { position: static; min-width: 17px; height: 17px; border-radius: 9px; background: #36c; color: #fff; font: 700 11px/17px var(--sans); text-align: center; }
+html.wk .filable:not(.filon) .filsum:not([hidden]) { justify-content: center; color: #000; font-size: 12.92px; text-shadow: none; }
+html.wk .filsum b { color: #000; }
 html.wk .searchrow #uel, html.wk .searchrow #sel { order: 3; flex-basis: 100%; justify-content: center; margin-top: 4px; }
 html.wk .wksk th { padding-left: 2px; padding-right: 2px; font-size: 11.5px; }
 html.wk .wkbtns .gbtn { padding: 5px 8px; }
@@ -2027,6 +2051,7 @@ html.wk #v-units .searchrow select { max-width: 116px; }
 }
 @media (max-width: 340px) {
 html.wk .wksk col.skn { width: 84px; }
+html.wk .phfil b { display: none; }
 html.wk .wksk .ska th, html.wk .wksk .ska td { padding-left: 1px; padding-right: 1px; }
 html.wk .wksk thead th { font-size: 10.5px; }
 html.wk .qpath { flex-wrap: wrap; min-width: 0; }
@@ -3093,6 +3118,27 @@ function updateFilterUI() {
   $("usum").innerHTML = `${esc(filterSummary())} <b>▾</b>`;
 }
 $("ufbtn").onclick = $("usum").onclick = () => { uState.showFilters = !uState.showFilters; saveU(); updateFilterUI(); };
+// on a phone the rows of filter buttons fold away behind one Filters button beside the search, so the list starts near the
+// top; folded, one line says what is filtered. "one": a list with one choice, which folds again once chosen. "what": its
+// own [words, how many filters]; else the lit buttons, with a Clear. A PC shows every row, as before (the CSS)
+const PHONE = matchMedia("(max-width: 849px)");
+function foldFilters(view, rows, { one = false, what = null } = {}) {
+  const v = $(view), row = v.querySelector(".searchrow"), b = document.createElement("button"), sum = document.createElement("div");
+  b.className = "iconbtn fbtn phfil"; b.title = "Filters"; b.innerHTML = `${$("ufbtn").querySelector("svg").outerHTML}<b>Filters</b><span></span>`;
+  if (PHONE.matches) { const i = row.querySelector("input"); i.placeholder = i.placeholder.replace(/^Search [^:]+: (.)/, (_, c) => c.toUpperCase()); }  // "Name, effect or where…": the button takes some of its room
+  sum.className = "filsum"; v.classList.add("filable"); rows.forEach(r => r.classList.add("fchips")); row.append(b); row.after(sum);
+  const lit = () => rows.flatMap(r => [...r.querySelectorAll(".chip.on")]).filter(c => !/^All\b/.test(c.textContent.trim()));
+  const open = on => { v.classList.toggle("filon", on); b.classList.toggle("on", on); b.setAttribute("aria-expanded", on); if (on && scrollY > 0 && !b.closest(".bar2").contains(rows[0])) window.scrollTo(0, 0); };
+  const draw = () => { const l = what ? null : lit(), [t, n] = what ? what() : [l.map(c => c.textContent.trim().replace(/\s*(?:\(\d+\)|\b\d+)$/, "")).join(" · "), l.length];
+    b.lastChild.textContent = n || ""; b.setAttribute("aria-label", n ? `Filters, ${n} on` : "Filters"); sum.hidden = !t; sum.innerHTML = `<span>Showing: <b>${esc(t)}</b></span>${what ? "" : `<button class="ulink">Clear</button>`}`; };
+  b.onclick = () => open(!v.classList.contains("filon"));
+  sum.onclick = e => { if (!e.target.closest("button")) return open(true); const l = lit(), all = rows.map(r => r.querySelector(".chip")).filter(c => /^All\b/.test(c?.textContent.trim()));
+    l.filter(c => !all.some(a => a.parentElement === c.parentElement) || /\brev\b/.test(c.className) || c.id === "sfav").concat(all.filter(a => !a.classList.contains("on"))).forEach(c => c.click()); };
+  if (one) rows.forEach(r => r.addEventListener("click", e => { if (e.target.closest(".chip")) open(false); }));
+  const ob = new MutationObserver(draw); rows.forEach(r => ob.observe(r, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] }));
+  open(false); draw();
+}
+foldFilters("v-elgifs", [$("echips")], { one: true }); foldFilters("v-bosses", [$("bchips")], { one: true });  // (the website look folds the units' and the spheres' too)
 // a sticky row of a page's sections to jump to
 // a section in the Team tab's right pane on a PC: it scrolls in the pane, not with the page
 const PANES = matchMedia("(min-width: 1000px)"), inPane = s => PANES.matches && !!s.parentElement?.classList.contains("tr");
@@ -3583,7 +3629,7 @@ const loadRaids = async () => { if (RAIDS) return RAIDS; const R = await load("r
   return RAIDS = R; };
 const raidQty = (a, b) => b > 1 ? ` ×${a === b ? a : `${a}–${b}`}` : "";
 // a tap on a raid or a Raid Class: the website's Raids page with it, in the app the Quests tab
-let rClass = store.get("bf.rclass", 7), rQ = "";  // the Raids page: the Raid Class it shows, and what's typed there
+let rClass = store.get("bf.rclass", 0), rQ = "";  // the Raids page: the Raid Class it shows (0: none chosen yet, the highest one that works), and what's typed there
 function raidGo(q) {
   const wk = window.wkOn || location.hash === "#/raids", t = wk ? "raids" : "drops", c = /^rc([1-7])$/i.exec(q);
   if (!wk) { $("dq").value = q; saveDropSearch(); } else if (c) { rClass = +c[1]; rQ = ""; store.set("bf.rclass", rClass); } else rQ = q;
@@ -3593,6 +3639,7 @@ function raidGo(q) {
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-rq]"); if (!b || e.ctrlKey || e.metaKey) return; e.preventDefault(); raidGo(b.dataset.rq); });
 async function renderRaids() {
   const box = $("rres"); $("rq").value = rQ; $("rq").closest(".qwrap")?.classList.toggle("has", !!rQ);
+  if (!rClass) { const D = await loadRaids(); rClass ||= Math.max(...Object.keys(D?.rc || {}).map(Number).filter(c => !D.shut?.includes(c)), 0) || 7; }
   $("rchips").innerHTML = ""; for (const c of [1, 2, 3, 4, 5, 6, 7]) { const b = chip(`Raid Class ${c}`, !rQ.trim() && c === rClass); b.onclick = () => raidGo(`RC${c}`); $("rchips").append(b); }
   const [R, I] = await Promise.all([loadRaids(), load("items")]); if (box !== $("rres")) return;
   box.innerHTML = raidsHtml(R, I, rQ.trim().toLowerCase(), true) || `<div class="empty"><b>No raid found</b>${R ? "Try another name, or choose a Raid Class." : "This version's data doesn't have them."}</div>`;
@@ -4042,6 +4089,18 @@ function unitSrcHtml(S, id) {
   if (s.q) out.push(["Raid", s.q.map(([c, n]) => `<div>Reward for reaching <a href="#/drops" data-rq="RC${c}">Raid Class ${c}</a>${n > 1 ? ` ×${n}` : ""}</div>`).join("")]);
   return `<div class="src">✓ Revived's live game data (bfrevive.net, ${day(S.built * 1000)})</div><ul class="get">${out.map(([k, h]) => `<li><span class="gtag ${slug(k)}">${k}</span><div>${h}</div></li>`).join("")}</ul>`;
 }
+// the same in short, for the line near the top of its page: [way, text] with the best of each way, those you can do now first
+function getShort(S, id, clear, modes) {
+  const s = S?.u?.[id] || {}, L = [], best = (l, f) => [...l].sort((a, b) => f(b) - f(a))[0], quest = m => S.m[m]?.[0] || `Quest ${m}`; let shut = null;
+  if (s.g) { const at = g => gateState(S.g[g]), [g, p] = best(s.g, ([g, p]) => (at(g).open ? 1000 : 0) + p + (at(g).feat ? .001 : 0)), st = at(g), x = ["Summon", `${S.g[g]?.[0] || `Gate ${g}`}, ${p}% per pull${st.feat ? ", this week" : st.open ? "" : /^Back|^Featured from/.test(st.text) ? ` (${st.text[0].toLowerCase()}${st.text.slice(1)})` : " (closed now)"}`];
+    if (st.open) L.push(x); else shut = x; }
+  if (s.c) { const c = best(s.c, runPct); L.push(["Capture", `${quest(c[0])}, ${runChance(c[1], c[3], c[2])}% per run`]); }
+  if (s.r) L.push(["Clear reward", `${s.r[0][1] === 1 ? "first" : "every"} clear of ${quest(s.r[0][0])}`]); else if (clear) L.push(["Clear reward", `first clear of ${clear[0].split(" › ").pop()}`]);
+  if (s.s) { const [t, price] = s.s[0]; L.push(["Event shop", `${fmt(price)} ${S.t[t] || "tokens"}`]); }
+  if (s.q) L.push(["Raid", `reach Raid Class ${s.q[0][0]}`]);
+  if (modes) L.push(["Reward", modes[0]]);
+  return shut ? [...L, shut] : L;
+}
 // the other quests a unit fights in as an enemy (bfrevive.net's "Fights as an enemy"): it can't be captured there,
 // or a capture gives another unit (Kranus, the Argent joins as Berserk Ezra)
 function enemyHtml(S, id) {
@@ -4289,7 +4348,7 @@ async function showUnit(id) {
     ${id === ELGIF || id === EMGIF ? `<div class="sec"><h3 class="purple">Elgifs</h3><p class="small" style="margin:0 0 8px">${id === ELGIF
       ? "Fuse this tablet into a unit to give it the Elgif (an extra skill) the tablet carries."
       : "Fuse this tablet into a unit to take its Elgif back out: the Elgif comes back to your Gift Box."}</p><button class="gbtn small blue" id="toelgifs">See all Elgifs</button></div>` : ""}
-    <div class="sec"><h3 class="green">How to get</h3>${src}${gives(id)}${
+    <div class="sec" id="uhow"><h3 class="green">How to get</h3>${src}${gives(id)}${
       D[id]?.gqx && !(src || clear || modes) ? `<p class="small" style="margin:0 0 8px"><b>Not possible in Revived yet:</b> Grand Quest X gives it (${D[id].gqx.map(t => esc(t.replace(/^Grand Quest: /, ""))).join("; ")}), and that isn't live in Revived yet.</p>` : ""}${
       src || clear || modes ? "" : back ? `<p class="small" style="margin:0 0 8px">Not given directly in Revived right now: get ${unitLink(back)} and evolve it${
         back !== from ? ` (${chain.indexOf(id) - chain.indexOf(back)} evolutions)` : ""}.</p>
@@ -4313,6 +4372,15 @@ async function showUnit(id) {
   // a sticky row of the page's sections to jump to (the unit pages are long); every section shown, a chip scrolls to it
   // (the user, 2026-11-12: "on mobile all should be the default on the unit page ... it just jumps to it": no tabs)
   jumpBar($("ubody"), [...$("ubody").querySelectorAll(":scope > .sec")].filter(s => s.querySelector(":scope > h3")));
+  {  // How to get is far down: its short answer stands near the top, and a tap goes there
+    const own = getShort(USRC, id, clear, modes), L = own.length ? own : back ? [["Evolve", UMAP[back].n], ...getShort(USRC, back, clearOf(back), modesOf(back))] : [], more = L.length - 2;
+    const gl = document.createElement("button"); gl.className = "getline"; gl.id = "getline";
+    gl.innerHTML = `<b>Get it</b><span>${L.length ? L.slice(0, 2).map(([k, t], i) => `<span><b>${k}:</b> ${esc(t)}${i === 1 && more > 0 ? ` <small>+${more} more</small>` : ""}</span>`).join("") : D[id]?.gqx ? "Not in Revived yet: only Grand Quest X gives it" : "Not in Revived now"}</span><i>▾</i>`;
+    // sections it scrolls past can still grow (Suggested is worked out when it comes near): once there, put right
+    gl.onclick = () => { const s = $("uhow"), to = smooth => s.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); let n = 0, last = -1; to(true);
+      const t = setInterval(() => { if (!s.isConnected || ++n > 40) return clearInterval(t); if (scrollY !== last) { last = scrollY; return; } clearInterval(t); to(false); }, 150); };
+    $("ubody").prepend(gl);
+  }
   if ($("toelgifs")) $("toelgifs").onclick = () => go("#/elgifs");
   $("ubody").querySelectorAll("[data-gif]").forEach(b => b.onclick = () => saveSpriteGif(id, b.dataset.gif === "1", b));
   // every unit at the same zoom, as in the game (whole numbers keep pixel art sharp); only one too big for the stage shrinks
@@ -4567,9 +4635,10 @@ const elgifCatchHtml = S => {
     if (d) by.get(d).push([name.slice(d.length).trim() || name, cap]);
   }
   const rows = [...by].filter(([, v]) => v.length);
-  return rows.length ? `<div class="ecatch"><b>Catch one with a set skill:</b> since 1 Nov 2026 an ${unitLink(ELGIF)} caught in these dungeons carries one of that dungeon's own extra skills, rarer ones on higher levels. Each Elgif below says which of these dungeons (and levels) give it.<ul>${
+  const [a, z] = PHONE.matches ? [`<details class="why"><summary>Catch one with a set skill</summary><div class="ecatch">Since`, `</div></details>`] : [`<div class="ecatch"><b>Catch one with a set skill:</b> since`, `</div>`];  // on a phone it folds, as the list starts under it
+  return rows.length ? `${a} 1 Nov 2026 an ${unitLink(ELGIF)} caught in these dungeons carries one of that dungeon's own extra skills, rarer ones on higher levels. Each Elgif below says which of these dungeons (and levels) give it.<ul>${
     rows.map(([d, v]) => `<li><b>${esc(d)}</b> ${v.sort((a, b) => cmpNum(a[0], b[0])).map(([lv, c]) => `${esc(lv)} <span class="chance">${c}%</span>`).join(" · ")}</li>`).join("")
-    }</ul><span class="dim small">Capture chance, from Revived's live game data.</span></div>` : "";
+    }</ul><span class="dim small">Capture chance, from Revived's live game data.</span>${z}` : "";
 };
 async function renderElgifs() {
   const [E, S] = await Promise.all([load("elgifs"), load("usrc"), loadElgx()]), all = Array.isArray(E) ? E : [], q = $("eq").value.trim().toLowerCase();
@@ -8492,6 +8561,7 @@ window.BFBack = () => {
     const box = el("div", "scroller"); box.id = "wkbox"; box.append($("umine"), $("umiss")); $("ufilters").before(bar); $("ufilters").append(box);
     ($("uq").closest(".qwrap") || $("uq")).after($("uel")); qa("#uel .chip").forEach(c => { c.title = c.textContent; c.setAttribute("aria-label", c.title); }); qa("#uel .chip")[ELS.length].innerHTML = "?";
     drawFil(); around();
+    foldFilters("v-units", [$("uel"), bar, $("ufilters")], { what: () => [filterSummary().replace(/^All elements · /, ""), +$("ufn").textContent || 0] });
   };
   window.updateFilterUI = () => { ufu(); drawFil(); };
 
@@ -8568,6 +8638,7 @@ window.BFBack = () => {
     box.add = (l, n, f) => { const b = el("button", "", l); b.setAttribute("role", "tab"); b.onclick = () => pick(l, true); head.append(b); n.classList.add("wktp"); box.append(n); all.push([l, n, b, f]); pick(store.get(key, all[0][0])); };
     head.setAttribute("role", "tablist"); list.forEach(x => box.add(...x)); return box;
   };
+  foldFilters("v-spheres", [$("stype"), $("sel"), $("sget")]);
   const facts = (title, rows) => { const t = el("table", "wkt wkinfo", `<thead><tr><th colspan="2">${title}</th></tr></thead><tbody></tbody>`);
     t.row = (k, ...v) => { v = v.filter(x => x != null && x !== ""); if (!v.length) return; const r = el("tr", "", `<th scope="row">${k}</th><td></td>`); v.forEach(x => typeof x === "string" ? r.lastChild.insertAdjacentHTML("beforeend", x) : r.lastChild.append(x)); t.tBodies[0].append(r); };
     rows.forEach(r => t.row(...r)); return t; };
@@ -8594,6 +8665,7 @@ window.BFBack = () => {
       acts.replaceWith(btns); hero.replaceWith(name); $("ucopies").after(name, two, keep); return;
     }
     const ub = $("ubody"), two = qs(".wktwo", p); if (!ub || ub.dataset.wk || !two || !qs(":scope > .sec", ub)) return; ub.dataset.wk = 1;
+    if ($("getline")) two.before($("getline"));
     const secs = Object.fromEntries(qa(":scope > .sec", ub).map(s => [title(s), s])), info = two.info, meta = qa("#hmeta > .badge"), t = b => b.textContent.trim(), chain = qa(".evo .eu", secs.Evolution || ub), at = chain.findIndex(c => c.classList.contains("cur"));
     qs(".jumpw", ub)?.remove();
     const has = f => meta.find(f), lv = has(b => /^Max Lv/.test(t(b))), hits = has(b => / hits$/.test(t(b))), gate = has(b => b.classList.contains("wk")), sex = has(b => b !== lv && b !== hits && b !== gate);
