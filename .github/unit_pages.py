@@ -24,6 +24,24 @@ num = lambda n: f"{n:,}" if isinstance(n, int) else str(n)
 cut = lambda t, n: t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" ,.;&") + "…"
 have = lambda path: os.path.exists(os.path.join(SITE, *path.split("/")))
 U, D, S, I, R, B, T = data("units.json"), data("details.json"), data("usrc.json"), data("items.json"), data("recipes.json"), data("bosses.json"), data("tags.json")
+
+
+def gate_twins():
+    """Gates with the same name get the units only they have added, as on the page (gateTwins)."""
+    by = {}
+    for g, v in S.get("g", {}).items():
+        by.setdefault(v[0], []).append(g)
+    for gs in by.values():
+        if len(gs) < 2:
+            continue
+        has = [[(U[i][0], y[1], len(x["g"]), U[i][1]) for i, x in S["u"].items() if i in U for y in x.get("g") or [] if str(y[0]) == g] for g in gs]
+        for k, g in enumerate(gs):
+            other = {x[0] for j, l in enumerate(has) if j != k for x in l}
+            own = list(dict.fromkeys(x[0] for x in sorted((x for x in has[k] if x[2] < 4 and x[0] not in other), key=lambda x: (-x[1], -x[3], x[0]))))[:3]
+            S["g"][g][0] += f" ({', '.join(sorted(own)) or f'{len(has[k])} units'})"
+
+
+gate_twins()
 EVO = {i: data(f"w/{i}.json", {}).get("evo") or {} for i in U}
 
 # ---------------- share links ----------------
@@ -290,7 +308,7 @@ def boss_page(i, b):
     from urllib.parse import quote
     fights = B["a"].get(i) or []
     top, name = fights[0] if fights else [0, 0, b[3], 0, 0], b[0]
-    image = pick(f"thumbs/u/{b[4]}.webp" if b[4] else "")
+    image = pick(f"thumbs/u/{b[4]}.webp" if b[4] else f"static/boss/{b[6]}.webp" if b[6:] else "")
     rows = [("Element", esc(b[1])), ("HP", num(top[2] or b[3])), ("ATK", num(top[3]) if top[3] else ""), ("DEF", num(top[4]) if top[4] else ""), ("Quests", len(fights) or ""), ("Also known as", esc(b[5])), ("Unit", ulink(b[4]) if b[4] in U else "")]
     lines = list(dict.fromkeys((B["q"].get(f[0]) or [f"Quest {f[0]}"])[0] + f"\n{num(f[2])}\n{num(f[3])}\n{num(f[4])}" for f in fights))
     body = ""
