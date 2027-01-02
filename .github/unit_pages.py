@@ -110,6 +110,39 @@ def pick(*paths):
 uname = lambda i: f"{U[i][0]}{' (Omni)' if U[i][1] == 8 else ''}"
 ulink = lambda i: f'<a href="/unit/{i}">{esc(uname(i))}</a>'
 ilink = lambda i: f'<a href="/item/{i}">{esc(I[i]["name"])}</a>' if i in I and I[i].get("name") else f"Item {esc(i)}"
+def effect(s):
+    """A sphere's effect with the small slips in the game's text put right (as fxTidy in the page)."""
+    s = re.sub(r"\)\((PvP modes only\))\)", r" (\1)", s.replace("effectss", "effects"))
+    s = re.sub(r"\b\d{5,}\b", lambda m: f"{int(m[0]):,}", re.sub(r"\b(\d+)k\b", r"\1,000", s))
+    return re.sub(r" {2,}", " ", re.sub(r",(?=[A-Za-z])", ", ", s)).strip()
+
+
+def missing(i):
+    """What keeps a recipe from being made: {why: [materials Revived doesn't give]}, down to the parts of its parts (the page's blockHtml)."""
+    out = {}
+
+    def walk(x, up):
+        for m, _ in R[x][1]:
+            s = I.get(m) or {}
+            if s.get("ok"):
+                continue
+            if m in R and m not in up:
+                walk(m, up + [m])
+                continue
+            why = ("only from Grand Quest X, which isn't live in Revived yet" if s.get("gqx")
+                   else f"only from Raid Class {' and '.join(str(c) for c in sorted({c for _, c in s['later']}))} raids, which don't work in Revived yet" if s.get("later")
+                   else "a raid boss drop that isn't confirmed in Revived yet" if s.get("boss") else "no known way to get it in Revived right now")
+            if m not in out.setdefault(why, []):
+                out[why].append(m)
+    if i in R:
+        walk(i, [i])
+    return out
+
+
+def both(L):
+    return " and ".join([", ".join(L[:-1]), L[-1]]) if len(L) > 1 else L[0]
+
+
 bullets = lambda L: "<ul>" + "".join(f"<li>{x}</li>" for x in L) + "</ul>" if L else ""
 table = lambda rows, head: f"<table><thead><tr><th colspan=\"2\">{head}</th></tr></thead><tbody>" + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows if v) + "</tbody></table>"
 
@@ -222,20 +255,20 @@ def item_page(i, x):
         get = "<p>Not possible in Revived yet: only Grand Quest X gives it, and that isn't live in Revived yet.</p>"
     elif x.get("boss"):
         get = "<p>A raid boss drop that isn't confirmed in Revived yet.</p>"
-    elif x.get("cr") == 0:
-        get = "<p>It can be crafted, but not in Revived right now: a material it needs has no confirmed way to get.</p>"
+    elif x.get("cr") == 0 and i in R:
+        get = "<p>It can be crafted, but not in Revived yet. What's missing:</p>" + bullets([f"{both([ilink(m) for m in L])}: {w}" for w, L in missing(i).items()])
     else:
         get = "<p>No way to get it in Revived right now.</p>"
     rows = [("Type", esc(kind)), ("Rarity", f"{x['rarity']}★" if x.get("rarity") else ""), ("In Revived", "Yes, you can get it" if x.get("ok") else "Not right now")]
     image, body = pick(f"thumbs/i/{i}.webp"), ""
     if x.get("desc"):
-        body += f"<h2>Effect</h2><p>{esc(x['desc'])}</p>"
+        body += f"<h2>Effect</h2><p>{esc(effect(x['desc']))}</p>"
     body += f"<h2>How to get {esc(name)}</h2>{get}"
     if i in R:
         body += f"<h2>Materials to craft it</h2>{bullets([f'{num(n)}× {ilink(m)}' for m, n in R[i][1]])}" + (f"<p>Costs {num(R[i][0])} Karma.</p>" if R[i][0] else "")
     if used.get(i):
         body += f"<h2>Used to craft</h2>{bullets(some([f'{ilink(m)}: needs {num(n)}' for m, n in used[i]], 60, 'things'))}"
-    page(f"item/{i}", f"{name}: effect and how to get it · Brave Frontier Revived", cut(f"{kind}{', ' + str(x['rarity']) + '★' if x.get('rarity') else ''}. {x.get('desc') or ''}".strip(), 300), image, name,
+    page(f"item/{i}", f"{name}: effect and how to get it · Brave Frontier Revived", cut(f"{kind}{', ' + str(x['rarity']) + '★' if x.get('rarity') else ''}. {effect(x.get('desc') or '')}".strip(), 300), image, name,
          f'<a class="open" href="/#/item/{i}">Open the full page{": crafting plan and where to farm" if i in R else ""}</a><div class="top"><img class="icon" src="/{image}" alt="{esc(name)}">{table(rows, "General information")}</div>{body}')
 
 
